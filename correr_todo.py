@@ -55,6 +55,7 @@ PASOS = [
     ("3 · Preparación", f"{P3}/sentimiento_por_empresa", "sentimiento_por_empresa.py", "cpu"),
     ("3 · Preparación", f"{P3}/vix_argentino", "escala_vix.py", "cpu"),
     ("3 · Preparación", f"{P3}/dataset_unificado", "construir_datasets.py", "cpu"),
+    ("3 · Preparación", f"{P3}/dataset_unificado", "correlacion_variables.py", "cpu"),
     ("4 · Modelado", "4_modelado/noticias_a_precio", "noticias_a_precio.py", "cpu"),
     ("4 · Modelado", "4_modelado/precio_a_sentimiento", "precio_a_sentimiento.py", "cpu"),
     ("5 · Evaluación", "5_evaluacion/anexo", "robustez.py", "robustez"),

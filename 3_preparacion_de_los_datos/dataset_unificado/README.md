@@ -14,6 +14,11 @@ Junta mercado y noticias en las tablas que usan los modelos.
 
 **Script:** `python construir_datasets.py`
 
+**Análisis exploratorio del mercado:** `python correlacion_variables.py`. Calcula la correlación entre el tamaño del movimiento (|retorno|), el volumen anormal y el VIX, y la de cada empresa con el Merval. Sus números van en la parte 2 de la presentación 6.1.
+- `salidas/correlacion_variables.csv`: la matriz de correlación (Pearson, 4.148 filas).
+- `salidas/correlacion_por_empresa.csv`: las correlaciones de cada empresa.
+- `metricas_correlacion.csv`: movimiento y VIX 0,22; volumen anormal y VIX −0,03; movimiento y volumen 0,33; retorno y Merval de 0,32 (ALUA) a 0,93 (GGAL).
+
 **Estado:** ✅ 12/12 controles. Retorno, volumen anormal, VIX y hubo_noticia son idénticos a la 5.0 en las 17 empresas.
 
 ## Decisiones de este paso

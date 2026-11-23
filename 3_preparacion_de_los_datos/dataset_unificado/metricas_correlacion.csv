@@ -1,0 +1,11 @@
+metrica,valor,detalle
+filas,4148,17 empresas × 244 ruedas
+corr_movimiento_vix,0.2189,|retorno| y VIX
+corr_movimiento_volumen,0.3289,|retorno| y volumen anormal
+corr_volumen_vix,-0.0336,volumen anormal y VIX
+corr_retorno_vix,0.1168,retorno con signo y VIX
+corr_retorno_merval,0.7591,"retorno de la acción y del Merval, todas las filas"
+corr_merval_max,0.9348,GGAL
+corr_merval_min,0.3165,ALUA
+empresas_merval_mayor_0_8,10,"GGAL, BMA, BBAR, SUPV, PAMP, EDN, CEPU, TGSU2, YPFD, METR"
+empresas_merval_menor_0_5,2,"TXAR, ALUA"

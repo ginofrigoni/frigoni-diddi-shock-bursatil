@@ -1,0 +1,6 @@
+,abs_retorno,retorno,vol_anormal,vix_arg,ret_merval
+abs_retorno,1.0,0.3304,0.3289,0.2189,0.2601
+retorno,0.3304,1.0,0.1144,0.1168,0.7591
+vol_anormal,0.3289,0.1144,1.0,-0.0336,0.1207
+vix_arg,0.2189,0.1168,-0.0336,1.0,0.1348
+ret_merval,0.2601,0.7591,0.1207,0.1348,1.0
