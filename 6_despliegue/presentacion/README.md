@@ -4,7 +4,7 @@ Presentación de la defensa. **Fase de CRISP-DM:** 6, despliegue (la presentaci�
 
 | Archivo | Qué es |
 |---|---|
-| `Presentación Tesina — versión 6.2.pptx` | **En preparación, la versión de trabajo.** Es la 6.1 con cambios en la parte 1 (logo, H0 y metodología): 34 diapositivas. Las partes 3 y 4 todavía no tienen los cambios pedidos |
+| `Presentación Tesina — versión 6.2.pptx` | **En preparación, la versión de trabajo.** Parte de la 6.1, con cambios en las partes 1, 2 y 3: 35 diapositivas. La parte 4 todavía no tiene los cambios pedidos |
 | `Presentación Tesina — versión 6.2.pdf` | La 6.2 en PDF |
 | `Presentación Tesina — versión 6.1.pptx` | Paso intermedio: la 6.0 con la parte 2 (los datos) rehecha y dividida en noticias y mercado |
 | `Presentación Tesina — versión 6.1.pdf` | La 6.1 en PDF |
