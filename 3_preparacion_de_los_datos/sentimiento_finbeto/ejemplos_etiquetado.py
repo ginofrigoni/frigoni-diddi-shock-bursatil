@@ -10,7 +10,7 @@ La selección es al azar con semilla fija, entre oraciones de 70 a 220 caractere
 una tabla. No se elige "a mano".
 
 Entradas: salidas/entrenamiento/predicciones_test_seed42.csv, etiquetado_gemma/checkpoint_limpio.jsonl
-Salida:   salidas/ejemplos_etiquetado.csv
+Salidas:  salidas/ejemplos_etiquetado.csv y salidas/ejemplos_presentacion.csv (candidatos de la presentación)
 
 Uso:  python ejemplos_etiquetado.py
 """
@@ -45,5 +45,15 @@ for tipo, etiqueta, cond in casos:
                   "fuente": x["fuente"], "url": x["url"]})
 E = pd.DataFrame(filas)
 E.to_csv(AQUI / "salidas" / "ejemplos_etiquetado.csv", index=False, encoding="utf-8")
+
+# Candidatos para la diapositiva del etiquetado (presentación 6.2): tres aciertos por clase, sorteados con la misma
+# semilla entre los que no están arriba. En la diapositiva se usó uno por clase: POS1, NEG3 y NEU3.
+ya = set(E["oracion"])
+cand = []
+for lab in ["POS", "NEG", "NEU"]:
+    x = d[(d["label_original"] == lab) & (d["pred"] == lab) & ~d["texto"].isin(ya)].sample(3, random_state=SEMILLA)
+    for i, (_, r) in enumerate(x.iterrows(), 1):
+        cand.append({"id": f"{lab}{i}", "oracion": r["texto"], "etiqueta": lab, "razon_gemma": r["razon"], "fuente": r["fuente"], "url": r["url"]})
+pd.DataFrame(cand).to_csv(AQUI / "salidas" / "ejemplos_presentacion.csv", index=False, encoding="utf-8")
 for _, x in E.iterrows():
     print(f"[{x['tipo']}] Gemma {x['etiqueta_gemma_original']} → FinBETO {x['prediccion_finbeto']}\n  {x['oracion']}\n  razón: {x['razon_gemma'][:200]}\n")
