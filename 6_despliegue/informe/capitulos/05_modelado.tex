@@ -29,14 +29,22 @@ hace en las dos direcciones (tabla~\ref{tab:variables}).
 Pregunta & ¿El sentimiento ayuda a predecir si la acción sube mañana? & ¿El mercado ayuda a predecir el sentimiento de mañana? \\
 Unidad & Una acción en una rueda (\dato{dataset.empresas} empresas) & Una rueda \\
 Salida & 1 si el retorno de la acción en $t+1$ es mayor que 0 & 1 si el sentimiento inesperado de $t+1$ es mayor que 0 \\
-Modelo A & Retorno de la acción en $t$, $t-1$, $t-2$, $t-3$ y $t-4$; volumen anormal en $t$; VIX en $t$ & Sentimiento inesperado en $t$, $t-1$, $t-2$, $t-3$ y $t-4$ \\
-Modelo B & A $+$ sentimiento inesperado, sentimiento propio y \var{hubo\_noticia} en $t$ & A $+$ retorno del Merval en $t$ a $t-4$ $+$ VIX en $t$ \\
+Modelo A & Retorno de la acción, volumen anormal y VIX ($3k$ variables) & Sentimiento inesperado ($k$ variables) \\
+Modelo B & A $+$ sentimiento inesperado, sentimiento propio y \var{hubo\_noticia} ($6k$ variables) & A $+$ retorno del Merval y VIX ($3k$ variables) \\
 \bottomrule
 \end{tabularx}
-\caption{Variables de entrada y de salida de los modelos. Fuente: elaboración propia
+\caption{Variables de entrada y de salida de los modelos. Cada variable de entrada entra con su
+valor en las últimas $k$ ruedas, de $t$ a $t-(k-1)$. Fuente: elaboración propia
 (\carpeta{4_modelado}).}
 \label{tab:variables}
 \end{table}
+
+\textbf{Cuántas ruedas hacia atrás.} Cada variable entra con su valor de hoy y de las $k-1$ ruedas
+anteriores: con $k=1$, solo el de hoy; con $k=5$, de $t$ a $t-4$, una semana de bolsa. Todas las
+variables de un modelo usan el mismo $k$, el VIX incluido: aunque resume las últimas 20 ruedas, en
+las elecciones de octubre de 2025 saltó 50 puntos en un solo día, así que sus valores anteriores
+también pueden aportar. $k$ no se fija a mano: se elige entre 1 y 10 con la validación del
+entrenamiento, junto con los hiperparámetros (sección~\ref{sec:diseno}).
 
 \textbf{Tipos de variables.} Todas las variables de entrada son numéricas continuas, salvo
 \var{hubo\_noticia}, que es binaria (0 o 1). Los retornos anteriores dan al modelo la inercia o el
@@ -87,6 +95,12 @@ entrenamiento se corta en 5 tramos que se van extendiendo, separados por fecha; 
 hiperparámetros se entrena con los tramos anteriores y se evalúa con el siguiente, y gana la de mayor
 AUC promedio. Con la combinación ganadora se reentrena con todo el entrenamiento. Las filas de una
 misma fecha nunca quedan repartidas entre entrenar y validar.
+
+La cantidad de ruedas $k$ es un hiperparámetro más: cada combinación es un $k$ entre 1 y 10 junto
+con un valor de $C$ (o una profundidad y un mínimo de filas por hoja, en el random forest). Los
+modelos A y B eligen su $k$ por separado, de modo que se compara el mejor modelo sin la información
+del otro lado con el mejor modelo con ella. Si dos combinaciones empatan, gana el $k$ más chico. Todos
+los $k$ se evalúan sobre las mismas filas: las que tienen completas las variables con 10 ruedas.
 
 % ---------------------------------------------------------------------
 \section{Métricas y criterio}

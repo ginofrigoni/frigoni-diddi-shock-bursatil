@@ -6,16 +6,20 @@ Pregunta: ¿las noticias ayudan a predecir si la acción sube en la rueda siguie
 Unidad: una acción en una rueda (17 empresas con cobertura). Objetivo: sube = 1 si el retorno de la
 acción en la rueda t+1 es > 0 (un retorno de exactamente 0 cuenta como "no sube").
 
-  Modelo A (solo mercado): retornos de la acción en t, t−1, t−2, t−3 y t−4; volumen anormal en t; VIX en t.
-  Modelo B (A + noticias): A + sentimiento inesperado en t + sentimiento propio de la empresa en t +
-                           hubo_noticia en t.
+Cada variable entra con k ruedas: hoy y las k − 1 anteriores (de t a t−(k−1)). k se elige por validación
+temporal, de 1 a 10, junto con los hiperparámetros; todas las variables de un modelo usan el mismo k.
+
+  Modelo A (solo mercado): retorno de la acción, volumen anormal y VIX, con k ruedas cada uno (3k variables).
+  Modelo B (A + noticias): A + sentimiento inesperado, sentimiento propio de la empresa y hubo_noticia,
+                           con k ruedas cada uno (6k variables).
 
 Todas las variables de la rueda t se conocen al cierre de t. Diseño, algoritmos, corte y bootstrap:
-4_modelado/README.md (fijado antes de ver resultados) y 4_modelado/modelado_comun.py.
+4_modelado/README.md y 4_modelado/modelado_comun.py.
 
 Entrada:  3_preparacion_de_los_datos/dataset_unificado/salidas/dataset_panel.csv
 Salidas (salidas/): metricas_test.csv, delta_auc.csv, hiperparametros.csv, importancias.csv,
-                    predicciones_test.csv, verificaciones.csv, noticias_a_precio.png;  metricas.csv
+                    validacion_por_k.csv, predicciones_test.csv, verificaciones.csv, noticias_a_precio.png;
+                    metricas.csv
 
 Uso:  python noticias_a_precio.py
 """
@@ -40,26 +44,35 @@ if sys.stdout.encoding.lower() != "utf-8":
 RAIZ = AQUI.parent.parent
 SALIDAS = AQUI / "salidas"
 SALIDAS.mkdir(exist_ok=True)
-REZAGOS = 5
+MERCADO = ["retorno", "vol_anormal", "vix"]
+NOTICIAS = ["inesperado", "propio", "hubo_noticia"]
 
 d = pd.read_csv(RAIZ / "3_preparacion_de_los_datos" / "dataset_unificado" / "salidas" / "dataset_panel.csv")
 d = d.sort_values(["ticker", "rueda"]).reset_index(drop=True)
-g = d.groupby("ticker")
-for k in range(REZAGOS):
-    d[f"retorno_t{k}"] = g["retorno"].shift(k)
-d["retorno_siguiente"] = g["retorno"].shift(-1)
+d = mc.con_rezagos(d, ["retorno", "vol_anormal", "vix_arg", "sentimiento_inesperado", "sentimiento_propio", "hubo_noticia"],
+                   grupo="ticker", sufijos={"vix_arg": "vix", "sentimiento_inesperado": "inesperado", "sentimiento_propio": "propio"})
+d["retorno_siguiente"] = d.groupby("ticker")["retorno"].shift(-1)
 d["sube"] = (d["retorno_siguiente"] > 0).astype(int)
-VARS_A = [f"retorno_t{k}" for k in range(REZAGOS)] + ["vol_anormal", "vix_arg"]
-VARS_NOTICIAS = ["sentimiento_inesperado", "sentimiento_propio", "hubo_noticia"]
-VARS_B = VARS_A + VARS_NOTICIAS
-completas = d[VARS_B + ["retorno_siguiente"]].notna().all(axis=1)
+
+
+def vars_a(k):
+    return mc.columnas_k(MERCADO, k)
+
+
+def vars_b(k):
+    return mc.columnas_k(MERCADO + NOTICIAS, k)
+
+
+# mismas filas para todas las k: las que tienen completas las variables con K_MAX ruedas
+completas = d[vars_b(mc.K_MAX) + ["retorno_siguiente"]].notna().all(axis=1)
 datos = d[completas].reset_index(drop=True)
 
-metr, delta, hiper, imps, preds, info = mc.correr_comparacion(datos, "sube", VARS_A, VARS_B)
+metr, delta, hiper, imps, preds, info, val_k = mc.correr_comparacion(datos, "sube", vars_a, vars_b)
 metr.round(4).to_csv(SALIDAS / "metricas_test.csv", index=False, encoding="utf-8")
 delta.round(4).to_csv(SALIDAS / "delta_auc.csv", index=False, encoding="utf-8")
 hiper.round(4).to_csv(SALIDAS / "hiperparametros.csv", index=False, encoding="utf-8")
 imps.round(4).to_csv(SALIDAS / "importancias.csv", index=False, encoding="utf-8")
+val_k.round(4).to_csv(SALIDAS / "validacion_por_k.csv", index=False, encoding="utf-8")
 # redondeo a 10 decimales: el random forest suma en paralelo y el último decimal varía entre corridas (~1e-16)
 preds.round(10).to_csv(SALIDAS / "predicciones_test.csv", index=False, encoding="utf-8")
 
@@ -68,14 +81,17 @@ alt = d.copy(); alt.loc[alt.index[100], "retorno"] += 1   # cambiar un retorno n
 ga = alt.groupby("ticker")
 controles = [
     ("Los rezagos usan solo ruedas anteriores de la misma acción",
-     all(np.allclose(ga["retorno"].shift(k).iloc[:100].fillna(0), d[f"retorno_t{k}"].iloc[:100].fillna(0)) for k in range(REZAGOS))),
+     all(np.allclose(ga["retorno"].shift(k).iloc[:100].fillna(0), d[f"retorno_t{k}"].iloc[:100].fillna(0)) for k in range(mc.K_MAX))),
+    ("El rezago j de cada variable es el valor de j ruedas antes en la misma acción",
+     all(np.allclose(d.groupby("ticker")[c].shift(j).fillna(-999), d[f"{n}_t{j}"].fillna(-999))
+         for c, n in (("sentimiento_propio", "propio"), ("vix_arg", "vix"), ("hubo_noticia", "hubo_noticia")) for j in range(mc.K_MAX))),
+    ("Todas las k se comparan sobre las mismas filas", bool(datos[vars_b(mc.K_MAX)].notna().all().all())),
     ("El objetivo de cada fila es el retorno de la rueda siguiente de la misma acción",
      bool((datos.groupby("ticker")["rueda"].shift(-1).dropna() > datos.groupby("ticker")["rueda"].shift(0)[datos.groupby("ticker")["rueda"].shift(-1).notna()]).all())),
     ("Entrenamiento y test no comparten ruedas", info["ultima_rueda_entrenamiento"] < info["primera_rueda_test"]),
     ("El test empieza en febrero de 2026", info["primera_rueda_test"] >= mc.CORTE_TEST),
     ("17 empresas en entrenamiento y en test",
      datos.loc[datos["rueda"] < mc.CORTE_TEST, "ticker"].nunique() == 17 and datos.loc[datos["rueda"] >= mc.CORTE_TEST, "ticker"].nunique() == 17),
-    ("Sin faltantes en las variables de los modelos", bool(datos[VARS_B].notna().all().all())),
 ]
 verif = pd.DataFrame(controles, columns=["control", "pasa"])
 verif.to_csv(SALIDAS / "verificaciones.csv", index=False, encoding="utf-8")
@@ -88,6 +104,8 @@ for _, x in metr.iterrows():
 for _, x in delta.iterrows():
     for c in ("delta_auc", "ic95_inf", "ic95_sup", "p_unilateral"):
         res.append({"metrica": f"{x['algoritmo']}_{c}", "valor": round(x[c], 4)})
+for _, x in hiper.iterrows():
+    res.append({"metrica": f"{x['algoritmo']}_{x['modelo']}_k", "valor": int(x["k"])})
 dl = delta.set_index("algoritmo").loc["logistica"]
 res.append({"metrica": "noticias_aportan_segun_criterio", "valor": "sí" if dl["ic95_inf"] > 0 else "no"})
 res.append({"metrica": "controles_ok", "valor": f"{int(verif['pasa'].sum())} de {len(verif)}"})
@@ -121,4 +139,5 @@ print(pd.Series(info).to_string()); print()
 print(metr[["algoritmo", "modelo", "auc", "balanced_accuracy", "f1", "accuracy", "pct_clase_1_predicha"]].round(4).to_string(index=False)); print()
 print(delta.round(4).to_string(index=False)); print()
 print(hiper.round(4).to_string(index=False)); print()
+print(val_k[val_k["algoritmo"] == "logistica"].pivot(index="k", columns="modelo", values="auc_validacion").round(4).to_string()); print()
 print(verif.to_string(index=False))

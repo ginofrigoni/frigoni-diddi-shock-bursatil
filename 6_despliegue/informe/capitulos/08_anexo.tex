@@ -65,18 +65,20 @@ del entrenamiento (sección~\ref{sec:diseno}), y el AUC promedio de esa validaci
 
 \begin{table}[H]
 \centering\small
-\begin{tabular}{@{}llccc@{}}
+\begin{tabular}{@{}llccccc@{}}
 \toprule
- & & \textbf{Logística} & \textbf{Random forest} & \textbf{AUC de validación} \\
-\textbf{Dirección} & \textbf{Modelo} & \textbf{$C$} & \textbf{profundidad / hoja} & \textbf{(logística)} \\
+ & & \multicolumn{2}{c}{\textbf{Logística}} & \multicolumn{2}{c}{\textbf{Random forest}} & \textbf{AUC de validación} \\
+\textbf{Dirección} & \textbf{Modelo} & \textbf{$k$} & \textbf{$C$} & \textbf{$k$} & \textbf{profundidad / hoja} & \textbf{(logística)} \\
 \midrule
-Noticias \flecha{} precio & A & \dato{np.h.logistica.A.C} & \dato{np.h.random_forest.A.max_depth} / \dato{np.h.random_forest.A.min_samples_leaf} & \dato{np.h.logistica.A.auc_validacion@3} \\
- & B & \dato{np.h.logistica.B.C} & \dato{np.h.random_forest.B.max_depth} / \dato{np.h.random_forest.B.min_samples_leaf} & \dato{np.h.logistica.B.auc_validacion@3} \\
-Precio \flecha{} sentimiento & A & \dato{ps.h.logistica.A.C} & \dato{ps.h.random_forest.A.max_depth} / \dato{ps.h.random_forest.A.min_samples_leaf} & \dato{ps.h.logistica.A.auc_validacion@3} \\
- & B & \dato{ps.h.logistica.B.C} & \dato{ps.h.random_forest.B.max_depth} / \dato{ps.h.random_forest.B.min_samples_leaf} & \dato{ps.h.logistica.B.auc_validacion@3} \\
+Noticias \flecha{} precio & A & \dato{np.h.logistica.A.k} & \dato{np.h.logistica.A.C} & \dato{np.h.random_forest.A.k} & \dato{np.h.random_forest.A.max_depth} / \dato{np.h.random_forest.A.min_samples_leaf} & \dato{np.h.logistica.A.auc_validacion@3} \\
+ & B & \dato{np.h.logistica.B.k} & \dato{np.h.logistica.B.C} & \dato{np.h.random_forest.B.k} & \dato{np.h.random_forest.B.max_depth} / \dato{np.h.random_forest.B.min_samples_leaf} & \dato{np.h.logistica.B.auc_validacion@3} \\
+Precio \flecha{} sentimiento & A & \dato{ps.h.logistica.A.k} & \dato{ps.h.logistica.A.C} & \dato{ps.h.random_forest.A.k} & \dato{ps.h.random_forest.A.max_depth} / \dato{ps.h.random_forest.A.min_samples_leaf} & \dato{ps.h.logistica.A.auc_validacion@3} \\
+ & B & \dato{ps.h.logistica.B.k} & \dato{ps.h.logistica.B.C} & \dato{ps.h.random_forest.B.k} & \dato{ps.h.random_forest.B.max_depth} / \dato{ps.h.random_forest.B.min_samples_leaf} & \dato{ps.h.logistica.B.auc_validacion@3} \\
 \bottomrule
 \end{tabular}
-\caption{Hiperparámetros elegidos. Fuente: elaboración propia (\carpeta{4_modelado}).}
+\caption{Hiperparámetros elegidos, con $k$, la cantidad de ruedas hacia atrás. El AUC de validación
+de cada $k$ está en \carpeta{4_modelado/*/salidas/validacion_por_k.csv}. Fuente: elaboración propia
+(\carpeta{4_modelado}).}
 \label{tab:hiper}
 \end{table}
 

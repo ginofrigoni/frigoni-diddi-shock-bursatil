@@ -82,11 +82,12 @@ separa de la diagonal. Centro y derecha: matrices de confusión. Fuente: elabora
 \label{fig:res-ps}
 \end{figure}
 
-\textbf{Qué variable pesa.} En el modelo B, la variable con el coeficiente más grande es el
+\textbf{Qué variable pesa.} La validación eligió $k=\dato{ps.h.logistica.B.k}$ para el modelo B:
+alcanza con los datos de hoy. La variable con el coeficiente más grande es el
 \textbf{retorno del Merval del mismo día} (coeficiente estandarizado
 \dato{ps.coef.B.ret_merval_t0@s3}), seguida por el sentimiento inesperado de hoy
-(\dato{ps.coef.B.inesperado_t0@s3}) y el retorno de la rueda anterior
-(\dato{ps.coef.B.ret_merval_t1@s3}). El signo es positivo: \textbf{cuando el mercado sube hoy, las
+(\dato{ps.coef.B.inesperado_t0@s3}) y el VIX de hoy
+(\dato{ps.coef.B.vix_t0@s3}). El signo del retorno es positivo: \textbf{cuando el mercado sube hoy, las
 noticias de mañana son más positivas que lo habitual}. Por la regla de las 17:00, las noticias de
 mañana incluyen las publicadas esta noche, después del cierre: las que cuentan cómo cerró el
 mercado.

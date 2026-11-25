@@ -12,7 +12,7 @@ Pasos que se saltan por defecto, porque son lentos o necesitan otra cosa:
   --con-gpu         reentrena FinBETO y vuelve a clasificar las 413.515 oraciones (necesita torch con CUDA;
                     por defecto usa ../tesis 4.0/.venv). Unos 6 minutos en una RTX 3090. El reentrenamiento
                     en GPU puede no dar idéntico bit a bit.
-  --con-robustez    las 9 variantes de robustez (unos 25 minutos).
+  --con-robustez    las 9 variantes de robustez y la sensibilidad a k (unos 105 minutos: 90 y 15).
   --con-informe     compila el PDF del informe (necesita tectonic).
   --rapido          lo mismo que no pasar ninguna de las tres: es el valor por defecto.
 
@@ -59,6 +59,7 @@ PASOS = [
     ("4 · Modelado", "4_modelado/noticias_a_precio", "noticias_a_precio.py", "cpu"),
     ("4 · Modelado", "4_modelado/precio_a_sentimiento", "precio_a_sentimiento.py", "cpu"),
     ("5 · Evaluación", "5_evaluacion/anexo", "robustez.py", "robustez"),
+    ("5 · Evaluación", "5_evaluacion/anexo", "sensibilidad_k.py", "robustez"),
     ("5 · Evaluación", "5_evaluacion/anexo", "var_granger.py", "cpu"),
     ("5 · Evaluación", "5_evaluacion/veredicto_hipotesis", "veredicto.py", "cpu"),
     ("6 · Despliegue", "6_despliegue/informe", "compilar_tesina.py", "informe"),

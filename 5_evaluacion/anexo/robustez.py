@@ -7,8 +7,12 @@ el resultado principal depende de ella. Las variantes se fijaron antes de ver lo
 principal (PLAN_VERSION_6.md, sección 2), salvo "sin abril de 2026", que se agregó al ver que abril
 (el mes sin iProfesional) cae dentro del test.
 
+En cada variante, k (cuántas ruedas mira cada variable) y los hiperparámetros se vuelven a elegir por
+validación temporal dentro del entrenamiento, igual que en el modelo principal (4_modelado/modelado_comun.py).
+
   principal                    el modelo de 4_modelado (control: tiene que dar lo mismo)
-  con_regimen                  se agrega el régimen del HMM a A y a B (0 = Calmo, 1 = Moderado, 2 = Tenso).
+  con_regimen                  se agrega el régimen del HMM a A y a B (0 = Calmo, 1 = Moderado, 2 = Tenso),
+                               con k ruedas como las demás variables.
                                Se usa el régimen FILTRADO, que solo usa información hasta ese día; el
                                suavizado usa toda la muestra y filtraría el futuro.
   ventana_10, ventana_60       sentimiento inesperado y volumen anormal con 10 o 60 ruedas en lugar de 20
@@ -48,7 +52,6 @@ SALIDAS = AQUI / "salidas"
 SALIDAS.mkdir(exist_ok=True)
 DATASET = RAIZ / "3_preparacion_de_los_datos" / "dataset_unificado" / "salidas"
 PRECIOS = RAIZ / "2_comprension_de_los_datos" / "mercado" / "datos" / "precios_diarios_47_acciones.csv"
-REZAGOS = 5
 CORTE_PRINCIPAL = mc.CORTE_TEST
 REGIMEN = {"Calmo": 0, "Moderado": 1, "Tenso": 2}
 ELECTORALES = {"2025-09-08", "2025-10-27"}
@@ -79,16 +82,24 @@ def armar_panel(ventana=20, portal=False, regimen=False):
         d = d.drop(columns=["vol_anormal"]).merge(vol_anormal(ventana).rename(columns={"vol_anormal_w": "vol_anormal"}),
                                                   on=["ticker", "rueda"], how="left")
     d = d.sort_values(["ticker", "rueda"]).reset_index(drop=True)
+    d["regimen_num"] = d["regimen_filtrado"].map(REGIMEN)
+    d = mc.con_rezagos(d, ["retorno", "vol_anormal", "vix_arg", "ines", "sentimiento_propio", "hubo_noticia", "regimen_num"],
+                       grupo="ticker", sufijos={"vix_arg": "vix", "ines": "inesperado", "sentimiento_propio": "propio",
+                                                "regimen_num": "regimen"})
     g = d.groupby("ticker")
-    for k in range(REZAGOS):
-        d[f"retorno_t{k}"] = g["retorno"].shift(k)
     d["rueda_siguiente"] = g["rueda"].shift(-1)
     d["retorno_siguiente"] = g["retorno"].shift(-1)
     d["sube"] = (d["retorno_siguiente"] > 0).astype(int)
-    d["regimen_num"] = d["regimen_filtrado"].map(REGIMEN)
-    va = [f"retorno_t{k}" for k in range(REZAGOS)] + ["vol_anormal", "vix_arg"] + (["regimen_num"] if regimen else [])
-    vb = va + ["ines", "sentimiento_propio", "hubo_noticia"]
-    d = d[d[vb + ["retorno_siguiente"]].notna().all(axis=1)].reset_index(drop=True)
+    mercado = ["retorno", "vol_anormal", "vix"] + (["regimen"] if regimen else [])
+    noticias = ["inesperado", "propio", "hubo_noticia"]
+
+    def va(k):
+        return mc.columnas_k(mercado, k)
+
+    def vb(k):
+        return mc.columnas_k(mercado + noticias, k)
+
+    d = d[d[vb(mc.K_MAX) + ["retorno_siguiente"]].notna().all(axis=1)].reset_index(drop=True)
     return d, "sube", va, vb
 
 
@@ -96,16 +107,21 @@ def armar_mercado(ventana=20, portal=False, regimen=False):
     d = mercado0.sort_values("rueda").reset_index(drop=True).copy()
     col = "sent_neto_portal" if portal else "sent_neto"
     d["ines"] = inesperado(d[col], ventana)
-    for k in range(REZAGOS):
-        d[f"ines_t{k}"] = d["ines"].shift(k)
-        d[f"ret_merval_t{k}"] = d["ret_merval"].shift(k)
+    d["regimen_num"] = d["regimen_filtrado"].map(REGIMEN)
+    d = mc.con_rezagos(d, ["ines", "ret_merval", "vix_arg", "regimen_num"],
+                       sufijos={"ines": "inesperado", "vix_arg": "vix", "regimen_num": "regimen"})
     d["rueda_siguiente"] = d["rueda"].shift(-1)
     d["ines_siguiente"] = d["ines"].shift(-1)
     d["sentimiento_sube"] = (d["ines_siguiente"] > 0).astype(int)
-    d["regimen_num"] = d["regimen_filtrado"].map(REGIMEN)
-    va = [f"ines_t{k}" for k in range(REZAGOS)] + (["regimen_num"] if regimen else [])
-    vb = va + [f"ret_merval_t{k}" for k in range(REZAGOS)] + ["vix_arg"]
-    d = d[d[vb + ["ines_siguiente"]].notna().all(axis=1)].reset_index(drop=True)
+    propias = ["inesperado"] + (["regimen"] if regimen else [])
+
+    def va(k):
+        return mc.columnas_k(propias, k)
+
+    def vb(k):
+        return mc.columnas_k(propias + ["ret_merval", "vix"], k)
+
+    d = d[d[vb(mc.K_MAX) + ["ines_siguiente"]].notna().all(axis=1)].reset_index(drop=True)
     return d, "sentimiento_sube", va, vb
 
 
@@ -131,12 +147,14 @@ for nombre, kw, corte, filtro in VARIANTES:
             d = d[~((d["rueda"] >= "2026-04-01") & (d["rueda"] <= "2026-04-30"))]
         d = d.reset_index(drop=True)
         mc.CORTE_TEST = corte or CORTE_PRINCIPAL
-        metr, delta, _, _, _, info = mc.correr_comparacion(d, obj, va, vb)
+        metr, delta, hiper, _, _, info, _ = mc.correr_comparacion(d, obj, va, vb)
         for alg in ("logistica", "random_forest"):
             a = metr.query("algoritmo == @alg and modelo == 'A'").iloc[0]
             b = metr.query("algoritmo == @alg and modelo == 'B'").iloc[0]
             x = delta.set_index("algoritmo").loc[alg]
+            h = hiper[hiper["algoritmo"] == alg].set_index("modelo")
             filas.append({"variante": nombre, "direccion": direccion, "algoritmo": alg,
+                          "k_A": int(h.loc["A", "k"]), "k_B": int(h.loc["B", "k"]),
                           "auc_A": a["auc"], "auc_B": b["auc"], "delta_auc": x["delta_auc"],
                           "ic95_inf": x["ic95_inf"], "ic95_sup": x["ic95_sup"], "p_unilateral": x["p_unilateral"],
                           "aporta": bool(x["ic95_inf"] > 0), "filas_entrenamiento": info["filas_entrenamiento"],
@@ -186,7 +204,7 @@ fig.tight_layout()
 fig.savefig(SALIDAS / "robustez.png", dpi=160, facecolor="white")
 
 print()
-print(R[R["algoritmo"] == "logistica"][["variante", "direccion", "auc_A", "auc_B", "delta_auc", "ic95_inf", "ic95_sup", "aporta",
+print(R[R["algoritmo"] == "logistica"][["variante", "direccion", "k_A", "k_B", "auc_A", "auc_B", "delta_auc", "ic95_inf", "ic95_sup", "aporta",
                                          "filas_entrenamiento", "ruedas_test"]].round(3).to_string(index=False))
 print()
 print(pd.DataFrame(res).to_string(index=False))

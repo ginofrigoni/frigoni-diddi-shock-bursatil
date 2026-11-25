@@ -1,5 +1,5 @@
-algoritmo,modelo,C,auc_validacion,max_depth,min_samples_leaf
-logistica,A,1.0,0.511,,
-logistica,B,0.01,0.5204,,
-random_forest,A,,0.5207,5.0,20.0
-random_forest,B,,0.5403,3.0,20.0
+algoritmo,modelo,k,C,n_variables,auc_validacion,max_depth,min_samples_leaf
+logistica,A,4,0.001,12,0.5276,,
+logistica,B,10,0.001,60,0.5293,,
+random_forest,A,10,,30,0.5409,5.0,100.0
+random_forest,B,10,,60,0.5833,8.0,50.0

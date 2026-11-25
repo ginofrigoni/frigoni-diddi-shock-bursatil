@@ -1,10 +1,14 @@
 """
 Funciones comunes del modelado — tesis versión 6.0. Fase 4 de CRISP-DM.
 
-Lo usan noticias_a_precio/ y precio_a_sentimiento/. El diseño está fijado en 4_modelado/README.md
-antes de ver resultados: regresión logística (principal) y random forest (confirmatorio), hiperparámetros
-elegidos por validación cruzada temporal dentro del entrenamiento, métricas con umbral 0,5 y ΔAUC (B − A)
-con bootstrap por bloques de ruedas del test.
+Lo usan noticias_a_precio/ y precio_a_sentimiento/. El diseño está en 4_modelado/README.md: regresión
+logística (principal) y random forest (confirmatorio), hiperparámetros elegidos por validación cruzada
+temporal dentro del entrenamiento, métricas con umbral 0,5 y ΔAUC (B − A) con bootstrap por bloques de
+ruedas del test.
+
+k (cuántas ruedas mira hacia atrás cada variable, contando hoy: k = 1 es solo hoy, k = 5 es de t a t−4)
+se elige igual que C: es un hiperparámetro más de la grilla, de 1 a K_MAX. Todas las variables de un
+modelo usan el mismo k. A y B eligen su k por separado.
 """
 
 import numpy as np
@@ -24,6 +28,24 @@ BLOQUE = 5
 N_BOOT = 2000
 GRILLA_LOGIT = [{"C": c} for c in (0.001, 0.01, 0.1, 1, 10)]
 GRILLA_RF = [{"max_depth": d, "min_samples_leaf": h} for d in (3, 5, 8) for h in (20, 50, 100)]
+K_MAX = 10
+GRILLA_K = range(1, K_MAX + 1)
+
+
+def con_rezagos(d, columnas, grupo=None, sufijos=None):
+    """Agrega columna_t0 … columna_t{K_MAX−1}: el valor de la variable hoy y en las K_MAX − 1 ruedas anteriores.
+    Con grupo, los rezagos se toman dentro de cada grupo (cada acción); d tiene que estar ordenado por fecha."""
+    sufijos = sufijos or {}
+    for c in columnas:
+        base = d.groupby(grupo)[c] if grupo else d[c]
+        for j in range(K_MAX):
+            d[f"{sufijos.get(c, c)}_t{j}"] = base.shift(j)
+    return d
+
+
+def columnas_k(nombres, k, fijas=()):
+    """Las columnas de un modelo con k ruedas: nombre_t0 … nombre_t{k−1} de cada variable, más las fijas."""
+    return [f"{n}_t{j}" for n in nombres for j in range(k)] + list(fijas)
 
 
 def crear(algoritmo, params):
@@ -41,22 +63,28 @@ def folds_temporales(fechas, n=N_FOLDS):
         yield np.isin(fechas, ent), np.isin(fechas, val)
 
 
-def elegir_y_ajustar(algoritmo, X, y, fechas):
-    """Elige los hiperparámetros por AUC en la validación temporal y reentrena con todo el entrenamiento."""
+def elegir_y_ajustar(algoritmo, X_por_k, y, fechas):
+    """Elige k y los hiperparámetros por AUC en la validación temporal y reentrena con todo el entrenamiento.
+    X_por_k: {k: matriz con las columnas del modelo con k ruedas}. Todas las k tienen las mismas filas.
+    Gana el mayor AUC promedio de validación; si empatan, el k más chico."""
     grilla = GRILLA_LOGIT if algoritmo == "logistica" else GRILLA_RF
+    folds = list(folds_temporales(fechas))
     puntajes = []
-    for params in grilla:
-        aucs = []
-        for ent, val in folds_temporales(fechas):
-            if len(np.unique(y[val])) < 2 or len(np.unique(y[ent])) < 2:
-                continue
-            mod = crear(algoritmo, params).fit(X[ent], y[ent])
-            aucs.append(roc_auc_score(y[val], mod.predict_proba(X[val])[:, 1]))
-        puntajes.append({**params, "auc_validacion": float(np.mean(aucs)), "n_folds": len(aucs)})
+    for k, X in X_por_k.items():
+        for params in grilla:
+            aucs = []
+            for ent, val in folds:
+                if len(np.unique(y[val])) < 2 or len(np.unique(y[ent])) < 2:
+                    continue
+                mod = crear(algoritmo, params).fit(X[ent], y[ent])
+                aucs.append(roc_auc_score(y[val], mod.predict_proba(X[val])[:, 1]))
+            puntajes.append({"k": k, **params, "auc_validacion": float(np.mean(aucs)), "n_folds": len(aucs)})
     tabla = pd.DataFrame(puntajes)
-    mejor = tabla.sort_values("auc_validacion", ascending=False).iloc[0]
-    params = {k: (int(mejor[k]) if k != "C" else float(mejor[k])) for k in grilla[0]}
-    return crear(algoritmo, params).fit(X, y), params, tabla
+    tabla["orden_grilla"] = range(len(tabla))
+    mejor = tabla.sort_values(["auc_validacion", "k", "orden_grilla"], ascending=[False, True, True], kind="mergesort").iloc[0]
+    params = {p: (int(mejor[p]) if p != "C" else float(mejor[p])) for p in grilla[0]}
+    k = int(mejor["k"])
+    return crear(algoritmo, params).fit(X_por_k[k], y), {"k": k, **params}, tabla.drop(columns="orden_grilla")
 
 
 def metricas(y, prob, umbral=UMBRAL):
@@ -97,29 +125,40 @@ def importancia(modelo, algoritmo, columnas):
 
 
 def correr_comparacion(d, objetivo, vars_a, vars_b, col_fecha="rueda"):
-    """Entrena A y B con los dos algoritmos y devuelve métricas, ΔAUC, hiperparámetros e importancias."""
+    """Entrena A y B con los dos algoritmos y devuelve métricas, ΔAUC, hiperparámetros, importancias,
+    predicciones, datos del corte y la validación por k.
+    vars_a y vars_b son funciones: k → lista de columnas del modelo con k ruedas. d tiene que tener todas las
+    columnas hasta K_MAX sin faltantes, así todas las k se comparan sobre las mismas filas."""
     ent = d[d[col_fecha] < CORTE_TEST].reset_index(drop=True)
     te = d[d[col_fecha] >= CORTE_TEST].reset_index(drop=True)
     y_ent, y_te = ent[objetivo].to_numpy(int), te[objetivo].to_numpy(int)
     f_ent, f_te = ent[col_fecha].to_numpy(), te[col_fecha].to_numpy()
-    filas, deltas, hiper, imps, preds = [], [], [], [], {"rueda": f_te, "y": y_te}
+    filas, deltas, hiper, imps, val_k, preds = [], [], [], [], [], {"rueda": f_te, "y": y_te}
     clase_mayor = int(y_ent.mean() >= 0.5)
     base = metricas(y_te, np.full(len(y_te), float(clase_mayor)))
     base["auc"] = 0.5
     filas.append({"algoritmo": "línea base", "modelo": f"siempre {clase_mayor}", **base})
     for alg in ("logistica", "random_forest"):
         prob = {}
-        for nombre, vars_ in (("A", vars_a), ("B", vars_b)):
-            mod, params, tabla = elegir_y_ajustar(alg, ent[vars_].to_numpy(float), y_ent, f_ent)
+        for nombre, vars_k in (("A", vars_a), ("B", vars_b)):
+            X_por_k = {k: ent[vars_k(k)].to_numpy(float) for k in GRILLA_K}
+            mod, params, tabla = elegir_y_ajustar(alg, X_por_k, y_ent, f_ent)
+            vars_ = vars_k(params["k"])
             prob[nombre] = mod.predict_proba(te[vars_].to_numpy(float))[:, 1]
             preds[f"{alg}_{nombre}"] = prob[nombre]
             filas.append({"algoritmo": alg, "modelo": nombre, **metricas(y_te, prob[nombre]),
                           "auc_entrenamiento": roc_auc_score(y_ent, mod.predict_proba(ent[vars_].to_numpy(float))[:, 1])})
-            hiper.append({"algoritmo": alg, "modelo": nombre, **params, "auc_validacion": tabla["auc_validacion"].max()})
+            hiper.append({"algoritmo": alg, "modelo": nombre, **params, "n_variables": len(vars_),
+                          "auc_validacion": tabla["auc_validacion"].max()})
             imps.append(importancia(mod, alg, vars_).assign(algoritmo=alg, modelo=nombre))
+            mejor_k = tabla.groupby("k")["auc_validacion"].max().reset_index()
+            val_k.append(mejor_k.assign(algoritmo=alg, modelo=nombre, n_variables=[len(vars_k(k)) for k in mejor_k["k"]],
+                                        elegido=mejor_k["k"] == params["k"]))
         deltas.append({"algoritmo": alg, **bootstrap_delta_auc(y_te, prob["A"], prob["B"], f_te)})
     info = {"filas_entrenamiento": len(ent), "filas_test": len(te), "ruedas_entrenamiento": int(pd.Series(f_ent).nunique()),
             "ruedas_test": int(pd.Series(f_te).nunique()), "primera_rueda": str(ent[col_fecha].min())[:10],
             "ultima_rueda_entrenamiento": str(ent[col_fecha].max())[:10], "primera_rueda_test": str(te[col_fecha].min())[:10],
             "ultima_rueda_test": str(te[col_fecha].max())[:10], "pct_clase_1_entrenamiento": float(y_ent.mean())}
-    return pd.DataFrame(filas), pd.DataFrame(deltas), pd.DataFrame(hiper), pd.concat(imps), pd.DataFrame(preds), info
+    validacion_k = pd.concat(val_k)[["algoritmo", "modelo", "k", "n_variables", "auc_validacion", "elegido"]]
+    return (pd.DataFrame(filas), pd.DataFrame(deltas), pd.DataFrame(hiper), pd.concat(imps), pd.DataFrame(preds), info,
+            validacion_k)

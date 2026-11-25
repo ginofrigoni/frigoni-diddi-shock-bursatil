@@ -241,7 +241,7 @@ for sub, al in (("noticias_a_precio", "np"), ("precio_a_sentimiento", "ps")):
         D[f"{al}.d.{alg}.p_unilateral:p"] = pval(dl.loc[alg, "p_unilateral"])
     hp = pd.read_csv(S / "hiperparametros.csv")
     for _, x in hp.iterrows():
-        for c in ("C", "max_depth", "min_samples_leaf", "auc_validacion"):
+        for c in ("k", "n_variables", "C", "max_depth", "min_samples_leaf", "auc_validacion"):
             if c in hp.columns and pd.notna(x.get(c)):
                 poner(f"{al}.h.{x['algoritmo']}.{x['modelo']}.{c}", x[c])
     imp = pd.read_csv(S / "importancias.csv")
