@@ -68,11 +68,11 @@ completas = d[vars_b(mc.K_MAX) + ["retorno_siguiente"]].notna().all(axis=1)
 datos = d[completas].reset_index(drop=True)
 
 metr, delta, hiper, imps, preds, info, val_k = mc.correr_comparacion(datos, "sube", vars_a, vars_b)
-metr.round(4).to_csv(SALIDAS / "metricas_test.csv", index=False, encoding="utf-8")
-delta.round(4).to_csv(SALIDAS / "delta_auc.csv", index=False, encoding="utf-8")
-hiper.round(4).to_csv(SALIDAS / "hiperparametros.csv", index=False, encoding="utf-8")
-imps.round(4).to_csv(SALIDAS / "importancias.csv", index=False, encoding="utf-8")
-val_k.round(4).to_csv(SALIDAS / "validacion_por_k.csv", index=False, encoding="utf-8")
+metr.round(6).to_csv(SALIDAS / "metricas_test.csv", index=False, encoding="utf-8")
+delta.round(6).to_csv(SALIDAS / "delta_auc.csv", index=False, encoding="utf-8")
+hiper.round(6).to_csv(SALIDAS / "hiperparametros.csv", index=False, encoding="utf-8")
+imps.round(6).to_csv(SALIDAS / "importancias.csv", index=False, encoding="utf-8")
+val_k.round(6).to_csv(SALIDAS / "validacion_por_k.csv", index=False, encoding="utf-8")
 # redondeo a 10 decimales: el random forest suma en paralelo y el último decimal varía entre corridas (~1e-16)
 preds.round(10).to_csv(SALIDAS / "predicciones_test.csv", index=False, encoding="utf-8")
 
@@ -103,10 +103,10 @@ verif.to_csv(SALIDAS / "verificaciones.csv", index=False, encoding="utf-8")
 res = [{"metrica": k, "valor": v} for k, v in info.items()]
 for _, x in metr.iterrows():
     for c in ("auc", "balanced_accuracy", "f1", "accuracy"):
-        res.append({"metrica": f"{x['algoritmo']}_{x['modelo']}_{c}".replace(" ", "_"), "valor": round(x[c], 4)})
+        res.append({"metrica": f"{x['algoritmo']}_{x['modelo']}_{c}".replace(" ", "_"), "valor": round(x[c], 6)})
 for _, x in delta.iterrows():
     for c in ("delta_auc", "ic95_inf", "ic95_sup", "p_unilateral"):
-        res.append({"metrica": f"{x['algoritmo']}_{c}", "valor": round(x[c], 4)})
+        res.append({"metrica": f"{x['algoritmo']}_{c}", "valor": round(x[c], 6)})
 for _, x in hiper.iterrows():
     res.append({"metrica": f"{x['algoritmo']}_{x['modelo']}_k", "valor": int(x["k"])})
 dl = delta.set_index("algoritmo").loc["logistica"]

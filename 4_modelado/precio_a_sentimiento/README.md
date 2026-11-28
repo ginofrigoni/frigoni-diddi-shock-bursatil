@@ -21,8 +21,6 @@
 
 | | AUC | Balanced accuracy | F1 |
 |---|---|---|---|
-| | AUC | Balanced accuracy | F1 |
-|---|---|---|---|
 | Línea base (siempre "> habitual") | 0,500 | 0,500 | 0,532 |
 | Logística A | 0,526 | 0,459 | 0,479 |
 | **Logística B** | **0,656** | **0,644** | 0,526 |

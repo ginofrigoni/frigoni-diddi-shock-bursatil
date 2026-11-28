@@ -89,7 +89,7 @@ for direccion, armar in (("noticias → precio", noticias_a_precio), ("precio �
                   f"ΔAUC {f['delta_auc']:+.3f} [{f['ic95_inf']:+.3f}; {f['ic95_sup']:+.3f}]  {'aporta' if f['aporta'] else '—'}", flush=True)
 
 R = pd.DataFrame(filas)
-R.round(4).to_csv(SALIDAS / "sensibilidad_k.csv", index=False, encoding="utf-8")
+R.round(6).to_csv(SALIDAS / "sensibilidad_k.csv", index=False, encoding="utf-8")
 
 res = []
 for direccion in R["direccion"].unique():
@@ -98,8 +98,8 @@ for direccion in R["direccion"].unique():
         t = R[(R["direccion"] == direccion) & (R["algoritmo"] == alg)]
         res += [{"metrica": f"{clave}_{alg}_k_que_aportan", "valor": f"{int(t['aporta'].sum())} de {len(t)}"},
                 {"metrica": f"{clave}_{alg}_k_con_delta_positivo", "valor": f"{int((t['delta_auc'] > 0).sum())} de {len(t)}"},
-                {"metrica": f"{clave}_{alg}_delta_auc_min", "valor": round(t["delta_auc"].min(), 4)},
-                {"metrica": f"{clave}_{alg}_delta_auc_max", "valor": round(t["delta_auc"].max(), 4)}]
+                {"metrica": f"{clave}_{alg}_delta_auc_min", "valor": round(t["delta_auc"].min(), 6)},
+                {"metrica": f"{clave}_{alg}_delta_auc_max", "valor": round(t["delta_auc"].max(), 6)}]
 pd.DataFrame(res).to_csv(AQUI / "metricas_sensibilidad_k.csv", index=False, encoding="utf-8")
 
 # ── Figura: ΔAUC con su intervalo, para cada k ───────────────────────────

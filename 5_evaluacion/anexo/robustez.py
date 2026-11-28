@@ -165,7 +165,7 @@ for nombre, kw, corte, filtro in VARIANTES:
 mc.CORTE_TEST = CORTE_PRINCIPAL
 
 R = pd.DataFrame(filas)
-R.round(4).to_csv(SALIDAS / "robustez.csv", index=False, encoding="utf-8")
+R.round(6).to_csv(SALIDAS / "robustez.csv", index=False, encoding="utf-8")
 
 # ── Control y métricas ───────────────────────────────────────────────────
 ppal = {}
@@ -180,9 +180,9 @@ for direccion in R["direccion"].unique():
     res.append({"metrica": f"{clave}_variantes_que_aportan_logistica", "valor": f"{int(t['aporta'].sum())} de {len(t)}"})
     t2 = R[(R["direccion"] == direccion) & (R["algoritmo"] == "random_forest")]
     res.append({"metrica": f"{clave}_variantes_que_aportan_rf", "valor": f"{int(t2['aporta'].sum())} de {len(t2)}"})
-    res.append({"metrica": f"{clave}_delta_auc_min_logistica", "valor": round(t["delta_auc"].min(), 4),
+    res.append({"metrica": f"{clave}_delta_auc_min_logistica", "valor": round(t["delta_auc"].min(), 6),
                 "detalle": t.loc[t["delta_auc"].idxmin(), "variante"]})
-    res.append({"metrica": f"{clave}_delta_auc_max_logistica", "valor": round(t["delta_auc"].max(), 4),
+    res.append({"metrica": f"{clave}_delta_auc_max_logistica", "valor": round(t["delta_auc"].max(), 6),
                 "detalle": t.loc[t["delta_auc"].idxmax(), "variante"]})
 pd.DataFrame(res).to_csv(AQUI / "metricas_robustez.csv", index=False, encoding="utf-8")
 

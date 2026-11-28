@@ -1,9 +1,9 @@
 variable,coeficiente_estandarizado,importancia,algoritmo,modelo
-inesperado_t0,0.0192,0.0192,logistica,A
-ret_merval_t0,0.808,0.808,logistica,B
-inesperado_t0,0.3953,0.3953,logistica,B
-vix_t0,0.319,0.319,logistica,B
+inesperado_t0,0.019198,0.019198,logistica,A
+ret_merval_t0,0.808031,0.808031,logistica,B
+inesperado_t0,0.395342,0.395342,logistica,B
+vix_t0,0.318965,0.318965,logistica,B
 inesperado_t0,,1.0,random_forest,A
-ret_merval_t0,,0.3732,random_forest,B
-inesperado_t0,,0.3313,random_forest,B
-vix_t0,,0.2954,random_forest,B
+ret_merval_t0,,0.373234,random_forest,B
+inesperado_t0,,0.331326,random_forest,B
+vix_t0,,0.29544,random_forest,B

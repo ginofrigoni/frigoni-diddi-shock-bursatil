@@ -26,7 +26,7 @@
 | Logística A | 0,527 | 0,523 | 0,475 |
 | Logística B | 0,533 | 0,532 | 0,510 |
 | Random forest A | 0,583 | 0,562 | 0,534 |
-| Random forest B | 0,554 | 0,533 | 0,514 |
+| Random forest B | 0,553 | 0,532 | 0,514 |
 
 **ΔAUC (B − A), con k = 10:**
 - Logística: +0,006, con IC 95 % [−0,019; +0,051].

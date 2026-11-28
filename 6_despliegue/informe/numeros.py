@@ -105,6 +105,7 @@ ALIAS = {
     P3 / "sentimiento_por_empresa" / "metricas.csv": "empresa",
     P3 / "vix_argentino" / "metricas.csv": "vix",
     P3 / "dataset_unificado" / "metricas.csv": "dataset",
+    P3 / "dataset_unificado" / "metricas_correlacion.csv": "corr",
     RAIZ / "4_modelado" / "noticias_a_precio" / "metricas.csv": "np",
     RAIZ / "4_modelado" / "precio_a_sentimiento" / "metricas.csv": "ps",
     RAIZ / "5_evaluacion" / "anexo" / "metricas_robustez.csv": "rob",

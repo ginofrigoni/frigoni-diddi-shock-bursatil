@@ -268,8 +268,9 @@ Chicago, que mide la volatilidad de los próximos 30 días corridos, unas 21 rue
 22 días. Es también la ventana del VIX argentino y del volumen anormal, de modo que las tres
 variables se comparan con el mismo «mes habitual». No se eligió con los datos: siguiendo a
 \citet{tetlock2007}, que compara el volumen con su promedio móvil y verifica otras ventanas, el
-anexo de robustez repite todo con 10 y con 60 ruedas (sección~\ref{sec:robustez}). Con 60, además,
-se pierde el primer cuarto de la muestra.
+anexo de robustez repite el sentimiento inesperado y el volumen anormal con 10 y con 60 ruedas
+(sección~\ref{sec:robustez}). El VIX queda con 20, porque es la definición del lado bursátil. Con
+60, además, se pierde el primer cuarto de la muestra.
 
 \begin{figure}[H]
 \centering
@@ -344,6 +345,15 @@ r_{i,t} = \frac{P_{i,t} - P_{i,t-1}}{P_{i,t-1}}.
 \end{equation}
 Se usa la variación y no el precio porque se puede comparar entre acciones: \$100 en una acción y
 \$100 en otra no significan lo mismo, un $+3\%$ sí.
+
+\textbf{Retorno del Merval.} Es el mismo cálculo aplicado al índice S\&P~Merval: cuánto subió o
+bajó el mercado entero en la rueda, con el mismo valor para todas las acciones. Entra en los dos
+modelos. En noticias \flecha{} precio es parte de la información del mercado, porque cada acción se
+mueve en buena parte con el índice: la correlación entre los dos retornos es de
+\dato{corr.corr_retorno_merval@2}, con un máximo de \dato{corr.corr_merval_max@2} en
+\dato{corr.corr_merval_max:det} y un mínimo de \dato{corr.corr_merval_min@2} en
+\dato{corr.corr_merval_min:det}. En precio \flecha{} sentimiento es la información del mercado que
+se agrega al modelo B.
 
 \textbf{Volumen anormal.} El volumen es la cantidad de acciones operadas en la rueda. Como una
 empresa grande opera millones y una chica muy pocas, se lo compara con el de la propia acción en

@@ -4,8 +4,12 @@
 
 Este capítulo corresponde a la cuarta fase de CRISP-DM: cómo se convierte la pregunta en un
 problema de clasificación, qué recibe y qué devuelve cada modelo, y cómo se diseñó la prueba.
-\textbf{Todo lo que se describe acá se fijó antes de ver los resultados}, y quedó escrito en
-\carpeta{4_modelado/README.md}.
+\textbf{Lo que se describe acá se fijó antes de ver los resultados, salvo dos cambios
+posteriores}: cuántas ruedas hacia atrás mira el modelo ($k$, que pasó de 5 fijo a elegirse por
+validación, uno por dirección) y el retorno del Merval en el modelo A de noticias \flecha{} precio,
+que figuraba entre las variables preparadas pero no entraba. Los dos se decidieron después de ver
+resultados, ninguno cambió la conclusión, y quedaron documentados, con la fecha y el motivo, en
+\carpeta{4_modelado/README.md}. El criterio de aceptación de H1 no cambió.
 
 % ---------------------------------------------------------------------
 \section{La comparación: modelo A contra modelo B}
@@ -47,8 +51,11 @@ también pueden aportar. $k$ no se fija a mano: se elige entre 1 y 10 con la val
 entrenamiento, junto con los hiperparámetros (sección~\ref{sec:diseno}).
 
 \textbf{Tipos de variables.} Todas las variables de entrada son numéricas continuas, salvo
-\var{hubo\_noticia}, que es binaria (0 o 1). Los retornos anteriores dan al modelo la inercia o el
-rebote de la acción; el volumen anormal y el VIX, cuán agitado está el mercado. Las salidas son
+\var{hubo\_noticia}, que es binaria (0 o 1). Los retornos anteriores de la acción dan al modelo su
+inercia o su rebote; el retorno del Merval, cómo le fue al mercado entero; el volumen anormal y el
+VIX, cuán agitadas están la acción y el mercado. En precio \flecha{} sentimiento la fila es una
+rueda, así que solo entran las variables que tienen un valor por rueda: el sentimiento inesperado,
+el retorno del Merval y el VIX. Las salidas son
 binarias, y cada modelo devuelve la \textit{probabilidad} de la clase 1. No se usaron la cantidad de
 notas, porque depende de la recolección (sección~\ref{sec:recoleccion}), ni el régimen de mercado,
 porque se estima con el mismo VIX que ya está en el modelo: agregarlo sería duplicar información.

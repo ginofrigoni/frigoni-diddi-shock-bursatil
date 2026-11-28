@@ -85,7 +85,7 @@ Los objetivos específicos se plantean como resultados a obtener (tabla~\ref{tab
 \midrule
 1 & Un corpus de noticias económicas argentinas depurado, con cada nota asignada a la primera rueda en la que el mercado pudo reaccionar a ella & Caps.~\ref{cap:datos} y~\ref{cap:preparacion} \\
 2 & Un modelo de sentimiento para la prensa económica argentina, evaluado en noticias no vistas y comparado con un modelo existente & Cap.~\ref{cap:preparacion} \\
-3 & Un conjunto de variables por acción y por rueda: sentimiento inesperado, sentimiento propio de cada empresa, retorno, volumen anormal y VIX argentino & Cap.~\ref{cap:preparacion} \\
+3 & Un conjunto de variables por acción y por rueda: sentimiento inesperado, sentimiento propio de cada empresa y si hubo noticia de ella; retorno de la acción y del Merval, volumen anormal y VIX argentino & Cap.~\ref{cap:preparacion} \\
 4 & Un modelo predictivo evaluado en ruedas no vistas que indique si las noticias anticipan al mercado, si el mercado anticipa a las noticias, o ninguna de las dos cosas & Caps.~\ref{cap:modelado} y~\ref{cap:evaluacion} \\
 \bottomrule
 \end{tabularx}
@@ -146,7 +146,7 @@ el orden en que se ejecuta cada paso. Fuente: elaboración propia.}
 \midrule
 1. Comprensión del problema & Hipótesis, criterio de aceptación y objetivos & \ref{cap:introduccion} y~\ref{cap:marco} \\
 2. Comprensión de los datos & Recolección y auditoría de las noticias; panel de acciones & \ref{cap:datos} \\
-3. Preparación de los datos & Cada nota a su rueda; etiquetado y FinBETO; sentimiento inesperado y propio; retorno, volumen anormal y VIX; dataset unificado & \ref{cap:preparacion} \\
+3. Preparación de los datos & Cada nota a su rueda; etiquetado y FinBETO; sentimiento inesperado y propio; retorno de la acción y del Merval, volumen anormal y VIX; dataset unificado & \ref{cap:preparacion} \\
 4. Modelado & Modelo A contra B, regresión logística y random forest, corte temporal & \ref{cap:modelado} \\
 5. Evaluación & Métricas en el test, robustez, verificación clásica y veredicto & \ref{cap:evaluacion} \\
 6. Despliegue & Este informe, la presentación y la reproducibilidad del proyecto & Anexo~\ref{anx:repro} \\
