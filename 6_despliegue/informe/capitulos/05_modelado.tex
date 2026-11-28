@@ -96,11 +96,13 @@ hiperparámetros se entrena con los tramos anteriores y se evalúa con el siguie
 AUC promedio. Con la combinación ganadora se reentrena con todo el entrenamiento. Las filas de una
 misma fecha nunca quedan repartidas entre entrenar y validar.
 
-La cantidad de ruedas $k$ es un hiperparámetro más: cada combinación es un $k$ entre 1 y 10 junto
-con un valor de $C$ (o una profundidad y un mínimo de filas por hoja, en el random forest). Los
-modelos A y B eligen su $k$ por separado, de modo que se compara el mejor modelo sin la información
-del otro lado con el mejor modelo con ella. Si dos combinaciones empatan, gana el $k$ más chico. Todos
-los $k$ se evalúan sobre las mismas filas: las que tienen completas las variables con 10 ruedas.
+La cantidad de ruedas $k$ también se elige con esta validación, entre 1 y 10, y es \textbf{una sola
+por dirección}: la misma para A y B y para los dos algoritmos, de modo que la única diferencia entre A
+y B es la información del otro lado. Para cada $k$, cada uno de los cuatro modelos (A y B, con
+regresión logística y con random forest) busca sus mejores hiperparámetros; gana el $k$ con el mayor
+AUC de validación promediado entre los cuatro (si empatan, el más chico). Todos los $k$ se evalúan
+sobre las mismas filas: las que tienen completas las variables con 10 ruedas. La validación eligió
+$k=\dato{np.k}$ en noticias \flecha{} precio y $k=\dato{ps.k}$ en precio \flecha{} sentimiento.
 
 % ---------------------------------------------------------------------
 \section{Métricas y criterio}

@@ -4,12 +4,6 @@ ret_merval_t0,0.808,0.808,logistica,B
 inesperado_t0,0.3953,0.3953,logistica,B
 vix_t0,0.319,0.319,logistica,B
 inesperado_t0,,1.0,random_forest,A
-ret_merval_t0,,0.22,random_forest,B
-vix_t0,,0.1507,random_forest,B
-inesperado_t0,,0.1478,random_forest,B
-inesperado_t2,,0.134,random_forest,B
-ret_merval_t1,,0.1197,random_forest,B
-vix_t1,,0.1038,random_forest,B
-vix_t2,,0.0555,random_forest,B
-ret_merval_t2,,0.0388,random_forest,B
-inesperado_t1,,0.0295,random_forest,B
+ret_merval_t0,,0.3732,random_forest,B
+inesperado_t0,,0.3313,random_forest,B
+vix_t0,,0.2954,random_forest,B
