@@ -29,8 +29,8 @@ hace en las dos direcciones (tabla~\ref{tab:variables}).
 Pregunta & ¿El sentimiento ayuda a predecir si la acción sube mañana? & ¿El mercado ayuda a predecir el sentimiento de mañana? \\
 Unidad & Una acción en una rueda (\dato{dataset.empresas} empresas) & Una rueda \\
 Salida & 1 si el retorno de la acción en $t+1$ es mayor que 0 & 1 si el sentimiento inesperado de $t+1$ es mayor que 0 \\
-Modelo A & Retorno de la acción, volumen anormal y VIX ($3k$ variables) & Sentimiento inesperado ($k$ variables) \\
-Modelo B & A $+$ sentimiento inesperado, sentimiento propio y \var{hubo\_noticia} ($6k$ variables) & A $+$ retorno del Merval y VIX ($3k$ variables) \\
+Modelo A & Retorno de la acción, retorno del Merval, volumen anormal y VIX ($4k$ variables) & Sentimiento inesperado ($k$ variables) \\
+Modelo B & A $+$ sentimiento inesperado, sentimiento propio y \var{hubo\_noticia} ($7k$ variables) & A $+$ retorno del Merval y VIX ($3k$ variables) \\
 \bottomrule
 \end{tabularx}
 \caption{Variables de entrada y de salida de los modelos. Cada variable de entrada entra con su

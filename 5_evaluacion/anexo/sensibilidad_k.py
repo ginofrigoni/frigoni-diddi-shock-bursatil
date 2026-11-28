@@ -42,11 +42,10 @@ DATASET = RAIZ / "3_preparacion_de_los_datos" / "dataset_unificado" / "salidas"
 def noticias_a_precio():
     """Igual que 4_modelado/noticias_a_precio/noticias_a_precio.py."""
     d = pd.read_csv(DATASET / "dataset_panel.csv").sort_values(["ticker", "rueda"]).reset_index(drop=True)
-    d = mc.con_rezagos(d, ["retorno", "vol_anormal", "vix_arg", "sentimiento_inesperado", "sentimiento_propio", "hubo_noticia"],
-                       grupo="ticker", sufijos={"vix_arg": "vix", "sentimiento_inesperado": "inesperado", "sentimiento_propio": "propio"})
+    d = mc.con_rezagos(d, mc.columnas_dataset(mc.NP_MERCADO + mc.NP_NOTICIAS), grupo="ticker", sufijos=mc.CORTOS)
     d["retorno_siguiente"] = d.groupby("ticker")["retorno"].shift(-1)
     d["sube"] = (d["retorno_siguiente"] > 0).astype(int)
-    mercado, noticias = ["retorno", "vol_anormal", "vix"], ["inesperado", "propio", "hubo_noticia"]
+    mercado, noticias = mc.NP_MERCADO, mc.NP_NOTICIAS
     va = lambda k: mc.columnas_k(mercado, k)
     vb = lambda k: mc.columnas_k(mercado + noticias, k)
     d = d[d[vb(mc.K_MAX) + ["retorno_siguiente"]].notna().all(axis=1)].reset_index(drop=True)
@@ -56,12 +55,11 @@ def noticias_a_precio():
 def precio_a_sentimiento():
     """Igual que 4_modelado/precio_a_sentimiento/precio_a_sentimiento.py."""
     d = pd.read_csv(DATASET / "dataset_mercado.csv").sort_values("rueda").reset_index(drop=True)
-    d = mc.con_rezagos(d, ["sentimiento_inesperado", "ret_merval", "vix_arg"],
-                       sufijos={"sentimiento_inesperado": "inesperado", "vix_arg": "vix"})
+    d = mc.con_rezagos(d, mc.columnas_dataset(mc.PS_PROPIAS + mc.PS_MERCADO), sufijos=mc.CORTOS)
     d["inesperado_siguiente"] = d["sentimiento_inesperado"].shift(-1)
     d["sentimiento_sube"] = (d["inesperado_siguiente"] > 0).astype(int)
-    va = lambda k: mc.columnas_k(["inesperado"], k)
-    vb = lambda k: mc.columnas_k(["inesperado", "ret_merval", "vix"], k)
+    va = lambda k: mc.columnas_k(mc.PS_PROPIAS, k)
+    vb = lambda k: mc.columnas_k(mc.PS_PROPIAS + mc.PS_MERCADO, k)
     d = d[d[vb(mc.K_MAX) + ["inesperado_siguiente"]].notna().all(axis=1)].reset_index(drop=True)
     return d, "sentimiento_sube", va, vb
 

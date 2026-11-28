@@ -9,9 +9,11 @@ acción en la rueda t+1 es > 0 (un retorno de exactamente 0 cuenta como "no sube
 Cada variable entra con k ruedas: hoy y las k − 1 anteriores (de t a t−(k−1)). k se elige por validación
 temporal, de 1 a 10, junto con los hiperparámetros; todas las variables de un modelo usan el mismo k.
 
-  Modelo A (solo mercado): retorno de la acción, volumen anormal y VIX, con k ruedas cada uno (3k variables).
+  Modelo A (solo mercado): retorno de la acción, retorno del Merval, volumen anormal y VIX, con k ruedas
+                           cada uno (4k variables): las 4 variables de mercado de 3_preparacion_de_los_datos.
   Modelo B (A + noticias): A + sentimiento inesperado, sentimiento propio de la empresa y hubo_noticia,
-                           con k ruedas cada uno (6k variables).
+                           con k ruedas cada uno (7k variables).
+  Las listas están en modelado_comun.py (NP_MERCADO y NP_NOTICIAS).
 
 Todas las variables de la rueda t se conocen al cierre de t. Diseño, algoritmos, corte y bootstrap:
 4_modelado/README.md y 4_modelado/modelado_comun.py.
@@ -44,13 +46,11 @@ if sys.stdout.encoding.lower() != "utf-8":
 RAIZ = AQUI.parent.parent
 SALIDAS = AQUI / "salidas"
 SALIDAS.mkdir(exist_ok=True)
-MERCADO = ["retorno", "vol_anormal", "vix"]
-NOTICIAS = ["inesperado", "propio", "hubo_noticia"]
+MERCADO, NOTICIAS = mc.NP_MERCADO, mc.NP_NOTICIAS
 
 d = pd.read_csv(RAIZ / "3_preparacion_de_los_datos" / "dataset_unificado" / "salidas" / "dataset_panel.csv")
 d = d.sort_values(["ticker", "rueda"]).reset_index(drop=True)
-d = mc.con_rezagos(d, ["retorno", "vol_anormal", "vix_arg", "sentimiento_inesperado", "sentimiento_propio", "hubo_noticia"],
-                   grupo="ticker", sufijos={"vix_arg": "vix", "sentimiento_inesperado": "inesperado", "sentimiento_propio": "propio"})
+d = mc.con_rezagos(d, mc.columnas_dataset(MERCADO + NOTICIAS), grupo="ticker", sufijos=mc.CORTOS)
 d["retorno_siguiente"] = d.groupby("ticker")["retorno"].shift(-1)
 d["sube"] = (d["retorno_siguiente"] > 0).astype(int)
 
@@ -84,7 +84,10 @@ controles = [
      all(np.allclose(ga["retorno"].shift(k).iloc[:100].fillna(0), d[f"retorno_t{k}"].iloc[:100].fillna(0)) for k in range(mc.K_MAX))),
     ("El rezago j de cada variable es el valor de j ruedas antes en la misma acción",
      all(np.allclose(d.groupby("ticker")[c].shift(j).fillna(-999), d[f"{n}_t{j}"].fillna(-999))
-         for c, n in (("sentimiento_propio", "propio"), ("vix_arg", "vix"), ("hubo_noticia", "hubo_noticia")) for j in range(mc.K_MAX))),
+         for c, n in (("sentimiento_propio", "propio"), ("vix_arg", "vix"), ("ret_merval", "ret_merval"), ("hubo_noticia", "hubo_noticia"))
+         for j in range(mc.K_MAX))),
+    ("El modelo A usa las 4 variables de mercado preparadas y B agrega las 3 de noticias",
+     len(vars_a(1)) == 4 and len(vars_b(1)) == 7),
     ("Todas las k se comparan sobre las mismas filas", bool(datos[vars_b(mc.K_MAX)].notna().all().all())),
     ("El objetivo de cada fila es el retorno de la rueda siguiente de la misma acción",
      bool((datos.groupby("ticker")["rueda"].shift(-1).dropna() > datos.groupby("ticker")["rueda"].shift(0)[datos.groupby("ticker")["rueda"].shift(-1).notna()]).all())),

@@ -1,6 +1,7 @@
 control,pasa
 Los rezagos usan solo ruedas anteriores de la misma acción,True
 El rezago j de cada variable es el valor de j ruedas antes en la misma acción,True
+El modelo A usa las 4 variables de mercado preparadas y B agrega las 3 de noticias,True
 Todas las k se comparan sobre las mismas filas,True
 El objetivo de cada fila es el retorno de la rueda siguiente de la misma acción,True
 Entrenamiento y test no comparten ruedas,True

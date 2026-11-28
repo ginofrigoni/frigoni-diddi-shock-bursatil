@@ -48,18 +48,18 @@ SALIDAS = AQUI / "salidas"
 SALIDAS.mkdir(exist_ok=True)
 d = pd.read_csv(RAIZ / "3_preparacion_de_los_datos" / "dataset_unificado" / "salidas" / "dataset_mercado.csv")
 d = d.sort_values("rueda").reset_index(drop=True)
-d = mc.con_rezagos(d, ["sentimiento_inesperado", "ret_merval", "vix_arg"],
-                   sufijos={"sentimiento_inesperado": "inesperado", "vix_arg": "vix"})
+d = mc.con_rezagos(d, mc.columnas_dataset(mc.PS_PROPIAS + mc.PS_MERCADO),
+                   sufijos=mc.CORTOS)
 d["inesperado_siguiente"] = d["sentimiento_inesperado"].shift(-1)
 d["sentimiento_sube"] = (d["inesperado_siguiente"] > 0).astype(int)
 
 
 def vars_a(k):
-    return mc.columnas_k(["inesperado"], k)
+    return mc.columnas_k(mc.PS_PROPIAS, k)
 
 
 def vars_b(k):
-    return mc.columnas_k(["inesperado", "ret_merval", "vix"], k)
+    return mc.columnas_k(mc.PS_PROPIAS + mc.PS_MERCADO, k)
 
 
 # mismas filas para todas las k: las que tienen completas las variables con K_MAX ruedas

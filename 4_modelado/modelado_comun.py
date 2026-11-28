@@ -33,6 +33,20 @@ GRILLA_RF = [{"max_depth": d, "min_samples_leaf": h} for d in (3, 5, 8) for h in
 K_MAX = 10
 GRILLA_K = range(1, K_MAX + 1)
 
+# Variables de cada dirección, definidas una sola vez para 4_modelado y el anexo (nombre corto en el modelo).
+# Son las variables que entrega 3_preparacion_de_los_datos: 4 de mercado y 3 de noticias.
+NP_MERCADO = ["retorno", "ret_merval", "vol_anormal", "vix"]    # noticias → precio, modelo A
+NP_NOTICIAS = ["inesperado", "propio", "hubo_noticia"]            # noticias → precio, lo que agrega B
+PS_PROPIAS = ["inesperado"]                                        # precio → sentimiento, modelo A
+PS_MERCADO = ["ret_merval", "vix"]                                 # precio → sentimiento, lo que agrega B
+CORTOS = {"vix_arg": "vix", "sentimiento_inesperado": "inesperado", "sentimiento_propio": "propio"}
+COLUMNA = {v: k for k, v in CORTOS.items()}   # nombre corto → columna del dataset (las demás se llaman igual)
+
+
+def columnas_dataset(nombres):
+    """Columnas del dataset que corresponden a los nombres cortos."""
+    return [COLUMNA.get(n, n) for n in nombres]
+
 
 def con_rezagos(d, columnas, grupo=None, sufijos=None):
     """Agrega columna_t0 … columna_t{K_MAX−1}: el valor de la variable hoy y en las K_MAX − 1 ruedas anteriores.

@@ -9,9 +9,18 @@ Fase 4 de CRISP-DM: los modelos, el diseño de la prueba (el corte temporal) y l
 
 `modelado_comun.py` tiene lo que comparten las dos: el ajuste de los modelos, las métricas y el bootstrap.
 
-## Diseño fijado ANTES de ver resultados (22/11/2026), salvo k (ver abajo)
+## Diseño fijado ANTES de ver resultados (22/11/2026), salvo k y el retorno del Merval (ver abajo)
 
 **Comparación:** en cada dirección se entrena un modelo A, sin la información del otro lado, y un modelo B, que es A más esa información. Se evalúan los dos en el mismo test.
+
+**Variables:** son las 7 que entrega `3_preparacion_de_los_datos`: 4 de mercado y 3 de noticias. Están definidas una sola vez, en `modelado_comun.py` (`NP_MERCADO`, `NP_NOTICIAS`, `PS_PROPIAS` y `PS_MERCADO`), y los scripts del anexo usan las mismas listas.
+- **Noticias → precio** (una fila por acción y rueda):
+  - A: las 4 de mercado (retorno de la acción, retorno del Merval, volumen anormal y VIX);
+  - B: A más las 3 de noticias (sentimiento inesperado, sentimiento propio y hubo noticia).
+- **Precio → sentimiento** (una fila por rueda):
+  - A: el sentimiento inesperado;
+  - B: A más el retorno del Merval y el VIX.
+  - Entran solo las variables del mercado entero, que tienen un valor por rueda. Las de cada empresa (retorno de la acción, volumen anormal, sentimiento propio y hubo noticia) tienen 17 valores por rueda, uno por empresa.
 
 **Algoritmos:**
 - **Regresión logística (principal):** penalización L2; las variables se estandarizan con la media y el desvío del entrenamiento; C ∈ {0,001; 0,01; 0,1; 1; 10}.
@@ -41,3 +50,13 @@ Fase 4 de CRISP-DM: los modelos, el diseño de la prueba (el corte temporal) y l
 **Cuándo se decidió:** después de ver los resultados con k = 5. El test se sigue usando una sola vez por modelo. Los resultados con k = 5 quedan en el historial de git (commit anterior a este cambio).
 
 **Segundo cambio (27/11/2026): un solo k por dirección.** En la primera versión, cada uno de los cuatro modelos elegía su propio k, y A y B podían quedar con k distintos (por ejemplo, 4 y 10): la comparación mezclaba la información del otro lado con la cantidad de ruedas. Ahora el k es común a los cuatro modelos de cada dirección y se elige con el AUC de validación promedio. Se decidió después de ver los resultados de la primera versión (commit `6fd4b57`). La sensibilidad a k del anexo muestra que la conclusión es la misma con cualquier k de 1 a 10.
+
+## Tercer cambio (28/11/2026): el retorno del Merval en noticias → precio
+
+- **Antes:** el modelo A de noticias → precio usaba 3 de las 4 variables de mercado preparadas: retorno de la acción, volumen anormal y VIX. El retorno del Merval estaba en el dataset, y en la presentación figuraba entre las variables listas para el modelo, pero no entraba. Venía así del plan (`PLAN_VERSION_6.md`) sin una razón escrita.
+- **Ahora:** A usa las 4 y B las 7. Es una referencia más exigente: el retorno de la acción se mueve con el del Merval (correlación de 0,76) y el sentimiento sigue al Merval, así que sin el Merval en A, parte de lo que agregan las noticias podría ser el mercado.
+- **Cuándo se decidió:** después de ver los resultados sin el Merval (commit `fed91bc`). Antes de correrlo se esperaba que la conclusión no cambiara.
+- **Resultado:**
+  - logística: ΔAUC de +0,013 [−0,021; +0,073] pasó a +0,006 [−0,019; +0,051];
+  - random forest: de −0,024 a −0,029;
+  - k sigue en 10.

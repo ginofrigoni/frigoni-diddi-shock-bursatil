@@ -83,15 +83,15 @@ def armar_panel(ventana=20, portal=False, regimen=False):
                                                   on=["ticker", "rueda"], how="left")
     d = d.sort_values(["ticker", "rueda"]).reset_index(drop=True)
     d["regimen_num"] = d["regimen_filtrado"].map(REGIMEN)
-    d = mc.con_rezagos(d, ["retorno", "vol_anormal", "vix_arg", "ines", "sentimiento_propio", "hubo_noticia", "regimen_num"],
+    d = mc.con_rezagos(d, ["retorno", "ret_merval", "vol_anormal", "vix_arg", "ines", "sentimiento_propio", "hubo_noticia", "regimen_num"],
                        grupo="ticker", sufijos={"vix_arg": "vix", "ines": "inesperado", "sentimiento_propio": "propio",
                                                 "regimen_num": "regimen"})
     g = d.groupby("ticker")
     d["rueda_siguiente"] = g["rueda"].shift(-1)
     d["retorno_siguiente"] = g["retorno"].shift(-1)
     d["sube"] = (d["retorno_siguiente"] > 0).astype(int)
-    mercado = ["retorno", "vol_anormal", "vix"] + (["regimen"] if regimen else [])
-    noticias = ["inesperado", "propio", "hubo_noticia"]
+    mercado = mc.NP_MERCADO + (["regimen"] if regimen else [])
+    noticias = mc.NP_NOTICIAS
 
     def va(k):
         return mc.columnas_k(mercado, k)
@@ -113,13 +113,13 @@ def armar_mercado(ventana=20, portal=False, regimen=False):
     d["rueda_siguiente"] = d["rueda"].shift(-1)
     d["ines_siguiente"] = d["ines"].shift(-1)
     d["sentimiento_sube"] = (d["ines_siguiente"] > 0).astype(int)
-    propias = ["inesperado"] + (["regimen"] if regimen else [])
+    propias = mc.PS_PROPIAS + (["regimen"] if regimen else [])
 
     def va(k):
         return mc.columnas_k(propias, k)
 
     def vb(k):
-        return mc.columnas_k(propias + ["ret_merval", "vix"], k)
+        return mc.columnas_k(propias + mc.PS_MERCADO, k)
 
     d = d[d[vb(mc.K_MAX) + ["ines_siguiente"]].notna().all(axis=1)].reset_index(drop=True)
     return d, "sentimiento_sube", va, vb
