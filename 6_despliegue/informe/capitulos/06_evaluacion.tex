@@ -139,12 +139,22 @@ discontinua es el 0. Fuente: elaboración propia (\carpeta{5_evaluacion/anexo}).
         variantes}, entre \dato{rob.precio_a_sentimiento_delta_auc_min_logistica@s3} y
         \dato{rob.precio_a_sentimiento_delta_auc_max_logistica@s3}, y su intervalo excluye el 0 en
         \dato{rob.precio_a_sentimiento_variantes_que_aportan_logistica} (con random forest, en
-        \dato{rob.precio_a_sentimiento_variantes_que_aportan_rf}). Sobrevive al régimen, a otros
-        dos cortes del test, a sacar los días electorales y a sacar abril de 2026. No alcanza en
-        tres casos:
+        \dato{rob.precio_a_sentimiento_variantes_que_aportan_rf}). En cada variante, $k$ se vuelve
+        a elegir por validación, con la misma regla que en el modelo principal. El resultado
+        sobrevive al régimen, al test desde el 01/01/2026 y a sacar los días electorales. No
+        alcanza en cinco casos:
         \begin{itemize}
+          \item con el \textbf{test desde el 01/03/2026} y \textbf{sin abril de 2026}, el
+                $\Delta$AUC es del mismo tamaño que en el principal
+                (\dato{rob.corte_2026_03.ps.logistica.delta_auc@s3} y
+                \dato{rob.sin_abril_2026.ps.logistica.delta_auc@s3}). Pero con unas 40 ruedas de
+                test, el intervalo toca el 0 por poco: su extremo inferior es
+                \dato{rob.corte_2026_03.ps.logistica.ic95_inf@s3} y
+                \dato{rob.sin_abril_2026.ps.logistica.ic95_inf@s3}. Con random forest, el corte del
+                01/03 sí alcanza;
           \item con una ventana de \textbf{10 ruedas}, porque el «habitual» de dos semanas es más
-                ruidoso y el objetivo se vuelve más difícil de predecir;
+                ruidoso y el objetivo se vuelve más difícil de predecir: el $\Delta$AUC baja a
+                \dato{rob.ventana_10.ps.logistica.delta_auc@s3};
           \item con una ventana de \textbf{60 ruedas}, porque se pierden las primeras 60 ruedas y
                 quedan \dato{rob.ventana_60.ps.logistica.filas_entrenamiento} para entrenar: el
                 intervalo es muy ancho;

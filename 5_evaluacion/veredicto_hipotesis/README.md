@@ -10,13 +10,15 @@ Aplica el criterio de aceptación de H1, fijado antes de ver los resultados, a l
 | Parte del criterio | Resultado | ¿Cumple? |
 |---|---|---|
 | 1. FinBETO supera a la referencia | F1 macro 0,697 contra 0,542 (+15,5 puntos) | ✅ |
-| 2a. Noticias → precio | ΔAUC −0,012 [−0,054; +0,036] | ❌ |
-| 2b. Precio → sentimiento | ΔAUC **+0,152 [+0,074; +0,267]** | ✅ |
+| 2a. Noticias → precio | ΔAUC +0,013 [−0,021; +0,073] (k = 10) | ❌ |
+| 2b. Precio → sentimiento | ΔAUC **+0,130 [+0,036; +0,255]** (k = 1) | ✅ |
 | 2. Al menos una dirección | precio → sentimiento | ✅ |
 | **Veredicto** | **Se rechaza H0: se acepta H1** | |
 
+El criterio usa la regresión logística. Con random forest: noticias → precio −0,024 [−0,081; +0,058]; precio → sentimiento +0,106 [+0,002; +0,247].
+
 **Contexto para la discusión:**
-- precio → sentimiento aporta en 6 de 9 variantes de robustez; el ΔAUC es positivo en las 9;
+- precio → sentimiento: el ΔAUC es positivo en las 9 variantes de robustez, y su intervalo excluye el 0 en 4 de 9 con la regresión logística y en 5 de 9 con el random forest;
 - noticias → precio no aporta en ninguna de las 9;
 - Granger da retorno → sentimiento en 14 de 17 empresas, y sentimiento → retorno en 0 de 17.
 

@@ -104,7 +104,7 @@ Ningún número de la tesina se escribe a mano: `6_despliegue/informe/numeros.py
 
 | Parte | Cómo |
 |---|---|
-| **Todo el pipeline** | `python correr_todo.py`. Corre todos los pasos en orden (unos 2 minutos), verifica los **56 controles automáticos** y compara los **82 archivos de resultados** con la corrida anterior. Opciones: `--con-robustez` (unos 25 minutos), `--con-informe` (compila el PDF) y `--con-gpu` (reentrena FinBETO) |
+| **Todo el pipeline** | `python correr_todo.py`. Corre todos los pasos en orden (unos 2 minutos), verifica los **56 controles automáticos** y compara los **82 archivos de resultados** con la corrida anterior. Opciones: `--con-robustez` (unos 105 minutos), `--con-informe` (compila el PDF) y `--con-gpu` (reentrena FinBETO) |
 | **Entorno** | Python 3.14 con `requirements.txt`. Para `--con-gpu`, un entorno con torch y CUDA (ver `requirements.txt`) |
 | **Tesina** | Desde `6_despliegue/informe`, `python compilar_tesina.py` genera el PDF, con [tectonic](https://tectonic-typesetting.github.io/) en `~/tools/tectonic/tectonic.exe` |
 | **Corpus** | Los scrapers están en `2_comprension_de_los_datos/noticias/scripts_recoleccion` como documentación. La recolección usa credenciales de Internet Archive en un `.env`, que no se sube: copiar `.env.example` y completarlo |

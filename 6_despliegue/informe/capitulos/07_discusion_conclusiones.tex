@@ -91,17 +91,21 @@ prensa económica en español rioplatense, que no existían.
         tranquilo; \citet{garcia2013} encontró que el sentimiento anticipa los retornos sobre todo
         en las recesiones, un período que esta ventana no tiene.
   \item \textbf{El efecto se achica con el sentimiento ajustado por portal.} Si a cada nota se le
-        resta el promedio de su portal, el $\Delta$AUC de precio \flecha{} sentimiento baja a
-        \dato{rob.sentimiento_por_portal.ps.logistica.delta_auc@s3} y su intervalo incluye el 0.
+        resta el promedio de su portal, el $\Delta$AUC de precio \flecha{} sentimiento baja de
+        \dato{ps.d.logistica.delta_auc@s3} a \dato{rob.sentimiento_por_portal.ps.logistica.delta_auc@s3}
+        y su intervalo incluye el 0.
         Puede indicar que parte del efecto viene de \textit{qué} portales publican en cada rueda,
         por ejemplo, de los que hacen la crónica del cierre. Es una hipótesis que no se verificó.
   \item \textbf{El tamaño depende de la ventana.} Con 10 o con 60 ruedas el $\Delta$AUC sigue
-        siendo positivo, pero su intervalo incluye el 0.
+        siendo positivo, pero se achica y su intervalo incluye el 0.
+  \item \textbf{Con tests más cortos, el intervalo toca el 0.} Con el test desde el 01/03/2026 o
+        sin abril de 2026 quedan unas 40 ruedas: el $\Delta$AUC no cambia de tamaño, pero el
+        extremo inferior del intervalo queda apenas por debajo de 0.
   \item \textbf{Las etiquetas no tienen revisión humana.} El F1 de FinBETO mide su acuerdo con Gemma,
         no con un criterio humano.
   \item \textbf{El corpus.} El \dato{regla17.pct_hora_sospechosa}\% de las notas tiene una hora
         por defecto, que puede mandarla a la rueda equivocada; abril de 2026 no tiene notas de
-        iProfesional (sacarlo no cambia el resultado); y el sentimiento propio solo se pudo medir
+        iProfesional (sacarlo no cambia el tamaño del efecto); y el sentimiento propio solo se pudo medir
         en \dato{dataset.empresas} empresas.
   \item \textbf{Los datos.} Un año de ruedas, datos diarios, que no ordenan lo que pasa dentro de
         una rueda, y precios en pesos nominales.
