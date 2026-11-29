@@ -51,7 +51,12 @@ tiene \textbf{\dato{corpus.notas} notas} de \dato{corpus.portales} portales, rec
 en el relleno y en los metadatos \citep{foley2026wcxb}, y los duplicados distorsionan cualquier
 modelo que se entrene con ese texto \citep{lee2021dedup}, por lo que un corpus web tiene que
 auditarse antes de usarse \citep{dodge2021c4}. La auditoría encontró cinco problemas, cada uno con
-su solución (tabla~\ref{tab:depuracion}).
+su solución (tabla~\ref{tab:depuracion}). De las \textbf{14.667 notas recolectadas} se eliminaron
+655, en tres pasos: 219 duplicadas (205 de Clarín descargadas dos veces y 14 publicadas en dos
+secciones), 17 que no eran noticias (2 índices de sección, 9 avisos de suscripción y 6 con fecha
+fuera de la ventana) y 419 de plantilla («Dólar hoy», Pix, menús y notas repetidas con otra fecha).
+Quedan \dato{corpus.notas}. Cada nota eliminada figura, con su motivo, en
+\carpeta{2_comprension_de_los_datos/noticias/documentacion}.
 
 \begin{table}[H]
 \centering\small

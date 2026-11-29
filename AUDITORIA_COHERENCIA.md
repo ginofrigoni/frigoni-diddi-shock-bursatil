@@ -11,6 +11,26 @@
 
 Cada afirmación sobre el método se comparó con el código. Cada número de las diapositivas se buscó entre los valores que genera el código (`6_despliegue/informe/generado/`).
 
+## El informe, alineado con la presentación (29/11/2026)
+
+**Por qué:** el informe seguía contando la historia del proyecto, con la verificación con VAR y Granger, comparaciones con la «versión anterior» y los desaciertos del camino, mientras que la presentación cuenta solo lo que se hizo: el modelo A contra B, con regresión logística y random forest, y el ΔAUC. Rama `sin-var-granger`.
+
+| Qué | Cómo quedó |
+|---|---|
+| VAR y Granger | Fuera de todo el proyecto: script y salidas, `correr_todo.py`, veredicto, secciones 2.3 y 6.4, párrafo del cap. 1 sobre la versión anterior, sigla, tres referencias, READMEs, guion y nota de la diapositiva 29 |
+| Resumen | Decía «en ninguna de nueve variantes» (con la logística son 2 de 9); ahora dice que el intervalo incluye el 0. Nombra las siete variables y el sentimiento de cada empresa |
+| Cap. 1 | H1 y H0 con el texto de la diapositiva 5; el criterio de precio → sentimiento habla de cada empresa y aclara que el intervalo es el de la regresión logística |
+| Cap. 3 | El paso de 14.667 notas recolectadas a 14.012, como en la diapositiva 11 |
+| Cap. 4 | Sin comparaciones con la versión anterior. La sección «De cuatro clases a tres» se reemplazó por un párrafo en el etiquetado: las mixtas se cuentan como neutras. Nueva tabla de correlación de las variables del mercado, como en la diapositiva 17 |
+| Cap. 5 | Los tres cambios posteriores, en una línea, como la diapositiva 7 |
+| Cap. 6 | Línea base en el texto; matrices de confusión del random forest; nueva sección 6.3 «Empresa por empresa» con las cinco mejores y las cinco peores, como la diapositiva 30. La versión del mercado ya no se nombra en el cuerpo |
+| Cap. 7 | Sale «Lo que salió mal en el camino y se corrigió»; la sección se llama «Límites». El límite del ajuste por portal ya no se apoya en la versión del mercado |
+| Anexos | A: sin la versión anterior, con `correr_todo.py`; D (precio → sentimiento del mercado) se presenta como una variante; E (regímenes) sin cambios |
+| Números dentro de fórmulas | Seis ΔAUC salían como «+0, 094»; ahora salen como texto |
+| Reproducibilidad | 19 minutos, 64 de 64 controles, 103 de 103 resultados idénticos (sin las tres salidas de Granger) |
+
+**Queda para decidir:** el subtítulo de la portada, del resumen y del README raíz, «un enfoque basado en análisis de sentimiento y modelos de series temporales», viene del plan inicial. La presentación usa «Una metodología de ciencia de datos para medir el sentimiento de las noticias económicas argentinas y evaluar su relación con el mercado».
+
 ## Cierre estructural (29/11/2026): hallazgos de las fases 1 a 4
 
 Revisión para dejar alineados la presentación, su PDF, el informe, los README, el código y la estructura de carpetas. Las fases 1 a 4 fueron solo de lectura; cada punto se debate y se corrige en un commit aparte de la rama `cierre-6.2`.

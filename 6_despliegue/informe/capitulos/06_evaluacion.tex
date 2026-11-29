@@ -14,16 +14,14 @@ hipótesis.
 del azar (tabla~\ref{tab:res-np}): con regresión logística, el modelo A, solo con datos del
 mercado, obtiene un AUC de \dato{np.m.logistica.A.auc@3}, y el modelo B, con noticias,
 \dato{np.m.logistica.B.auc@3}. La diferencia es
-$\Delta\text{AUC} = \dato{np.d.logistica.delta_auc@s3}$, con un intervalo del 95\% de
+$\Delta$AUC $=$ \dato{np.d.logistica.delta_auc@s3}, con un intervalo del 95\% de
 [\dato{np.d.logistica.ic95_inf@s3};\ \dato{np.d.logistica.ic95_sup@s3}], que incluye el 0. El
-random forest dice lo mismo: $\Delta\text{AUC} = \dato{np.d.random_forest.delta_auc@s3}$
+random forest dice lo mismo: $\Delta$AUC $=$ \dato{np.d.random_forest.delta_auc@s3}
 [\dato{np.d.random_forest.ic95_inf@s3};\ \dato{np.d.random_forest.ic95_sup@s3}]. Predecir si una
 acción sube mañana es difícil con cualquier información diaria, y el sentimiento de las noticias
 no agrega nada a lo que ya dicen el retorno de la acción y el del Merval, el volumen y el VIX.
-Ese resultado junta las \dato{dataset.empresas} empresas. El anexo~\ref{anx:porempresa} calcula la
-misma nota empresa por empresa: el intervalo queda entero por encima de 0 en
-\dato{pemp.np_logistica_aportan} de las \dato{pemp.empresas} con regresión logística, y en
-\dato{pemp.np_random_forest_aportan} con random forest.
+La línea base, que predice siempre «no sube», acierta el \dato{np.m.base.accuracy@pct1}\% de las
+filas del test.
 
 \begin{table}[H]
 \centering\small
@@ -49,6 +47,26 @@ Fuente: elaboración propia (\carpeta{4_modelado/noticias_a_precio}).}
 \label{fig:res-np}
 \end{figure}
 
+Las matrices de confusión del random forest (tabla~\ref{tab:rf-np}) dicen lo mismo: agregar las
+noticias no mejora la predicción.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Modelo A}} & \multicolumn{2}{c}{\textbf{Modelo B}} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+\textbf{Real} & \textbf{Predice no sube} & \textbf{Predice sube} & \textbf{Predice no sube} & \textbf{Predice sube} \\
+\midrule
+No subió & \dato{np.m.random_forest.A.tn} & \dato{np.m.random_forest.A.fp} & \dato{np.m.random_forest.B.tn} & \dato{np.m.random_forest.B.fp} \\
+Subió & \dato{np.m.random_forest.A.fn} & \dato{np.m.random_forest.A.tp} & \dato{np.m.random_forest.B.fn} & \dato{np.m.random_forest.B.tp} \\
+\bottomrule
+\end{tabular}
+\caption{Noticias \flecha{} precio, random forest: matrices de confusión en el test, con el umbral de 0,5.
+Fuente: elaboración propia (\carpeta{4_modelado}).}
+\label{tab:rf-np}
+\end{table}
+
 % ---------------------------------------------------------------------
 \section{Precio \flecha{} sentimiento}
 \label{sec:res-ps}
@@ -58,18 +76,13 @@ solo las noticias, el modelo A predice si las noticias de mañana sobre una empr
 positivas que su habitual con un AUC de \dato{ps.m.logistica.A.auc@3}: el azar. Al agregar el
 retorno de la acción y el del Merval, el volumen anormal y el VIX, el modelo B sube a
 \textbf{\dato{ps.m.logistica.B.auc@3}} (tabla~\ref{tab:res-ps}):
-$\Delta\text{AUC} = \textbf{\dato{ps.d.logistica.delta_auc@s3}}$, con un intervalo del 95\% de
+$\Delta$AUC $=$ \textbf{\dato{ps.d.logistica.delta_auc@s3}}, con un intervalo del 95\% de
 [\dato{ps.d.logistica.ic95_inf@s3};\ \dato{ps.d.logistica.ic95_sup@s3}], que queda entero por
-encima de 0. El random forest lo confirma: $\Delta\text{AUC} = \dato{ps.d.random_forest.delta_auc@s3}$
+encima de 0. El random forest lo confirma: $\Delta$AUC $=$ \dato{ps.d.random_forest.delta_auc@s3}
 [\dato{ps.d.random_forest.ic95_inf@s3};\ \dato{ps.d.random_forest.ic95_sup@s3}].
 
-Ese resultado junta las \dato{dataset.empresas} empresas. Empresa por empresa
-(anexo~\ref{anx:porempresa}), el $\Delta$AUC de la regresión logística es positivo en
-\dato{pemp.ps_logistica_delta_positivo} de las \dato{pemp.empresas}, y su intervalo queda entero por
-encima de 0 en \dato{pemp.ps_logistica_aportan} (\dato{pemp.ps_logistica_aportan:det}). La versión
-anterior de esta dirección, que predecía el sentimiento del mercado con una fila por rueda
-(anexo~\ref{anx:psmercado}), dice lo mismo: $\Delta$AUC $=$ \dato{psm.d.logistica.delta_auc@s3}
-[\dato{psm.d.logistica.ic95_inf@s3};\ \dato{psm.d.logistica.ic95_sup@s3}].
+La línea base, que predice siempre «no fue más positivo», acierta el
+\dato{ps.m.base.accuracy@pct1}\% de las filas del test.
 
 \begin{table}[H]
 \centering\small
@@ -95,6 +108,25 @@ separa de la diagonal. Centro y derecha: matrices de confusión. Fuente: elabora
 \label{fig:res-ps}
 \end{figure}
 
+Con el random forest, agregar el mercado también mejora la predicción (tabla~\ref{tab:rf-ps}).
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Modelo A}} & \multicolumn{2}{c}{\textbf{Modelo B}} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+\textbf{Real} & \textbf{Predice no} & \textbf{Predice sí} & \textbf{Predice no} & \textbf{Predice sí} \\
+\midrule
+No fue más positivo & \dato{ps.m.random_forest.A.tn} & \dato{ps.m.random_forest.A.fp} & \dato{ps.m.random_forest.B.tn} & \dato{ps.m.random_forest.B.fp} \\
+Fue más positivo & \dato{ps.m.random_forest.A.fn} & \dato{ps.m.random_forest.A.tp} & \dato{ps.m.random_forest.B.fn} & \dato{ps.m.random_forest.B.tp} \\
+\bottomrule
+\end{tabular}
+\caption{Precio \flecha{} sentimiento, random forest: matrices de confusión en el test, con el umbral de 0,5.
+Fuente: elaboración propia (\carpeta{4_modelado}).}
+\label{tab:rf-ps}
+\end{table}
+
 \textbf{Qué variable pesa.} En esta dirección la validación eligió $k=\dato{ps.k}$: los datos de hoy
 y de ayer. En el modelo B, la variable con el coeficiente más grande, lejos de las demás, es el
 \textbf{retorno de la propia acción hoy} (coeficiente estandarizado
@@ -111,6 +143,49 @@ de las filas (\dato{ps.pct_clase_1_entrenamiento@pct1}\% en el entrenamiento). C
 el modelo B tiene una balanced accuracy de \dato{ps.m.logistica.B.balanced_accuracy@3}, contra
 \dato{ps.m.logistica.A.balanced_accuracy@3} del modelo A. El AUC, que no depende del umbral, es la
 métrica que corresponde para comparar A y B.
+
+% ---------------------------------------------------------------------
+\section{Empresa por empresa}
+\label{sec:res-empresa}
+
+Los resultados anteriores juntan las \dato{dataset.empresas} empresas. Para ver cómo le va a cada
+una, se calculó la misma nota con las filas de cada empresa por separado, con los mismos modelos y
+sin reentrenar (anexo~\ref{anx:porempresa}). La tabla~\ref{tab:ranking} muestra las cinco con
+mayor y las cinco con menor $\Delta$AUC de la regresión logística, en cada dirección.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabular}{@{}lcc@{\hspace{14pt}}lcc@{}}
+\toprule
+\multicolumn{3}{@{}c}{\textbf{Noticias \flecha{} precio}} & \multicolumn{3}{c@{}}{\textbf{Precio \flecha{} sentimiento}} \\
+\cmidrule(r{8pt}){1-3}\cmidrule(l){4-6}
+\textbf{Empresa} & \textbf{Logística} & \textbf{RF} & \textbf{Empresa} & \textbf{Logística} & \textbf{RF} \\
+\midrule
+\tabla{ranking_empresas}
+\bottomrule
+\end{tabular}
+\caption{Las cinco empresas con mayor y menor $\Delta$AUC en el test, en cada dirección, con
+regresión logística; al lado, el del random forest. En negrita, los intervalos de la logística que
+quedan enteros de un lado del 0. Fuente: elaboración propia (\carpeta{5_evaluacion/anexo}).}
+\label{tab:ranking}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Noticias \flecha{} precio:} el intervalo queda entero por encima de 0 en
+        \dato{pemp.np_logistica_aportan} de las \dato{pemp.empresas} con regresión logística, y en
+        \dato{pemp.np_random_forest_aportan} con random forest.
+  \item \textbf{Precio \flecha{} sentimiento:} el $\Delta$AUC de la regresión logística es positivo
+        en \dato{pemp.ps_logistica_delta_positivo} de las \dato{pemp.empresas}; su intervalo queda
+        entero por encima de 0 en \dato{pemp.ps_logistica_aportan} (\dato{pemp.ps_logistica_aportan:det})
+        y entero por debajo en \dato{pemp.ps_logistica_empeoran} (\dato{pemp.ps_logistica_empeoran:det}).
+        El random forest da el mismo signo en \dato{pemp.ps_mismo_signo_en_los_dos} de las
+        \dato{pemp.empresas}.
+\end{itemize}
+
+Aluar e YPF quedan entre las cinco peores en las dos direcciones; Cresud, TGS y Transener cambian
+de lado de una dirección a la otra. Con \dato{pemp.np_ruedas_test_por_empresa_min} ruedas de test
+por empresa, o menos en precio \flecha{} sentimiento, los intervalos de cada empresa son anchos: el
+ranking es descriptivo, y la hipótesis se decide con las \dato{dataset.empresas} empresas juntas.
 
 % ---------------------------------------------------------------------
 \section{Robustez}

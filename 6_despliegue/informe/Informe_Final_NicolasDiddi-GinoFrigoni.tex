@@ -195,14 +195,14 @@ ella. Con oraciones etiquetadas por un modelo de lenguaje se entrenó FinBETO, u
 prensa económica que clasifica cada oración como positiva, negativa o neutra: en noticias que no vio
 alcanza un F1 macro de \dato{fb.f1_macro_media@3}, contra \dato{fbcmp.completo.referencia_f1_macro@3}
 de un modelo de sentimiento en español ya existente. Con FinBETO y el reconocimiento de entidades se
-midieron el sentimiento inesperado de cada rueda y el sentimiento propio de \dato{dataset.empresas}
-empresas, que se unieron con el retorno, el volumen anormal y un VIX argentino de volatilidad
-realizada, en \dato{dataset.ruedas} ruedas de mayo de 2025 a abril de 2026. La relación se puso a
+midieron el sentimiento inesperado de cada rueda, el sentimiento propio de \dato{dataset.empresas}
+empresas y si hubo noticia de cada una, que se unieron con el retorno de la acción y del Merval, el
+volumen anormal y un VIX argentino de volatilidad realizada, en \dato{dataset.ruedas} ruedas de mayo de 2025 a abril de 2026. La relación se puso a
 prueba con un modelo predictivo, regresión logística y random forest, comparando un modelo sin la
 información del otro lado contra uno con ella, en los últimos tres meses, que ningún modelo vio al
 entrenar. El sentimiento no mejoró la predicción de si una acción sube al día siguiente
 ($\Delta$AUC $=$ \dato{np.d.logistica.delta_auc@s3}, con un intervalo que incluye el 0). El
-mercado, en cambio, sí mejoró la predicción del sentimiento de las noticias de la rueda siguiente
+mercado, en cambio, sí mejoró la predicción del sentimiento de las noticias de cada empresa en la rueda siguiente
 ($\Delta$AUC $=$ \dato{ps.d.logistica.delta_auc@s3}, intervalo del 95\% de
 \dato{ps.d.logistica.ic95_inf@s3} a \dato{ps.d.logistica.ic95_sup@s3}). Se acepta la hipótesis: la metodología mide el sentimiento y lo
 relaciona con el mercado. La relación va en una sola dirección: en el período estudiado, los medios

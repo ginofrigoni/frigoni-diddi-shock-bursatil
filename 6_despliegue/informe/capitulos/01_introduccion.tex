@@ -36,11 +36,11 @@ ruedas anteriores (sección~\ref{sec:inesperado}).
 \begin{quote}
 \textbf{Hipótesis (H1).} Es posible construir una metodología de ciencia de datos que mida el
 sentimiento de las noticias económicas argentinas y lo relacione con el comportamiento de las
-acciones que cotizan en BYMA.
+acciones de BYMA.
 
-\textbf{Hipótesis nula (H0).} No es posible construir esa metodología: o el sentimiento no se
-puede medir mejor que con un modelo genérico, o no se relaciona con el comportamiento de las
-acciones en ninguna dirección.
+\textbf{Hipótesis nula (H0).} No es posible desarrollar una metodología de ciencia de datos que
+permita medir el sentimiento de las noticias económicas argentinas y establecer una relación
+predictiva significativa con el comportamiento de las acciones de BYMA.
 \end{quote}
 
 H0 es la negación exacta de H1. Para que la hipótesis no sea trivialmente verdadera, se fijó de
@@ -57,11 +57,11 @@ tienen que cumplir a la vez:
         \begin{itemize}
           \item \textit{noticias \flecha{} precio}: el sentimiento ayuda a predecir si la acción
                 sube en la rueda siguiente;
-          \item \textit{precio \flecha{} sentimiento}: el mercado ayuda a predecir si el
-                sentimiento de las noticias de la rueda siguiente es más positivo que lo habitual.
+          \item \textit{precio \flecha{} sentimiento}: el mercado ayuda a predecir si las
+                noticias de la rueda siguiente sobre cada empresa son más positivas que su habitual.
         \end{itemize}
         «Supera» quiere decir que el intervalo de confianza del 95\% de la diferencia de AUC entre
-        los dos modelos queda entero por encima de 0 (sección~\ref{sec:criterio}).
+        los dos modelos, con regresión logística, queda entero por encima de 0 (sección~\ref{sec:criterio}).
 \end{enumerate}
 
 Las dos direcciones se prueban porque cualquiera de las dos es una relación entre noticias y

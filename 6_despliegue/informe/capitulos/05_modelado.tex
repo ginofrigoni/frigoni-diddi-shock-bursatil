@@ -5,15 +5,9 @@
 Este capítulo corresponde a la cuarta fase de CRISP-DM: cómo se convierte la pregunta en un
 problema de clasificación, qué recibe y qué devuelve cada modelo, y cómo se diseñó la prueba.
 \textbf{Lo que se describe acá se fijó antes de ver los resultados, salvo tres cambios
-posteriores}: cuántas ruedas hacia atrás mira el modelo ($k$, que pasó de 5 fijo a elegirse por
-validación, uno por dirección); el retorno del Merval en el modelo A de noticias \flecha{} precio,
-que figuraba entre las variables preparadas pero no entraba; y precio \flecha{} sentimiento, que
-pasó a hacerse empresa por empresa, como noticias \flecha{} precio y con las mismas siete
-variables. Los dos primeros se decidieron después de ver resultados y no cambiaron la conclusión. El
-tercero se decidió antes de correrlo, junto con cuál de las dos versiones sería la principal: la
-versión anterior, que predecía el sentimiento del mercado con una fila por rueda, quedó en el
-anexo~\ref{anx:psmercado}. Los tres están documentados, con la fecha y el motivo, en
-\carpeta{4_modelado/README.md}. El criterio de aceptación de H1 no cambió.
+documentados}: cuántas ruedas hacia atrás mira el modelo ($k$), el retorno del Merval y precio
+\flecha{} sentimiento por empresa. Están en \carpeta{4_modelado/README.md}, con la fecha y el
+motivo. El criterio de aceptación de H1 no cambió.
 
 % ---------------------------------------------------------------------
 \section{La comparación: modelo A contra modelo B}

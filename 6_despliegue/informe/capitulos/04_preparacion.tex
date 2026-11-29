@@ -97,7 +97,13 @@ con Ollama y con temperatura 0,1, para que respondiera siempre de la misma maner
 
 Antes de la limpieza, el \dato{gemma.pct_NEU}\% de las oraciones era neutra, el
 \dato{gemma.pct_POS}\% positiva, el \dato{gemma.pct_NEG}\% negativa y el \dato{gemma.pct_MIXTO}\%
-mixta. La tabla~\ref{tab:ejemplos} muestra ejemplos elegidos al azar (con semilla fija) entre
+mixta. \textbf{Las mixtas se cuentan como neutras}: combinan señales de los dos signos («no brinda
+financiación directa, pero hay bancos dispuestos a otorgar créditos»), y en el sentimiento neto
+(sección~\ref{sec:sentimiento}) valen 0, igual que las neutras. Así FinBETO clasifica en tres
+clases ordenadas ($+1$, $0$, $-1$), las mismas que el modelo de referencia. Se pierde el matiz de
+«buena y mala noticia a la vez», que queda como línea futura.
+
+La tabla~\ref{tab:ejemplos} muestra ejemplos elegidos al azar (con semilla fija) entre
 oraciones de noticias que FinBETO no vio al entrenar, con la razón que dio Gemma y lo que predijo
 FinBETO (sección~\ref{sec:finbeto}).
 
@@ -120,30 +126,6 @@ personas. El F1 de FinBETO mide, entonces, su acuerdo con Gemma, no con un crite
 limitación del trabajo (sección~\ref{sec:limites}).
 
 % ---------------------------------------------------------------------
-\section{De cuatro clases a tres}
-\label{sec:tresclases}
-
-La primera versión de FinBETO clasificaba en cuatro clases, con MIXTO para las oraciones que
-combinan señales de los dos signos («no brinda financiación directa, pero hay bancos dispuestos a
-otorgar créditos»). En esta versión, \textbf{las oraciones MIXTO pasaron a NEU}, sin volver a
-etiquetar. Las razones son tres:
-
-\begin{itemize}
-  \item \textbf{No se usaba la diferencia.} El sentimiento neto de una nota
-        (sección~\ref{sec:sentimiento}) es el porcentaje de oraciones positivas menos el de
-        negativas: las mixtas ya aportaban 0, igual que las neutras. No había forma de justificar
-        dos clases que se tratan igual.
-  \item \textbf{Escala ordenada.} Con POS, NEU y NEG el sentimiento queda en una escala con orden
-        ($+1$, $0$, $-1$). MIXTO no tenía lugar en esa escala: era una clase nominal.
-  \item \textbf{Comparación justa.} El modelo de referencia clasifica en esas mismas tres clases.
-\end{itemize}
-
-Para que lo único que cambie sea la etiqueta, se usaron \textbf{exactamente las mismas oraciones}
-que en la versión anterior, con el mismo sorteo, y recién después se reemplazó MIXTO por NEU
-(\dato{fbdata.mixto_pasadas_a_neu} oraciones). Se pierde el matiz de «buena y mala noticia a la
-vez», que queda para trabajos futuros.
-
-% ---------------------------------------------------------------------
 \section{FinBETO}
 \label{sec:finbeto}
 
@@ -154,9 +136,8 @@ sentimiento se le agrega una capa de salida y se lo ajusta con oraciones etiquet
 conviene seguir el preentrenamiento con texto del propio dominio \citep{gururangan2020dapt}.
 FinBETO es el resultado de los dos pasos sobre la prensa económica argentina.
 
-\textbf{Preentrenamiento continuado.} Se hizo en la versión anterior y no cambió: la tarea de
-adivinar el 15\% de las palabras, ocultas al azar, sobre el texto de 14.667 notas, durante 3
-épocas. Ante la frase «La [MASK] llegó al 3\% mensual según el INDEC», el modelo propone
+\textbf{Preentrenamiento continuado.} Se hizo con la tarea de adivinar el 15\% de las palabras,
+ocultas al azar, sobre el texto de las 14.667 notas recolectadas, durante 3 épocas. Ante la frase «La [MASK] llegó al 3\% mensual según el INDEC», el modelo propone
 «inflación» con probabilidad 0,81: ya habla el idioma de la prensa económica argentina.
 
 \textbf{Ajuste fino.} Las oraciones se dividieron \textbf{por noticia}: todas las oraciones de una
@@ -179,7 +160,7 @@ con \dato{fb.semillas} semillas distintas, porque la prueba es chica.
 \bottomrule
 \end{tabular}
 \caption{División de las oraciones etiquetadas para el ajuste fino, por noticia. NEU incluye las
-oraciones que eran MIXTO. Fuente: elaboración propia
+oraciones mixtas. Fuente: elaboración propia
 (\carpeta{3_preparacion_de_los_datos/sentimiento_finbeto}).}
 \label{tab:division}
 \end{table}
@@ -204,14 +185,13 @@ criterio de aceptación de H1.
 \bottomrule
 \end{tabular}
 \caption{FinBETO contra el modelo de referencia. FinBETO: media de \dato{fb.semillas} semillas.
-\textsuperscript{a}~Modelo final (semilla 42); en la versión anterior, con cuatro clases, era 0,724
-contra 0,546. Fuente: elaboración propia (\carpeta{3_preparacion_de_los_datos/sentimiento_finbeto}).}
+\textsuperscript{a}~Modelo final (semilla 42). Fuente: elaboración propia (\carpeta{3_preparacion_de_los_datos/sentimiento_finbeto}).}
 \label{tab:finbeto}
 \end{table}
 
 La matriz de confusión del modelo final (tabla~\ref{tab:matriz}) muestra dónde se equivoca: casi
 nunca confunde una oración positiva con una negativa; los errores están entre una clase con signo y
-la neutra. De las \dato{fbsplit.test_exmixto} oraciones de prueba que eran MIXTO, clasificó
+la neutra. De las \dato{fbsplit.test_exmixto} oraciones de prueba que Gemma había marcado como mixtas, clasificó
 \dato{fb.exmixto.NEU} como neutras, \dato{fb.exmixto.NEG} como negativas y \dato{fb.exmixto.POS}
 como positivas.
 
@@ -236,8 +216,7 @@ Fuente: elaboración propia (\carpeta{3_preparacion_de_los_datos/sentimiento_fin
 \label{sec:sentimiento}
 
 FinBETO clasificó las \dato{fbclas.oraciones_clasificadas} oraciones del corpus, con la misma
-división en oraciones de la versión anterior, para que el cruce con las entidades
-(sección~\ref{sec:propio}) siga valiendo. Sin contar \dato{fbnota.oraciones_relleno_excluidas}
+división en oraciones que usa el cruce con las entidades (sección~\ref{sec:propio}). Sin contar \dato{fbnota.oraciones_relleno_excluidas}
 oraciones de relleno, cada nota tiene su \textbf{sentimiento neto}:
 \begin{equation}
 S_j = 100\cdot\frac{n^{\text{POS}}_j - n^{\text{NEG}}_j}{n_j},
@@ -245,10 +224,7 @@ S_j = 100\cdot\frac{n^{\text{POS}}_j - n^{\text{NEG}}_j}{n_j},
 donde $n_j$ es la cantidad de oraciones de la nota $j$ y $n^{\text{POS}}_j$ y $n^{\text{NEG}}_j$,
 las positivas y las negativas. Va de $-100$ (todas negativas) a $+100$ (todas positivas). El
 \textbf{sentimiento de la rueda} $\bar S_t$ es el promedio del de sus notas, cada nota con el mismo
-peso. El \dato{fbacuerdo.acuerdo_pct}\% de las oraciones tiene la misma etiqueta que con el modelo
-de cuatro clases (contando MIXTO como NEU), y la serie por rueda correlaciona
-\dato{rueda.correlacion_con_5.0_sent_neto} con la anterior. El modelo nuevo es algo más negativo:
-el promedio del período bajó de $+3{,}9$ a \dato{rueda.sent_neto_media@1} puntos.
+peso. El promedio del período es de \dato{rueda.sent_neto_media@1} puntos.
 
 \textbf{Sentimiento inesperado.}
 \label{sec:inesperado}
@@ -429,17 +405,42 @@ cálculo durante exactamente 20 ruedas. El índice salta el día del shock y cae
 después, aunque ese día el mercado no haga nada especial \citep{papaioannou2014}. La misma regla
 vale para el sentimiento inesperado y el volumen anormal.
 
+\textbf{Cómo se relacionan.} En las \dato{corr.filas} filas del panel, la correlación de Pearson
+entre el tamaño del movimiento de la acción (el retorno sin signo), el volumen anormal y el VIX es
+baja (tabla~\ref{tab:correlacion}). Con el mercado nervioso las acciones se mueven algo más, pero
+la relación es débil (\dato{corr.corr_movimiento_vix@2}); el volumen inusual no tiene relación con
+el VIX (\dato{corr.corr_volumen_vix@2}), porque es propio de cada acción; y los días de
+movimientos grandes se negocia más (\dato{corr.corr_movimiento_volumen@2}). Cuánto sigue cada
+acción al Merval cambia mucho de una a otra: \dato{corr.empresas_merval_mayor_0_8} de las
+\dato{dataset.empresas} tienen una correlación de más de 0,8 con el índice, encabezadas por los
+bancos, y Ternium y Aluar, del acero y el aluminio, quedan por debajo de 0,5. Por eso el VIX y el
+retorno de la acción entran al modelo como variables separadas.
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & \textbf{Movimiento} & \textbf{Volumen anormal} & \textbf{VIX} \\
+\midrule
+Movimiento & 1 & \dato{corr.corr_movimiento_volumen@2} & \dato{corr.corr_movimiento_vix@2} \\
+Volumen anormal & \dato{corr.corr_movimiento_volumen@2} & 1 & \dato{corr.corr_volumen_vix@2} \\
+VIX & \dato{corr.corr_movimiento_vix@2} & \dato{corr.corr_volumen_vix@2} & 1 \\
+\bottomrule
+\end{tabular}
+\caption{Correlación de Pearson entre las variables del mercado, en las \dato{corr.filas} filas
+del panel. Movimiento es el retorno de la acción sin signo. Fuente: elaboración propia
+(\carpeta{3_preparacion_de_los_datos/dataset_unificado}).}
+\label{tab:correlacion}
+\end{table}
+
 % ---------------------------------------------------------------------
 \section{El dataset unificado}
 \label{sec:dataset}
 
 Todo se juntó en una tabla con una fila por acción y por rueda: \dato{dataset.empresas} empresas
 $\times$ \dato{dataset.ruedas} ruedas $=$ \textbf{\dato{dataset.filas_panel} filas}
-(figura~\ref{fig:panorama}). Las dos direcciones del modelo usan esta tabla. Para la versión de la
-dirección inversa que predice el sentimiento del mercado, que quedó en el anexo~\ref{anx:psmercado},
-se armó además una tabla con una fila por rueda. El retorno, el volumen anormal y el VIX
-son idénticos a los de la versión anterior, y la preparación pasó todos sus controles
-automáticos: por ejemplo, ninguna variable de la rueda $t$ usa información posterior al cierre de
+(figura~\ref{fig:panorama}). Las dos direcciones del modelo usan esta tabla. La preparación pasó
+todos sus controles automáticos: por ejemplo, ninguna variable de la rueda $t$ usa información posterior al cierre de
 $t$.
 
 \begin{figure}[H]

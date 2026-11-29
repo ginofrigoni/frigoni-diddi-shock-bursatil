@@ -44,17 +44,16 @@ informe y la presentación. Ningún número del informe se escribió a mano: el 
 \midrule
 \multicolumn{2}{@{}l}{\textit{6\_despliegue}} \\
 \carpeta{informe} & Este documento \\
-\carpeta{presentacion} & Guion de la presentación \\
+\carpeta{presentacion} & La presentación (PPTX y PDF), su guion y las figuras de su anexo \\
 \bottomrule
 \caption{Organización del proyecto. Fuente: elaboración propia.}
 \label{tab:carpetas}
 \end{longtable}
 }
 
-Cada paso de la preparación verifica, además, que reproduce los resultados de la versión anterior
-cuando se le dan sus mismas entradas. Por ejemplo, con las etiquetas de cuatro clases, el
-sentimiento por rueda sale idéntico al anterior. Así se sabe que lo único que cambió es lo que se
-decidió cambiar.
+Todo el proyecto se reproduce con un solo comando, \texttt{python correr\_todo.py}: corre los pasos
+en orden, verifica los controles automáticos de cada uno y compara cada archivo de resultados con
+la corrida anterior, que sale idéntico.
 
 % =====================================================================
 \chapter{Hiperparámetros elegidos y sensibilidad a $k$}
@@ -324,12 +323,11 @@ distinta para cada empresa es otra pregunta, que este anexo no responde.
 \chapter{Precio \flecha{} sentimiento del mercado}
 \label{anx:psmercado}
 
-Hasta el 28/11/2026, precio \flecha{} sentimiento predecía el sentimiento de las noticias del
-mercado en general. Como cada fila era una rueda, solo entraban las variables con un valor por rueda:
-el modelo A usaba el sentimiento inesperado, y el B le sumaba el retorno del Merval y el VIX. Quedaban
-afuera cuatro de las siete variables preparadas, entre ellas el volumen anormal. Se reemplazó por la
-versión por empresa, que usa las siete (capítulo~\ref{cap:modelado}); la decisión, incluida cuál
-sería la principal, se tomó antes de correrla. Esta versión se deja acá porque dice lo mismo.
+Una variante de precio \flecha{} sentimiento predice el sentimiento de las noticias del mercado en
+general, en lugar del de cada empresa. Usa una tabla con una fila por rueda, así que solo entran las
+variables con un valor por rueda: el modelo A usa el sentimiento inesperado, y el B le suma el
+retorno del Merval y el VIX. Dice lo mismo que la versión por empresa del
+capítulo~\ref{cap:evaluacion}.
 
 Con \dato{psm.ruedas_entrenamiento} ruedas de entrenamiento y \dato{psm.ruedas_test} de test, la
 validación eligió $k=\dato{psm.k}$. El modelo A obtiene un AUC de \dato{psm.m.logistica.A.auc@3} y
@@ -351,7 +349,7 @@ seguido por el sentimiento inesperado (\dato{psm.coef.B.inesperado_t0@s3}) y el 
 \tabla{metricas_psm}
 \bottomrule
 \end{tabular}
-\caption{Precio \flecha{} sentimiento del mercado (la versión anterior): métricas en el test
+\caption{Precio \flecha{} sentimiento del mercado: métricas en el test
 (\dato{psm.ruedas_test} ruedas). Modelo A: solo el sentimiento; modelo B: sentimiento más mercado.
 Fuente: elaboración propia (\carpeta{5_evaluacion/anexo}).}
 \label{tab:res-psm}
