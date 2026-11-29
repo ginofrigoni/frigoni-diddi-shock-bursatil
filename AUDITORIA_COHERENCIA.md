@@ -29,7 +29,7 @@ Cada afirmación sobre el método se comparó con el código. Cada número de la
 | Números dentro de fórmulas | Seis ΔAUC salían como «+0, 094»; ahora salen como texto |
 | Reproducibilidad | 19 minutos, 64 de 64 controles, 103 de 103 resultados idénticos (sin las tres salidas de Granger) |
 
-**Queda para decidir:** el subtítulo de la portada, del resumen y del README raíz, «un enfoque basado en análisis de sentimiento y modelos de series temporales», viene del plan inicial. La presentación usa «Una metodología de ciencia de datos para medir el sentimiento de las noticias económicas argentinas y evaluar su relación con el mercado».
+**Subtítulo:** el de la portada, del resumen y del README raíz decía «un enfoque basado en análisis de sentimiento y modelos de series temporales», del plan inicial. Ahora es el de la presentación: «una metodología de ciencia de datos para medir el sentimiento de las noticias económicas argentinas y evaluar su relación con el mercado».
 
 ## Cierre estructural (29/11/2026): hallazgos de las fases 1 a 4
 

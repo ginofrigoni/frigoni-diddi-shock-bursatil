@@ -6,7 +6,7 @@
 
 # Impacto de shocks informativos en el comportamiento bursátil de empresas argentinas
 
-### Un enfoque basado en análisis de sentimiento y modelos de series temporales
+### Una metodología de ciencia de datos para medir el sentimiento de las noticias económicas argentinas y evaluar su relación con el mercado
 
 **Trabajo Final de Grado · Licenciatura en Ciencia de Datos**<br>
 Universidad del Gran Rosario · Seminario de Trabajo Final
