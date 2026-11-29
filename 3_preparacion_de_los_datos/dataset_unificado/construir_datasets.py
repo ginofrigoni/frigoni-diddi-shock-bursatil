@@ -67,7 +67,7 @@ REF_50 = RAIZ.parent / "tesis version 5.0" / "Unión" / "04_dataset_unificado"
 VENTANA_VOL = 20
 VENTANA_SENT_EMPRESA = 20      # ruedas CON noticia de la empresa que forman su «habitual»
 INICIO = "2025-05-05"
-CORTE_TEST = "2026-02-01"      # primera fecha del período de test (decisión pendiente de confirmar; ver PLAN)
+CORTE_TEST = "2026-02-01"      # primera fecha del período de test (fijada el 22/11/2026)
 ECO = 20                       # ruedas en que un salto del día electoral sigue dentro de la ventana del VIX
 
 # ── 1. Mercado ───────────────────────────────────────────────────────────
