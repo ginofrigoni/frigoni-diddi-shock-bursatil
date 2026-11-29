@@ -75,7 +75,7 @@ Esta tesina construye y evalúa una **metodología de ciencia de datos** que **m
 | El mercado ayuda a predecir el sentimiento de cada empresa | ΔAUC **+0,074** [+0,019; +0,141] | ✅ |
 
 - **Las noticias no anticipan al mercado.** Agregar el sentimiento no mejora la predicción de si una acción sube al día siguiente, ni con las 17 empresas juntas ni en ninguna en particular.
-- **El mercado anticipa a las noticias.** Agregar el mercado mejora la predicción del sentimiento de las noticias de cada empresa en la rueda siguiente. Lo que más pesa es el retorno de la propia acción del mismo día. Granger da lo mismo: retorno → sentimiento en 14 de 17 empresas y sentimiento → retorno en 0 de 17.
+- **El mercado anticipa a las noticias.** Agregar el mercado mejora la predicción del sentimiento de las noticias de cada empresa en la rueda siguiente. Lo que más pesa es el retorno de la propia acción del mismo día.
 - **Se rechaza la hipótesis nula:** la metodología mide el sentimiento y lo relaciona con el mercado, en una sola dirección.
 
 <div align="center">
@@ -95,7 +95,7 @@ Cada fase de CRISP-DM es una carpeta, y adentro hay una subcarpeta por tema. Cad
 | 📂 [`2_comprension_de_los_datos/`](2_comprension_de_los_datos/) | El corpus de noticias y los precios de BYMA |
 | 📂 [`3_preparacion_de_los_datos/`](3_preparacion_de_los_datos/) | Regla de las 17:00 · FinBETO · sentimiento por rueda y por empresa · VIX argentino · dataset unificado |
 | 📂 [`4_modelado/`](4_modelado/) | Modelo A contra B: noticias → precio y precio → sentimiento |
-| 📂 [`5_evaluacion/`](5_evaluacion/) | Veredicto sobre la hipótesis · robustez · VAR y Granger |
+| 📂 [`5_evaluacion/`](5_evaluacion/) | Veredicto sobre la hipótesis · robustez · sensibilidad a k · resultado por empresa |
 | 📂 [`6_despliegue/`](6_despliegue/) | La tesina en LaTeX (con los papers citados) y la presentación (PPTX, PDF y guion) |
 
 Ningún número de la tesina se escribe a mano: `6_despliegue/informe/numeros.py` los toma de los resultados al compilar. En el PDF, debajo de cada referencia está la ruta del paper dentro de este repositorio; con un lector de escritorio, la ruta abre el archivo.

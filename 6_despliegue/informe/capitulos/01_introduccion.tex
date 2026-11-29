@@ -148,7 +148,7 @@ el orden en que se ejecuta cada paso. Fuente: elaboración propia.}
 2. Comprensión de los datos & Recolección y auditoría de las noticias; panel de acciones & \ref{cap:datos} \\
 3. Preparación de los datos & Cada nota a su rueda; etiquetado y FinBETO; sentimiento inesperado y propio; retorno de la acción y del Merval, volumen anormal y VIX; dataset unificado & \ref{cap:preparacion} \\
 4. Modelado & Modelo A contra B, regresión logística y random forest, corte temporal & \ref{cap:modelado} \\
-5. Evaluación & Métricas en el test, robustez, verificación clásica y veredicto & \ref{cap:evaluacion} \\
+5. Evaluación & Métricas en el test, robustez y veredicto & \ref{cap:evaluacion} \\
 6. Despliegue & Este informe, la presentación y la reproducibilidad del proyecto & Anexo~\ref{anx:repro} \\
 \bottomrule
 \end{tabularx}
@@ -160,9 +160,3 @@ El trabajo se dividió en dos partes: el \textbf{lado de noticias} (corpus, sent
 entidades), a cargo de Gino Frigoni, y el \textbf{lado bursátil} (panel de acciones y VIX
 argentino), a cargo de Nicolás Diddi. Las fases de modelado y evaluación integran el trabajo de
 ambos.
-
-\textbf{Qué cambió respecto de la versión anterior.} Una versión previa de este trabajo contrastó
-la relación con modelos VAR y pruebas de causalidad de Granger. Siguiendo la devolución de la
-cátedra, la prueba de la hipótesis pasó a ser un modelo predictivo evaluado con métricas de
-ciencia de datos (matriz de confusión, F1 y AUC) en ruedas no vistas. El VAR y Granger quedan como
-verificación clásica en la sección~\ref{sec:verificacion}.

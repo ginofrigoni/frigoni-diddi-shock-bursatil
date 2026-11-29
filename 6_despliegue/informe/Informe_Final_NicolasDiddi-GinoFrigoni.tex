@@ -3,8 +3,8 @@
 %  de empresas argentinas
 %  Gino Frigoni · Nicolás Diddi
 %
-%  Foco: los cuatro instrumentos (corpus, FinBETO, VIX argentino, HMM) y el
-%  experimento que los usa (VAR y Granger).
+%  Foco: la metodología (corpus, FinBETO, variables) y el modelo predictivo
+%  A contra B, con regresión logística y random forest.
 %  Compilar desde esta carpeta:  python compilar_tesina.py
 % =====================================================================
 \documentclass[11pt,a4paper,oneside]{report}
@@ -201,11 +201,10 @@ realizada, en \dato{dataset.ruedas} ruedas de mayo de 2025 a abril de 2026. La r
 prueba con un modelo predictivo, regresión logística y random forest, comparando un modelo sin la
 información del otro lado contra uno con ella, en los últimos tres meses, que ningún modelo vio al
 entrenar. El sentimiento no mejoró la predicción de si una acción sube al día siguiente
-($\Delta$AUC $=$ \dato{np.d.logistica.delta_auc@s3}), en ninguna de nueve variantes de robustez. El
+($\Delta$AUC $=$ \dato{np.d.logistica.delta_auc@s3}, con un intervalo que incluye el 0). El
 mercado, en cambio, sí mejoró la predicción del sentimiento de las noticias de la rueda siguiente
 ($\Delta$AUC $=$ \dato{ps.d.logistica.delta_auc@s3}, intervalo del 95\% de
-\dato{ps.d.logistica.ic95_inf@s3} a \dato{ps.d.logistica.ic95_sup@s3}), y las pruebas de causalidad
-de Granger dan el mismo resultado. Se acepta la hipótesis: la metodología mide el sentimiento y lo
+\dato{ps.d.logistica.ic95_inf@s3} a \dato{ps.d.logistica.ic95_sup@s3}). Se acepta la hipótesis: la metodología mide el sentimiento y lo
 relaciona con el mercado. La relación va en una sola dirección: en el período estudiado, los medios
 económicos argentinos siguieron al mercado.
 
@@ -243,7 +242,6 @@ Rueda & Día hábil de operación en BYMA (de 11:00 a 17:00). \\
 Sentimiento neto & Porcentaje de oraciones positivas menos porcentaje de negativas de una nota. \\
 Sentimiento inesperado & Sentimiento de la rueda menos el promedio de las 20 ruedas anteriores. \\
 Sentimiento propio & Cuánto mejor o peor se habla de una empresa que del mercado, ponderado por la cantidad de oraciones. \\
-VAR & Vector autorregresivo. \\
 VIX argentino & Volatilidad realizada del S\&P~Merval en 20 ruedas, anualizada. \\
 Volumen anormal & Logaritmo del volumen de la rueda menos el promedio de las 20 ruedas anteriores. \\
 $\Delta$AUC & AUC del modelo B (con la información del otro lado) menos AUC del modelo A. \\

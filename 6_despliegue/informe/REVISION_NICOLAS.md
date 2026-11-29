@@ -12,7 +12,7 @@ el **texto y las decisiones**.
 | Volatilidad de cada acción y ranking | **Sale** (no se usa en el modelo) | — |
 | Clustering de familias | **Sale** (decisión D3) | — |
 | Cap. 6 «Los regímenes de mercado» (HMM) | Pasa al **anexo E**, más corto. En el modelo solo se usa como prueba de robustez, con el régimen filtrado | `capitulos/08_anexo.tex` |
-| ADF | **Sale** (solo hacía falta para el VAR) | — |
+| ADF | **Sale** | — |
 
 Cosas para confirmar:
 1. ¿Te parece bien la escala por terciles? Si preferís otra, se cambia en `escala_vix.py`.

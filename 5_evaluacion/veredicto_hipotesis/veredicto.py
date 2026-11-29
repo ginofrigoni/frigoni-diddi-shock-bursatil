@@ -36,7 +36,6 @@ fin = fin.set_index("test").loc["completo"]
 d_np = pd.read_csv(RAIZ / "4_modelado" / "noticias_a_precio" / "salidas" / "delta_auc.csv").set_index("algoritmo")
 d_ps = pd.read_csv(RAIZ / "4_modelado" / "precio_a_sentimiento" / "salidas" / "delta_auc.csv").set_index("algoritmo")
 rob = pd.read_csv(RAIZ / "5_evaluacion" / "anexo" / "salidas" / "robustez.csv")
-vg = pd.read_csv(RAIZ / "5_evaluacion" / "anexo" / "metricas_var_granger.csv").set_index("metrica")
 
 c1 = fin["finbeto_f1_macro"] > fin["referencia_f1_macro"]
 np_aporta = d_np.loc["logistica", "ic95_inf"] > 0
@@ -64,9 +63,6 @@ filas = [
     {"parte": "Robustez precio → sentimiento", "resultado": f"aporta en {int(rob_ps['aporta'].sum())} de {len(rob_ps)} variantes "
                f"(ΔAUC entre {rob_ps['delta_auc'].min():+.3f} y {rob_ps['delta_auc'].max():+.3f})", "cumple": "—"},
     {"parte": "Robustez noticias → precio", "resultado": f"aporta en {int(rob_np['aporta'].sum())} de {len(rob_np)} variantes", "cumple": "—"},
-    {"parte": "Verificación clásica (Granger)",
-     "resultado": f"retorno → sentimiento en {vg.loc['empresas retorno → sentimiento inesperado: p < 0,05', 'valor']} empresas; "
-                  f"sentimiento → retorno en {vg.loc['empresas sentimiento inesperado → retorno: p < 0,05', 'valor']}", "cumple": "—"},
     {"parte": "VEREDICTO", "resultado": "Se rechaza H0: se acepta H1" if (c1 and c2) else "No se rechaza H0", "cumple": "sí" if (c1 and c2) else "no"},
 ]
 V = pd.DataFrame(filas)

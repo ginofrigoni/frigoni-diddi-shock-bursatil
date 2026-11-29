@@ -3,8 +3,8 @@
 \label{cap:evaluacion}
 
 Este capítulo corresponde a la quinta fase de CRISP-DM: los resultados en el test, del 02/02/2026
-al 29/04/2026, que ningún modelo vio al entrenar; las pruebas de robustez; la verificación con la
-econometría clásica; y el veredicto sobre la hipótesis.
+al 29/04/2026, que ningún modelo vio al entrenar; las pruebas de robustez; y el veredicto sobre la
+hipótesis.
 
 % ---------------------------------------------------------------------
 \section{Noticias \flecha{} precio}
@@ -188,49 +188,6 @@ discontinua es el 0. Fuente: elaboración propia (\carpeta{5_evaluacion/anexo}).
 sentimiento, el $\Delta$AUC es positivo en \dato{sens.precio_a_sentimiento_logistica_k_con_delta_positivo},
 y el intervalo excluye el 0 en \dato{sens.precio_a_sentimiento_logistica_k_que_aportan} con regresión
 logística y en \dato{sens.precio_a_sentimiento_random_forest_k_que_aportan} con random forest.
-
-% ---------------------------------------------------------------------
-\section{Verificación clásica: VAR y Granger}
-\label{sec:verificacion}
-
-Como verificación, se repitió la pregunta con la econometría clásica: modelos VAR sobre las
-\dato{rueda.ruedas_con_inesperado} ruedas con sentimiento inesperado, a nivel mercado y para cada
-una de las \dato{dataset.empresas} empresas, con los rezagos elegidos por el criterio de Akaike y
-pruebas de causalidad de Granger en las dos direcciones (tabla~\ref{tab:granger}). Los
-\dato{var.modelos} VAR son estables.
-
-\begin{table}[H]
-\centering\small
-\begin{tabular}{@{}lcc@{}}
-\toprule
-\textbf{Prueba de Granger} & \textbf{Mercado (p)} & \textbf{Empresas con p < 0,05} \\
-\midrule
-\tabla{granger}
-\bottomrule
-\end{tabular}
-\caption{Causalidad de Granger. Por azar se esperaría que menos de una empresa de
-\dato{dataset.empresas} diera p < 0,05. Fuente: elaboración propia (\carpeta{5_evaluacion/anexo}).}
-\label{tab:granger}
-\end{table}
-
-Los dos métodos dicen lo mismo. El sentimiento no anticipa el retorno del Merval
-(p~=~\dato{var.mercado.ines_ret.p}) ni el de ninguna empresa. El retorno sí anticipa el sentimiento:
-en el mercado (p~\dato{var.mercado.ret_ines.p}) y en \dato{var.emp.ret_ines.sig} de las
-\dato{dataset.empresas} empresas, todas con efecto positivo. En la función de impulso-respuesta,
-una suba de un desvío del Merval hace subir el sentimiento de la rueda siguiente
-\dato{var.irf.ret_ines.h1.irf@1} puntos (banda del 95\%: \dato{var.irf.ret_ines.h1.banda_baja@1} a
-\dato{var.irf.ret_ines.h1.banda_alta@1}). Lo mismo pasa con el sentimiento propio de cada empresa:
-después de que su acción sube, se habla de ella mejor que del resto del mercado
-(\dato{var.emp.ret_prop.sig} de \dato{dataset.empresas}).
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\linewidth]{var_granger.png}
-\caption{Verificación clásica. Izquierda y centro: impulso-respuesta del mercado, con banda del
-95\%. Derecha: empresas con p < 0,05 en cada prueba de Granger; la línea discontinua es lo esperado
-por azar. Fuente: elaboración propia (\carpeta{5_evaluacion/anexo}).}
-\label{fig:granger}
-\end{figure}
 
 % ---------------------------------------------------------------------
 \section{Veredicto}

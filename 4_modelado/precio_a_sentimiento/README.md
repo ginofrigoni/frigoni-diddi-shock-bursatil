@@ -33,6 +33,6 @@
 - Logística: **+0,074**, con IC 95 % [+0,019; +0,141] y p = 0,008.
 - Random forest: **+0,094**, con IC 95 % [+0,034; +0,161] y p = 0,0025.
 
-**El mercado sí mejora la predicción del sentimiento de las noticias de cada empresa.** Solo con las noticias, el modelo A queda en el azar. La variable que más pesa en el modelo B es el **retorno de la propia acción hoy** (coeficiente estandarizado +0,66), seguida por el sentimiento inesperado del mercado de hoy (−0,20) y el volumen anormal de ayer (−0,13): si la acción sube hoy, mañana se escribe de esa empresa en un tono más positivo que el habitual. Coincide con la versión del mercado (+0,130, en el anexo) y con Granger: los medios siguen al mercado.
+**El mercado sí mejora la predicción del sentimiento de las noticias de cada empresa.** Solo con las noticias, el modelo A queda en el azar. La variable que más pesa en el modelo B es el **retorno de la propia acción hoy** (coeficiente estandarizado +0,66), seguida por el sentimiento inesperado del mercado de hoy (−0,20) y el volumen anormal de ayer (−0,13): si la acción sube hoy, mañana se escribe de esa empresa en un tono más positivo que el habitual. Coincide con la versión del mercado (+0,130, en el anexo): los medios siguen al mercado.
 
 **Empresa por empresa** (`5_evaluacion/anexo/por_empresa.py`): con la logística, el ΔAUC es positivo en 12 de las 17 empresas, y el intervalo queda entero por encima de 0 en 3 (Cresud, Edenor y MetroGas).

@@ -23,7 +23,7 @@ FASES = [
     ("3. Preparación\nde los datos", ["Regla de las 17:00", "FinBETO (3 clases)", "Sentimiento inesperado",
                                       "Sentimiento propio (NER)", "VIX argentino", "Dataset 17 × 244"], AZUL),
     ("4. Modelado", ["Modelo A contra B", "Logística y random forest", "Noticias → precio", "Precio → sentimiento"], AZUL),
-    ("5. Evaluación", ["Test feb.–abr. 2026", "ΔAUC con IC 95 %", "Robustez y Granger", "Veredicto"], AMBAR),
+    ("5. Evaluación", ["Test feb.–abr. 2026", "ΔAUC con IC 95 %", "Robustez y por empresa", "Veredicto"], AMBAR),
     ("6. Despliegue", ["Informe", "Presentación", "correr_todo.py"], TINTA),
 ]
 

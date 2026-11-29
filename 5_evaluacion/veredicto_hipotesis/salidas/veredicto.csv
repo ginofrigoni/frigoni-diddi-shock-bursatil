@@ -5,5 +5,4 @@ parte,resultado,cumple
 2. Al menos una dirección,precio → sentimiento,sí
 Robustez precio → sentimiento,aporta en 6 de 9 variantes (ΔAUC entre +0.027 y +0.137),—
 Robustez noticias → precio,aporta en 2 de 9 variantes,—
-Verificación clásica (Granger),retorno → sentimiento en 14 de 17 empresas; sentimiento → retorno en 0 de 17,—
 VEREDICTO,Se rechaza H0: se acepta H1,sí
