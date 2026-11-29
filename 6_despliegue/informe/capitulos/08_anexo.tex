@@ -40,7 +40,7 @@ informe y la presentación. Ningún número del informe se escribió a mano: el 
 \midrule
 \multicolumn{2}{@{}l}{\textit{5\_evaluacion}} \\
 \carpeta{veredicto_hipotesis} & El criterio de aceptación aplicado a los resultados \\
-\carpeta{anexo} & Robustez y verificación con VAR y Granger \\
+\carpeta{anexo} & Robustez, resultado por empresa, precio \flecha{} sentimiento del mercado y verificación con VAR y Granger \\
 \midrule
 \multicolumn{2}{@{}l}{\textit{6\_despliegue}} \\
 \carpeta{informe} & Este documento \\
@@ -80,6 +80,221 @@ Precio \flecha{} sentimiento & A & \dato{ps.h.logistica.A.k} & \dato{ps.h.logist
 de cada $k$ está en \carpeta{4_modelado/*/salidas/validacion_por_k.csv}. Fuente: elaboración propia
 (\carpeta{4_modelado}).}
 \label{tab:hiper}
+\end{table}
+
+% =====================================================================
+\chapter{Resultado empresa por empresa}
+\label{anx:porempresa}
+
+En las dos direcciones, el modelo es uno solo por algoritmo: la regresión logística y el random
+forest se entrenan con las filas de las \dato{dataset.empresas} empresas juntas, y la nota de cada
+uno en el test es un único AUC, calculado con todas las filas (capítulo~\ref{cap:evaluacion}). Ese
+número no dice si el modelo anda igual en todas las empresas. Para verlo, se calculó la misma nota con
+las filas de cada empresa por separado, para el modelo A y el B: en noticias \flecha{} precio,
+\dato{pemp.np_ruedas_test_por_empresa_min} ruedas de test por empresa; en precio \flecha{}
+sentimiento, las ruedas de test en que la empresa tiene noticias al día siguiente, entre
+\dato{pemp.ps_ruedas_test_por_empresa_min} (\dato{pemp.ps_ruedas_test_por_empresa_min:det}) y
+\dato{pemp.ps_ruedas_test_por_empresa_max}.
+
+No se reentrenó nada: se usan las mismas probabilidades del test. El intervalo del $\Delta$AUC de
+cada empresa sale del mismo bootstrap que el del modelo principal, por bloques de 5 ruedas, aplicado
+a las ruedas de esa empresa. Es un análisis descriptivo: el criterio de la hipótesis se sigue
+decidiendo con las \dato{dataset.empresas} empresas juntas. Además, con \dato{pemp.empresas}
+intervalos por algoritmo, que alguno quede entero de un lado del 0 puede ser azar.
+
+% ---------------------------------------------------------------------
+\section{Noticias \flecha{} precio}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{por_empresa.png}
+\caption{Noticias \flecha{} precio, empresa por empresa: $\Delta$AUC de cada una, con su intervalo
+del 95\%, con los dos algoritmos. Las empresas están en el mismo orden en los dos paneles. La línea
+continua es el 0; la discontinua, el $\Delta$AUC de las \dato{dataset.empresas} juntas. En rojo, los
+intervalos enteros por debajo de 0. Fuente: elaboración propia (\carpeta{5_evaluacion/anexo}).}
+\label{fig:porempresa}
+\end{figure}
+
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.8cm}lccccc@{}}
+\toprule
+\textbf{Ticker} & \textbf{Empresa} & \textbf{Sector} & \textbf{Ruedas} & \textbf{Subió} & \textbf{AUC A} & \textbf{AUC B} & \textbf{$\Delta$AUC [IC 95\%]} \\
+\midrule
+\tabla{por_empresa_np_logistica}
+\bottomrule
+\end{tabular}
+\caption{Noticias \flecha{} precio, empresa por empresa, con regresión logística: AUC en las ruedas
+de test de cada una. «Subió» es el porcentaje de esas ruedas en que la acción subió al día
+siguiente. Ordenadas por $\Delta$AUC; en negrita, los intervalos que quedan enteros por encima de
+0. Fuente: elaboración propia (\carpeta{5_evaluacion/anexo}).}
+\label{tab:porempresa}
+\end{table}
+
+\textbf{Con regresión logística:}
+\begin{itemize}
+  \item \textbf{En ninguna empresa las noticias mejoran la predicción de forma clara.} El intervalo
+        queda entero por encima de 0 en \dato{pemp.np_logistica_aportan} de las
+        \dato{pemp.empresas}. El $\Delta$AUC es positivo en \dato{pemp.np_logistica_delta_positivo}
+        empresas y negativo en \dato{pemp.np_logistica_delta_negativo}; va de
+        \dato{pemp.np_logistica_delta_auc_min@s3} (\dato{pemp.np_logistica_delta_auc_min:det}) a
+        \dato{pemp.np_logistica_delta_auc_max@s3} (\dato{pemp.np_logistica_delta_auc_max:det}), y
+        su promedio es \dato{pemp.np_logistica_delta_auc_promedio@s3}, casi igual al de las
+        \dato{dataset.empresas} juntas (\dato{np.d.logistica.delta_auc@s3}).
+  \item \textbf{Con \dato{pemp.np_ruedas_test_por_empresa_min} ruedas, la nota de una empresa es
+        poco precisa.} Los intervalos miden en promedio
+        \dato{pemp.np_logistica_ancho_ic_promedio@3}, más del doble que el de las
+        \dato{dataset.empresas} juntas.
+  \item \textbf{La fórmula común no predice igual de bien a todas las empresas.} Con noticias o sin
+        ellas, el AUC cambia mucho de una empresa a otra: el del modelo B va de
+        \dato{pemp.np_logistica_auc_B_min@3} (\dato{pemp.np_logistica_auc_B_min:det}) a
+        \dato{pemp.np_logistica_auc_B_max@3} (\dato{pemp.np_logistica_auc_B_max:det}). En las
+        \dato{pemp.np_logistica_sector_financiero_empresas} del sector financiero, el modelo B
+        promedia \dato{pemp.np_logistica_sector_financiero_auc_B@3}; en las
+        \dato{pemp.np_logistica_sector_utilities_empresas} de servicios públicos,
+        \dato{pemp.np_logistica_sector_utilities_auc_B@3}. Con
+        \dato{pemp.np_ruedas_test_por_empresa_min} ruedas por empresa es una observación, no un
+        resultado.
+\end{itemize}
+
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.8cm}lccccc@{}}
+\toprule
+\textbf{Ticker} & \textbf{Empresa} & \textbf{Sector} & \textbf{Ruedas} & \textbf{Subió} & \textbf{AUC A} & \textbf{AUC B} & \textbf{$\Delta$AUC [IC 95\%]} \\
+\midrule
+\tabla{por_empresa_np_random_forest}
+\bottomrule
+\end{tabular}
+\caption{Noticias \flecha{} precio, empresa por empresa, con random forest. Ordenadas por
+$\Delta$AUC; en negrita, los intervalos que quedan enteros por encima de 0. Fuente: elaboración
+propia (\carpeta{5_evaluacion/anexo}).}
+\label{tab:porempresa-rf}
+\end{table}
+
+\textbf{Con random forest:}
+\begin{itemize}
+  \item \textbf{Tampoco hay ninguna empresa en que las noticias mejoren la predicción de forma
+        clara.} El intervalo queda entero por encima de 0 en \dato{pemp.np_random_forest_aportan} de
+        las \dato{pemp.empresas}. El $\Delta$AUC es positivo en
+        \dato{pemp.np_random_forest_delta_positivo} (\dato{pemp.np_random_forest_delta_positivo:det})
+        y negativo en \dato{pemp.np_random_forest_delta_negativo}, y su promedio es
+        \dato{pemp.np_random_forest_delta_auc_promedio@s3}, cerca del de las
+        \dato{dataset.empresas} juntas (\dato{np.d.random_forest.delta_auc@s3}).
+  \item \textbf{En \dato{pemp.np_random_forest_empeoran} empresa el intervalo queda entero por debajo
+        de 0} (\dato{pemp.np_random_forest_empeoran:det}:
+        \dato{pemp.np.random_forest.YPFD.delta_auc@s3} [\dato{pemp.np.random_forest.YPFD.ic95_inf@s3};
+        \dato{pemp.np.random_forest.YPFD.ic95_sup@s3}]): ahí, agregar las noticias empeora la
+        predicción. Con \dato{pemp.empresas} intervalos, puede ser azar.
+  \item \textbf{Los dos algoritmos coinciden a medias.} El $\Delta$AUC tiene el mismo signo en
+        \dato{pemp.np_mismo_signo_en_los_dos} de las \dato{pemp.empresas} empresas.
+\end{itemize}
+
+% ---------------------------------------------------------------------
+\section{Precio \flecha{} sentimiento}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{por_empresa_ps.png}
+\caption{Precio \flecha{} sentimiento, empresa por empresa: $\Delta$AUC de cada una, con su
+intervalo del 95\%, con los dos algoritmos. Las empresas están en el mismo orden en los dos paneles.
+La línea continua es el 0; la discontinua, el $\Delta$AUC de las \dato{dataset.empresas} juntas. En
+naranja, los intervalos enteros por encima de 0; en rojo, los enteros por debajo. Fuente: elaboración
+propia (\carpeta{5_evaluacion/anexo}).}
+\label{fig:porempresa-ps}
+\end{figure}
+
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.2cm}lccccc@{}}
+\toprule
+\textbf{Ticker} & \textbf{Empresa} & \textbf{Sector} & \textbf{Ruedas} & \textbf{Pos.} & \textbf{AUC A} & \textbf{AUC B} & \textbf{$\Delta$AUC [IC 95\%]} \\
+\midrule
+\tabla{por_empresa_ps_logistica}
+\bottomrule
+\end{tabular}
+\caption{Precio \flecha{} sentimiento, empresa por empresa, con regresión logística: AUC en las
+ruedas de test en que la empresa tiene noticias al día siguiente. «Pos.» es el porcentaje de esas
+ruedas en que sus noticias fueron más positivas que su habitual. Ordenadas por $\Delta$AUC; en
+negrita, los intervalos que quedan enteros por encima de 0. Fuente: elaboración propia
+(\carpeta{5_evaluacion/anexo}).}
+\label{tab:porempresa-ps}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{El efecto está repartido entre las empresas.} Con regresión logística, el
+        $\Delta$AUC es positivo en \dato{pemp.ps_logistica_delta_positivo} de las
+        \dato{pemp.empresas} y su promedio es \dato{pemp.ps_logistica_delta_auc_promedio@s3}, casi
+        igual al de las \dato{dataset.empresas} juntas (\dato{ps.d.logistica.delta_auc@s3}). Con
+        random forest es positivo en \dato{pemp.ps_random_forest_delta_positivo}, con un promedio de
+        \dato{pemp.ps_random_forest_delta_auc_promedio@s3}. No lo explican las empresas con más
+        noticias: en YPF, la de más cobertura, es negativo con los dos algoritmos.
+  \item \textbf{En \dato{pemp.ps_aporta_en_los_dos} empresas el intervalo queda entero por encima
+        de 0 con los dos algoritmos} (\dato{pemp.ps_aporta_en_los_dos:det}). Con regresión
+        logística, en \dato{pemp.ps_logistica_empeoran} queda entero por debajo
+        (\dato{pemp.ps_logistica_empeoran:det}).
+  \item \textbf{Los dos algoritmos coinciden.} El $\Delta$AUC tiene el mismo signo con los dos en
+        \dato{pemp.ps_mismo_signo_en_los_dos} de las \dato{pemp.empresas} empresas.
+  \item \textbf{Con pocas filas, la nota de una empresa es muy imprecisa.} Los intervalos miden en
+        promedio \dato{pemp.ps_logistica_ancho_ic_promedio@3}: las empresas con menos noticias
+        tienen menos de 30 ruedas de test.
+\end{itemize}
+
+\begin{table}[H]
+\centering\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{2.2cm}lccccc@{}}
+\toprule
+\textbf{Ticker} & \textbf{Empresa} & \textbf{Sector} & \textbf{Ruedas} & \textbf{Pos.} & \textbf{AUC A} & \textbf{AUC B} & \textbf{$\Delta$AUC [IC 95\%]} \\
+\midrule
+\tabla{por_empresa_ps_random_forest}
+\bottomrule
+\end{tabular}
+\caption{Precio \flecha{} sentimiento, empresa por empresa, con random forest. Ordenadas por
+$\Delta$AUC; en negrita, los intervalos que quedan enteros por encima de 0. Fuente: elaboración
+propia (\carpeta{5_evaluacion/anexo}).}
+\label{tab:porempresa-ps-rf}
+\end{table}
+
+La conclusión del capítulo~\ref{cap:evaluacion} no cambia: el sentimiento no mejora la predicción
+del precio en ninguna empresa en particular, y el mercado mejora la predicción del sentimiento en la
+mayoría de ellas, con un efecto que se puede afirmar con claridad en unas pocas. Entrenar una fórmula
+distinta para cada empresa es otra pregunta, que este anexo no responde.
+
+% =====================================================================
+\chapter{Precio \flecha{} sentimiento del mercado}
+\label{anx:psmercado}
+
+Hasta el 28/11/2026, precio \flecha{} sentimiento predecía el sentimiento de las noticias del
+mercado en general. Como cada fila era una rueda, solo entraban las variables con un valor por rueda:
+el modelo A usaba el sentimiento inesperado, y el B le sumaba el retorno del Merval y el VIX. Quedaban
+afuera cuatro de las siete variables preparadas, entre ellas el volumen anormal. Se reemplazó por la
+versión por empresa, que usa las siete (capítulo~\ref{cap:modelado}); la decisión, incluida cuál
+sería la principal, se tomó antes de correrla. Esta versión se deja acá porque dice lo mismo.
+
+Con \dato{psm.ruedas_entrenamiento} ruedas de entrenamiento y \dato{psm.ruedas_test} de test, la
+validación eligió $k=\dato{psm.k}$. El modelo A obtiene un AUC de \dato{psm.m.logistica.A.auc@3} y
+el B, \dato{psm.m.logistica.B.auc@3} (tabla~\ref{tab:res-psm}):
+$\Delta$AUC $=$ \dato{psm.d.logistica.delta_auc@s3}
+[\dato{psm.d.logistica.ic95_inf@s3};\ \dato{psm.d.logistica.ic95_sup@s3}], entero por encima de 0.
+El random forest lo confirma: \dato{psm.d.random_forest.delta_auc@s3}
+[\dato{psm.d.random_forest.ic95_inf@s3};\ \dato{psm.d.random_forest.ic95_sup@s3}]. La variable que
+más pesa es el retorno del Merval del mismo día (coeficiente \dato{psm.coef.B.ret_merval_t0@s3}),
+seguido por el sentimiento inesperado (\dato{psm.coef.B.inesperado_t0@s3}) y el VIX
+(\dato{psm.coef.B.vix_t0@s3}).
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+\textbf{Algoritmo} & \textbf{Modelo} & \textbf{AUC} & \textbf{Balanced acc.} & \textbf{F1} & \textbf{Exactitud} \\
+\midrule
+\tabla{metricas_psm}
+\bottomrule
+\end{tabular}
+\caption{Precio \flecha{} sentimiento del mercado (la versión anterior): métricas en el test
+(\dato{psm.ruedas_test} ruedas). Modelo A: solo el sentimiento; modelo B: sentimiento más mercado.
+Fuente: elaboración propia (\carpeta{5_evaluacion/anexo}).}
+\label{tab:res-psm}
 \end{table}
 
 % =====================================================================
