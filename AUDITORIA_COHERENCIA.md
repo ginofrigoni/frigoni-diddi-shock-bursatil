@@ -11,6 +11,51 @@
 
 Cada afirmación sobre el método se comparó con el código. Cada número de las diapositivas se buscó entre los valores que genera el código (`6_despliegue/informe/generado/`).
 
+## Cierre estructural (29/11/2026): hallazgos de las fases 1 a 4
+
+Revisión para dejar alineados la presentación, su PDF, el informe, los README, el código y la estructura de carpetas. Las fases 1 a 4 fueron solo de lectura; cada punto se debate y se corrige en un commit aparte de la rama `cierre-6.2`.
+
+**Lo que ya está bien:**
+- **Reproducibilidad:** `python correr_todo.py` (sin robustez ni GPU) tarda 12 minutos; pasan los 64 controles y los 106 archivos de resultados salen idénticos a la corrida anterior.
+- **Números de la presentación:** cada número de las 37 diapositivas coincide con un valor del informe (`numeros.tex`) o, si no está en el informe, con su archivo de origen: corpus, correlaciones por empresa y entrenamientos de FinBETO.
+- **Informe:** compila sin errores, sin datos faltantes ni citas sin referencia.
+
+### C. Código y reproducibilidad
+
+| # | Dónde | Qué pasa | Propuesta |
+|---|---|---|---|
+| C1 | `correr_todo.py` | No corre `5_evaluacion/anexo/por_empresa.py` ni `precio_a_sentimiento_mercado.py` | Agregarlos en la fase 5, después de los modelos y antes del veredicto |
+| C2 | README raíz y `correr_todo.py` | Dicen «unos 2 minutos», «56 controles», «82 archivos» y robustez «unos 105 minutos» | Poner lo medido: 12 minutos, 64 controles y 106 archivos (cambian un poco con C1), y la robustez con la sensibilidad, unas 2 horas y media (estimado: 55 minutos medidos de precio → sentimiento más unos 100 de noticias → precio) |
+| C3 | Presentación | Tres imágenes (cómo funciona el modelo y los dos gráficos por empresa del anexo A2) se generaron con scripts fuera del repositorio, y `como_funciona_el_modelo.png` quedó en `4_modelado/noticias_a_precio/`, aunque no es una salida del modelo | Un script `6_despliegue/presentacion/figuras_presentacion.py` que las genere desde `numeros.tex`, en `6_despliegue/presentacion/figuras/`, y sacar la imagen de `4_modelado` |
+| C4 | `construir_datasets.py` | El comentario del corte dice «decisión pendiente de confirmar; ver PLAN» | «Fijado el 22/11/2026» |
+
+### R. El relato: informe, presentación y README
+
+| # | Dónde | Qué dice | Propuesta |
+|---|---|---|---|
+| R1 | Capítulo 5 (`05_modelado.tex`, línea 105), `4_modelado/README.md` (líneas 32 y 51), diapositiva 7 (fase 5) y notas de la 28 | «El test se usa una sola vez» | Lo mismo que en la diapositiva 26: «El test no se usa para elegir nada: k y los hiperparámetros salen de la validación» |
+| R2 | Capítulo 5 (métricas), tablas del capítulo 6 y `4_modelado/README.md` | Informan el F1 de los modelos predictivos; la presentación ya no | **A decidir:** dejarlo en las tablas, aclarando que no decide nada, o sacarlo del informe |
+| R3 | `3_preparacion_de_los_datos/dataset_unificado/README.md` | El corte «falta confirmarlo antes de modelar»; habla de 185 y 59 ruedas | Confirmado; aclarar que los modelos usan 156 y 58 (las primeras se pierden por el habitual y por k) |
+| R4 | Presentación e informe | La presentación ya no tiene la discusión (límites), los coeficientes ni el índice del anexo; el informe sí | Está bien así: el informe es más completo. Solo hay que cubrir esos temas en las preguntas probables del guion (D2) |
+
+### D. Documentos del proyecto
+
+| # | Dónde | Qué pasa | Propuesta |
+|---|---|---|---|
+| D1 | `6_despliegue/presentacion/README.md` | Dice que la 6.2 está «en preparación, 35 diapositivas» y que la 6.0 es la vigente | La 6.2 es la vigente, con 37 diapositivas; la 6.0 y la 6.1, versiones anteriores |
+| D2 | `6_despliegue/presentacion/GUION_PRESENTACION.md` | Es el guion de la 6.0: 29 diapositivas, números viejos (0,678; «el Merval de hoy») | **A decidir:** reescribirlo para la 6.2 (quién habla, tiempos y preguntas probables con las respuestas actuales), o retirarlo |
+| D3 | `6_despliegue/presentacion/SIMULACION_PRESENTACION.md` | Guion de la 5.0 y plan de trabajo viejo | **A decidir:** borrarlo o moverlo a una carpeta de versiones anteriores |
+| D4 | `MANIFIESTO_MIGRACION.md` (raíz) | Dice «borrador para aprobar; todavía no se copió nada», pero la migración se hizo (`registro_copia.csv`) | **A decidir:** cambiar el estado a «ejecutado» con la fecha, o moverlo junto con `registro_copia.csv` |
+| D5 | `6_despliegue/informe/REVISION_NICOLAS.md` | Remite al «anexo C» para los regímenes (ahora es el anexo E) y habla de 59 ruedas de test (los modelos usan 58) | Actualizar las referencias, o cerrarlo si Nicolás ya lo revisó |
+| D6 | Este archivo | Las secciones 0 y A a G están resueltas | Cerrarlo con un «Estado final» cuando termine esta revisión |
+| D7 | `C:\Proyectos\Tesis\PLAN_VERSION_6.md` (fuera del repositorio) | Describe el diseño original: k = 5, precio → sentimiento por rueda, 3 variables de mercado en noticias → precio | **A decidir:** agregarle al principio un aviso con los cuatro cambios y que la referencia vigente es `4_modelado/README.md`, sin reescribirlo |
+
+### G. Git
+
+- Rama `cierre-6.2`, con 5 commits por tema hechos antes de la revisión.
+- `controles.csv` y `reproducibilidad.csv` cambiaron por la corrida de verificación: se suben con C1 y C2.
+- Al final, unir a `main` (con un commit de merge) y hacer push, con el ok de ustedes.
+
 ## Estado (28/11/2026)
 
 - **A1 a A5:** corregidos.
