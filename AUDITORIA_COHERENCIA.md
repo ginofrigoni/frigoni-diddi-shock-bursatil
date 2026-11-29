@@ -11,6 +11,20 @@
 
 Cada afirmación sobre el método se comparó con el código. Cada número de las diapositivas se buscó entre los valores que genera el código (`6_despliegue/informe/generado/`).
 
+## Estado (28/11/2026)
+
+- **A1 a A5:** corregidos.
+  - A1: diapositiva 7 y capítulo 5, que ahora nombran los dos cambios posteriores.
+  - A2: diapositiva 26.
+  - A3: capítulo 4 y diapositiva 18.
+  - A4: párrafo «Retorno del Merval» en el capítulo 4.
+  - A5: diapositiva 22 y sus notas.
+- **B:** corregido en las diapositivas 5, 6, 8, 18 (notas), 28 (notas) y 33, y en los capítulos 1, 5, 6 y 7. Queda una diferencia menor: el 44,9 % es el VIX del período de entrenamiento; en las ruedas que usa el modelo da 44,8 %.
+- **C:** corregidas las diapositivas 26, 28, 29, 30, 31, 32 y 33.
+- **Nuevo, F: precio → sentimiento usaba 3 de las 7 variables.** Es el mismo problema que el Merval: se preparaban 7 variables y esa dirección, con una fila por rueda, solo podía usar las que tienen un valor por rueda. Se resolvió con el cuarto cambio (`4_modelado/README.md`): precio → sentimiento por empresa, con las mismas 7 variables que noticias → precio. Se decidió antes de correrlo, junto con que sería la versión principal; la del mercado quedó en el anexo. Resultado: +0,074 [+0,019; +0,141]; el veredicto no cambia.
+- **Nuevo, G: la robustez de noticias → precio con el Merval.** Con la logística, el intervalo queda entero por encima de 0 en 2 de 9 variantes, por muy poco (antes, 0 de 9). Se corrigieron los textos que decían «en ninguna»: capítulos 6 y 7, README raíz, del anexo y del veredicto, y la diapositiva 31.
+- **Nuevo, E1: redondeo doble.** Los resultados se guardaban con 4 decimales, y el informe los volvía a redondear a 3. Por ejemplo, el AUC del modelo B de noticias → precio es 0,53251: el informe decía 0,532 y el README 0,533. Ahora los CSV de resultados guardan 6 decimales, y el informe, los READMEs y las diapositivas toman el mismo valor.
+
 ## 0. Ya corregido: el retorno del Merval en noticias → precio
 
 | | Antes | Ahora |
