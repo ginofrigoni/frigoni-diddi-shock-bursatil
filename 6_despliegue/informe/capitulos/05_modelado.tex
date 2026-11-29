@@ -102,7 +102,8 @@ valores dentro de una misma variable.
         meses: \dato{np.filas_test} filas en noticias \flecha{} precio y \dato{ps.filas_test} en
         la dirección inversa (\dato{np.ruedas_test} ruedas). Las ruedas quedan
         repartidas \dato{np.pct_ruedas_entrenamiento}/\dato{np.pct_ruedas_test}, con un corte
-        fácil de explicar. \textbf{El test se usa una sola vez}, al final.
+        fácil de explicar. \textbf{El test no se usa para elegir nada}: $k$ y los hiperparámetros
+        salen de la validación dentro del entrenamiento.
 \end{itemize}
 
 \textbf{Elección de hiperparámetros.} Dentro del entrenamiento, con validación cruzada temporal: el

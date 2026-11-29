@@ -29,7 +29,7 @@ Fase 4 de CRISP-DM: los modelos, el diseño de la prueba (el corte temporal) y l
 - Los hiperparámetros se eligen **solo con el entrenamiento**, por validación cruzada temporal: 5 cortes que se van extendiendo, separados por fecha, maximizando el AUC.
 - **k, las ruedas hacia atrás** (cambios del 25 y el 27/11/2026, ver abajo): cada variable entra con su valor de hoy y de las k − 1 ruedas anteriores. k ∈ {1, …, 10} se elige por validación y es **uno solo por dirección**: el mismo para A y B y para los dos algoritmos, así la única diferencia entre A y B es la información del otro lado. Gana el k con el mayor AUC de validación promediado entre los cuatro modelos; si empatan, el más chico. Con ese k, cada modelo elige sus propios hiperparámetros. Todas las k se evalúan sobre las mismas filas: las que tienen completas las variables con 10 ruedas.
 
-**Corte temporal:** entrenamiento hasta el 30/01/2026 y test desde el 01/02/2026 (febrero a abril de 2026). **El test se usa una sola vez.**
+**Corte temporal:** entrenamiento hasta el 30/01/2026 y test desde el 01/02/2026 (febrero a abril de 2026). **El test no se usa para elegir nada:** k y los hiperparámetros salen de la validación dentro del entrenamiento.
 
 **Métricas en el test:**
 - AUC, balanced accuracy, F1 de la clase 1, accuracy y matriz de confusión, con umbral 0,5.
@@ -48,7 +48,7 @@ Fase 4 de CRISP-DM: los modelos, el diseño de la prueba (el corte temporal) y l
 
 **Ahora:** k se elige por validación temporal dentro del entrenamiento, igual que C, y vale para todas las variables del modelo, el VIX incluido. El VIX resume las últimas 20 ruedas, pero en las elecciones de octubre de 2025 saltó 50 puntos en un día, así que sus valores de días anteriores también pueden aportar.
 
-**Cuándo se decidió:** después de ver los resultados con k = 5. El test se sigue usando una sola vez por modelo. Los resultados con k = 5 quedan en el historial de git (commit anterior a este cambio).
+**Cuándo se decidió:** después de ver los resultados con k = 5. El test sigue sin usarse para elegir nada. Los resultados con k = 5 quedan en el historial de git (commit anterior a este cambio).
 
 **Segundo cambio (27/11/2026): un solo k por dirección.** En la primera versión, cada uno de los cuatro modelos elegía su propio k, y A y B podían quedar con k distintos (por ejemplo, 4 y 10): la comparación mezclaba la información del otro lado con la cantidad de ruedas. Ahora el k es común a los cuatro modelos de cada dirección y se elige con el AUC de validación promedio. Se decidió después de ver los resultados de la primera versión (commit `6fd4b57`). La sensibilidad a k del anexo muestra que la conclusión es la misma con cualquier k de 1 a 10.
 
