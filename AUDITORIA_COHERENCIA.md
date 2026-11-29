@@ -56,6 +56,31 @@ Revisión para dejar alineados la presentación, su PDF, el informe, los README,
 - `controles.csv` y `reproducibilidad.csv` cambiaron por la corrida de verificación: se suben con C1 y C2.
 - Al final, unir a `main` (con un commit de merge) y hacer push, con el ok de ustedes.
 
+### Estado final del cierre (29/11/2026)
+
+Cada punto quedó resuelto en la rama `cierre-6.2`, con un commit por tema:
+
+| # | Cómo quedó | Commit |
+|---|---|---|
+| C1 | `correr_todo.py` corre `precio_a_sentimiento_mercado.py` y `por_empresa.py`, antes de la robustez | 3e4bc91 |
+| C2 | README raíz y `correr_todo.py` con lo medido: 18 minutos, 64 controles y 106 archivos de resultados idénticos (29/11/2026); robustez y sensibilidad, unas 2 horas y media (estimado) | 3e4bc91 |
+| C3 | `6_despliegue/presentacion/figuras_presentacion.py` genera las tres imágenes del anexo en `6_despliegue/presentacion/figuras/`; salen idénticas a las de las diapositivas 34 a 36, y la imagen de `4_modelado/noticias_a_precio/` salió | 4e95115 |
+| C4 | Comentario del corte: «fijada el 22/11/2026» | 7f34c02 |
+| R1 | «El test no se usa para elegir nada» en el capítulo 5, `4_modelado/README.md`, la diapositiva 7 y las notas de la 28 | 38e871e |
+| R2 | El F1 de los modelos predictivos queda en el informe, por decisión de ustedes | sin cambios |
+| R3 | README del dataset unificado: corte confirmado; los modelos usan 156 y 58 ruedas | 7f34c02 |
+| R4 | Los temas que solo están en el informe (límites, coeficientes, portal, versión del mercado) quedan en las preguntas probables del guion | 2d40de3 |
+| D1 | README de la presentación: la 6.2 es la vigente, con 37 diapositivas | 4e95115 |
+| D2 | Guion reescrito para la 6.2. Además, cuatro notas del orador corregidas: el pase a Gino va en la 8; Granger está en la sección 6.4 del informe (decía «anexo A6»); la versión del mercado, en el anexo D; la sensibilidad a k, en `5_evaluacion/anexo` | 2d40de3 |
+| D3 | `SIMULACION_PRESENTACION.md` borrado | 8501eff |
+| D4 | Manifiesto: «ejecutado el 22/11/2026» | 8501eff |
+| D5 | `REVISION_NICOLAS.md`: anexo E y 58 ruedas | 8501eff |
+| D6 | Este estado final | este commit |
+| D7 | `PLAN_VERSION_6.md` con un aviso al principio: los cuatro cambios y que la referencia vigente es `4_modelado/README.md`. Está fuera del repositorio, así que no tiene commit | — |
+| G | Unir a `main` y hacer push: pendiente del ok de ustedes | — |
+
+**Queda abierto:** la sensibilidad a k (cada k de 1 a 10, en las dos direcciones) está en `5_evaluacion/anexo/sensibilidad_k.py` y su README, pero el informe no la reporta.
+
 ## Estado (28/11/2026)
 
 - **A1 a A5:** corregidos.
