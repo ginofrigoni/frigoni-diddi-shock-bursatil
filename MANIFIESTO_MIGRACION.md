@@ -1,6 +1,6 @@
 # Manifiesto de migración 5.0 → 6.0
 
-Estado: **borrador para aprobar**. Todavía no se copió nada. Origen: `tesis version 5.0`, que se usa solo para leer.
+Estado: **ejecutado el 22/11/2026.** Se copiaron los 89 archivos, cada uno verificado con MD5; el registro de la copia está en `registro_copia.csv`. Origen: `tesis version 5.0`, que se usa solo para leer.
 
 Total: **89 archivos, 1 GB**.
 

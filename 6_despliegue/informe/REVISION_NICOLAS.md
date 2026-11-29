@@ -11,10 +11,10 @@ el **texto y las decisiones**.
 | Episodios del VIX (cepo y elecciones) en una tabla | Quedan en la figura y en una regla de lectura (el eco de 20 ruedas) | sección 4.7 |
 | Volatilidad de cada acción y ranking | **Sale** (no se usa en el modelo) | — |
 | Clustering de familias | **Sale** (decisión D3) | — |
-| Cap. 6 «Los regímenes de mercado» (HMM) | Pasa al **anexo C**, más corto. En el modelo solo se usa como prueba de robustez, con el régimen filtrado | `capitulos/08_anexo.tex` |
+| Cap. 6 «Los regímenes de mercado» (HMM) | Pasa al **anexo E**, más corto. En el modelo solo se usa como prueba de robustez, con el régimen filtrado | `capitulos/08_anexo.tex` |
 | ADF | **Sale** (solo hacía falta para el VAR) | — |
 
 Cosas para confirmar:
 1. ¿Te parece bien la escala por terciles? Si preferís otra, se cambia en `escala_vix.py`.
-2. Las 59 ruedas del test (feb.–abr. 2026) están todas en régimen Calmo. Está discutido como límite (sección 7.4).
+2. Las 58 ruedas del test que usan los modelos (feb.–abr. 2026; 59 en el dataset) están todas en régimen Calmo. Está discutido como límite (sección 7.4).
 3. La redacción de la sección 3.2 (panel) y 4.7 (retorno, volumen anormal, VIX).
