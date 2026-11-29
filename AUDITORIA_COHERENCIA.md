@@ -71,7 +71,7 @@ Cada punto quedó resuelto en la rama `cierre-6.2`, con un commit por tema:
 | R3 | README del dataset unificado: corte confirmado; los modelos usan 156 y 58 ruedas | 7f34c02 |
 | R4 | Los temas que solo están en el informe (límites, coeficientes, portal, versión del mercado) quedan en las preguntas probables del guion | 2d40de3 |
 | D1 | README de la presentación: la 6.2 es la vigente, con 37 diapositivas | 4e95115 |
-| D2 | Guion reescrito para la 6.2. Además, cuatro notas del orador corregidas: el pase a Gino va en la 8; Granger está en la sección 6.4 del informe (decía «anexo A6»); la versión del mercado, en el anexo D; la sensibilidad a k, en `5_evaluacion/anexo` | 2d40de3 |
+| D2 | Guion reescrito para la 6.2. Además, cuatro notas del orador corregidas: el pase a Gino va en la 8; Granger está en la sección 6.4 del informe (decía «anexo A6»); la versión del mercado, en el anexo D; la sensibilidad a k, en el anexo B del informe | 2d40de3 |
 | D3 | `SIMULACION_PRESENTACION.md` borrado | 8501eff |
 | D4 | Manifiesto: «ejecutado el 22/11/2026» | 8501eff |
 | D5 | `REVISION_NICOLAS.md`: anexo E y 58 ruedas | 8501eff |
@@ -79,7 +79,7 @@ Cada punto quedó resuelto en la rama `cierre-6.2`, con un commit por tema:
 | D7 | `PLAN_VERSION_6.md` con un aviso al principio: los cuatro cambios y que la referencia vigente es `4_modelado/README.md`. Está fuera del repositorio, así que no tiene commit | — |
 | G | Unir a `main` y hacer push: pendiente del ok de ustedes | — |
 
-**Queda abierto:** la sensibilidad a k (cada k de 1 a 10, en las dos direcciones) está en `5_evaluacion/anexo/sensibilidad_k.py` y su README, pero el informe no la reporta.
+**Agregado al final:** la sensibilidad a k (cada k de 1 a 10, en las dos direcciones), que estaba calculada pero el informe no reportaba, ahora está en el anexo B («Hiperparámetros elegidos y sensibilidad a k»), con una mención en los capítulos 5 y 6. La nota de la diapositiva 25 y el guion remiten ahí.
 
 ## Estado (28/11/2026)
 

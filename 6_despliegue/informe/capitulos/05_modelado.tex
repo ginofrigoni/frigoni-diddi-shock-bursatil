@@ -118,7 +118,8 @@ y B es la información del otro lado. Para cada $k$, cada uno de los cuatro mode
 regresión logística y con random forest) busca sus mejores hiperparámetros; gana el $k$ con el mayor
 AUC de validación promediado entre los cuatro (si empatan, el más chico). Todos los $k$ se evalúan
 sobre las mismas filas: las que tienen completas las variables con 10 ruedas. La validación eligió
-$k=\dato{np.k}$ en noticias \flecha{} precio y $k=\dato{ps.k}$ en precio \flecha{} sentimiento.
+$k=\dato{np.k}$ en noticias \flecha{} precio y $k=\dato{ps.k}$ en precio \flecha{} sentimiento. La
+comparación con cada $k$ de 1 a 10 está en el anexo~\ref{anx:hiper}.
 
 % ---------------------------------------------------------------------
 \section{Métricas y criterio}

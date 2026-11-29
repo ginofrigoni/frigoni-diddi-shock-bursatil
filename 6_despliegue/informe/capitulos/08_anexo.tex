@@ -40,7 +40,7 @@ informe y la presentación. Ningún número del informe se escribió a mano: el 
 \midrule
 \multicolumn{2}{@{}l}{\textit{5\_evaluacion}} \\
 \carpeta{veredicto_hipotesis} & El criterio de aceptación aplicado a los resultados \\
-\carpeta{anexo} & Robustez, resultado por empresa, precio \flecha{} sentimiento del mercado y verificación con VAR y Granger \\
+\carpeta{anexo} & Robustez, sensibilidad a $k$, resultado por empresa, precio \flecha{} sentimiento del mercado y verificación con VAR y Granger \\
 \midrule
 \multicolumn{2}{@{}l}{\textit{6\_despliegue}} \\
 \carpeta{informe} & Este documento \\
@@ -57,7 +57,7 @@ sentimiento por rueda sale idéntico al anterior. Así se sabe que lo único que
 decidió cambiar.
 
 % =====================================================================
-\chapter{Hiperparámetros elegidos}
+\chapter{Hiperparámetros elegidos y sensibilidad a $k$}
 \label{anx:hiper}
 
 La tabla~\ref{tab:hiper} muestra los hiperparámetros que eligió la validación cruzada temporal dentro
@@ -81,6 +81,66 @@ de cada $k$ está en \carpeta{4_modelado/*/salidas/validacion_por_k.csv}. Fuente
 (\carpeta{4_modelado}).}
 \label{tab:hiper}
 \end{table}
+
+% ---------------------------------------------------------------------
+\section{Sensibilidad a $k$}
+\label{anx:sensk}
+
+La validación eligió un solo $k$ por dirección (sección~\ref{sec:diseno}). ¿El resultado depende de
+ese $k$? Para verlo, se repitió la comparación de A contra B con cada $k$ de 1 a 10, con el mismo test
+y la misma regla: para cada $k$, los hiperparámetros se vuelven a elegir con la validación, dentro del
+entrenamiento (tablas~\ref{tab:sensk-np} y~\ref{tab:sensk-ps}). La fila del $k$ elegido es el
+resultado principal. Es un análisis descriptivo: $k$ no se elige con el test.
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Regresión logística}} & \textbf{Random forest} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-5}
+\textbf{$k$} & \textbf{AUC A} & \textbf{AUC B} & \textbf{$\Delta$AUC [IC 95\%]} & \textbf{$\Delta$AUC [IC 95\%]} \\
+\midrule
+\tabla{sensibilidad_k_np}
+\bottomrule
+\end{tabular}
+\caption{Noticias \flecha{} precio con cada $k$, en el test. En negrita, los intervalos que quedan
+enteros por encima de 0. Fuente: elaboración propia (\carpeta{5_evaluacion/anexo}).}
+\label{tab:sensk-np}
+\end{table}
+
+\begin{table}[H]
+\centering\footnotesize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{3}{c}{\textbf{Regresión logística}} & \textbf{Random forest} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-5}
+\textbf{$k$} & \textbf{AUC A} & \textbf{AUC B} & \textbf{$\Delta$AUC [IC 95\%]} & \textbf{$\Delta$AUC [IC 95\%]} \\
+\midrule
+\tabla{sensibilidad_k_ps}
+\bottomrule
+\end{tabular}
+\caption{Precio \flecha{} sentimiento con cada $k$, en el test. En negrita, los intervalos que quedan
+enteros por encima de 0. Fuente: elaboración propia (\carpeta{5_evaluacion/anexo}).}
+\label{tab:sensk-ps}
+\end{table}
+
+\begin{itemize}
+  \item \textbf{Noticias \flecha{} precio:} el intervalo queda entero por encima de 0 en
+        \dato{sens.noticias_a_precio_logistica_k_que_aportan} con regresión logística y en
+        \dato{sens.noticias_a_precio_random_forest_k_que_aportan} con random forest. El $\Delta$AUC
+        de la logística va de \dato{sens.noticias_a_precio_logistica_delta_auc_min@s3} a
+        \dato{sens.noticias_a_precio_logistica_delta_auc_max@s3}: ningún $k$ hace que las noticias
+        aporten.
+  \item \textbf{Precio \flecha{} sentimiento:} el $\Delta$AUC es positivo en
+        \dato{sens.precio_a_sentimiento_logistica_k_con_delta_positivo} con regresión logística y en
+        \dato{sens.precio_a_sentimiento_random_forest_k_con_delta_positivo} con random forest. Con
+        la logística, el intervalo excluye el 0 en
+        \dato{sens.precio_a_sentimiento_logistica_k_que_aportan}, de $k=1$ a $k=6$; desde $k=7$ el
+        $\Delta$AUC baja un poco (el mínimo es
+        \dato{sens.precio_a_sentimiento_logistica_delta_auc_min@s3}) y el extremo inferior del
+        intervalo queda apenas por debajo de 0. Con random forest, el intervalo excluye el 0 en
+        \dato{sens.precio_a_sentimiento_random_forest_k_que_aportan}.
+\end{itemize}
 
 % =====================================================================
 \chapter{Resultado empresa por empresa}

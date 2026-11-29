@@ -109,6 +109,7 @@ ALIAS = {
     RAIZ / "4_modelado" / "noticias_a_precio" / "metricas.csv": "np",
     RAIZ / "4_modelado" / "precio_a_sentimiento" / "metricas.csv": "ps",
     RAIZ / "5_evaluacion" / "anexo" / "metricas_robustez.csv": "rob",
+    RAIZ / "5_evaluacion" / "anexo" / "metricas_sensibilidad_k.csv": "sens",
     RAIZ / "5_evaluacion" / "anexo" / "metricas_por_empresa.csv": "pemp",
     RAIZ / "5_evaluacion" / "anexo" / "metricas_ps_mercado.csv": "psm",
     RAIZ / "5_evaluacion" / "veredicto_hipotesis" / "metricas.csv": "ver",
@@ -283,6 +284,19 @@ for _, x in rob.iterrows():
         poner(f"rob.{x['variante']}.{dk}.{x['algoritmo']}.{c}", x[c], signo=True)
     poner(f"rob.{x['variante']}.{dk}.{x['algoritmo']}.filas_entrenamiento", x["filas_entrenamiento"])
     poner(f"rob.{x['variante']}.{dk}.{x['algoritmo']}.ruedas_test", x["ruedas_test"])
+
+# ── 8a. Sensibilidad a k: la comparación con cada k de 1 a 10 (anexo) ────
+sens = pd.read_csv(RAIZ / "5_evaluacion" / "anexo" / "salidas" / "sensibilidad_k.csv")
+for direccion, g in sens.groupby("direccion", sort=False):
+    dk = "np" if direccion.startswith("noticias") else "ps"
+    k_elegido = int(float(D[f"{dk}.k"]))
+    filas = []
+    for k in sorted(g["k"].unique()):
+        a = g[(g["k"] == k) & (g["algoritmo"] == "logistica")].iloc[0]
+        b = g[(g["k"] == k) & (g["algoritmo"] == "random_forest")].iloc[0]
+        nombre = f"\\textbf{{{k}}} (elegido)" if k == k_elegido else f"{k}"
+        filas.append(f"{nombre} & {num(a['auc_A'], 3)} & {num(a['auc_B'], 3)} & {celda(a)} & {celda(b)} \\\\")
+    (TAB / f"sensibilidad_k_{dk}.tex").write_text("\n".join(filas) + "\n", encoding="utf-8")
 
 # ── 8b. Resultado empresa por empresa, en las dos direcciones (anexo) ────
 pemp = pd.read_csv(RAIZ / "5_evaluacion" / "anexo" / "salidas" / "por_empresa.csv")

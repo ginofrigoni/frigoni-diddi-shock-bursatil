@@ -24,6 +24,8 @@ Precio → sentimiento es, en todos los scripts menos el último, la versión po
 
 ## Sensibilidad a k (A y B con el mismo k, medidos en el test)
 
+En el informe: anexo B, tablas B.2 y B.3.
+
 | | Noticias → precio | Precio → sentimiento (por empresa) |
 |---|---|---|
 | Logística: k en los que aporta | **0 de 10** (ΔAUC entre −0,027 y +0,013) | **6 de 10** (ΔAUC entre +0,044 y +0,124; positivo en los 10) |
