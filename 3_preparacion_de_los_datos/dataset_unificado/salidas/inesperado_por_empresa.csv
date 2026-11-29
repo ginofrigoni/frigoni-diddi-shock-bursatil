@@ -1,0 +1,18 @@
+ticker,empresa,ruedas,ruedas_con_noticia,pct_con_noticia,con_inesperado_entrenamiento,con_inesperado_test,pct_inesperado_positivo
+ALUA.BA,Aluar,244,94,38.5,50,24,47.3
+BBAR.BA,BBVA Banco Francés,244,229,93.9,155,54,45.9
+BMA.BA,Banco Macro,244,184,75.4,126,38,52.4
+BYMA.BA,Bolsas y Mercados Argentinos,244,141,57.8,94,27,47.1
+CEPU.BA,Central Puerto,244,193,79.1,127,46,46.2
+CRES.BA,Cresud,244,163,66.8,106,37,50.3
+EDN.BA,Edenor,244,213,87.3,137,56,49.2
+GGAL.BA,Grupo Financiero Galicia,244,195,79.9,136,39,49.7
+IRSA.BA,IRSA Inversiones y Representaciones,244,186,76.2,115,51,54.8
+LOMA.BA,Loma Negra,244,175,71.7,115,40,50.3
+METR.BA,MetroGas,244,112,45.9,66,26,52.2
+PAMP.BA,Pampa Energía,244,164,67.2,103,41,44.4
+SUPV.BA,Supervielle,244,223,91.4,151,52,53.2
+TGSU2.BA,Transportadora de Gas del Sur,244,189,77.5,123,46,46.7
+TRAN.BA,Transener,244,116,47.5,67,29,49.0
+TXAR.BA,Ternium Argentina,244,105,43.0,65,20,48.2
+YPFD.BA,YPF SA,244,237,97.1,158,59,47.5

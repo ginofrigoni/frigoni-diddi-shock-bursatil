@@ -37,8 +37,12 @@ GRILLA_K = range(1, K_MAX + 1)
 # Son las variables que entrega 3_preparacion_de_los_datos: 4 de mercado y 3 de noticias.
 NP_MERCADO = ["retorno", "ret_merval", "vol_anormal", "vix"]    # noticias → precio, modelo A
 NP_NOTICIAS = ["inesperado", "propio", "hubo_noticia"]            # noticias → precio, lo que agrega B
-PS_PROPIAS = ["inesperado"]                                        # precio → sentimiento, modelo A
-PS_MERCADO = ["ret_merval", "vix"]                                 # precio → sentimiento, lo que agrega B
+# precio → sentimiento por empresa (cuarto cambio, 28/11/2026): las mismas 7, con los papeles al revés
+PS_NOTICIAS = NP_NOTICIAS                                          # precio → sentimiento, modelo A
+PS_MERCADO_EMPRESA = NP_MERCADO                                    # precio → sentimiento, lo que agrega B
+# precio → sentimiento del mercado (la versión anterior, ahora en el anexo): una fila por rueda
+PS_PROPIAS = ["inesperado"]                                        # modelo A
+PS_MERCADO = ["ret_merval", "vix"]                                 # lo que agrega B
 CORTOS = {"vix_arg": "vix", "sentimiento_inesperado": "inesperado", "sentimiento_propio": "propio"}
 COLUMNA = {v: k for k, v in CORTOS.items()}   # nombre corto → columna del dataset (las demás se llaman igual)
 
