@@ -1,0 +1,170 @@
+metrica,valor,detalle
+empresas,17.0,
+np_ruedas_test_por_empresa_min,58.0,LOMA
+np_ruedas_test_por_empresa_max,58.0,
+np_logistica_delta_positivo,10.0,"LOMA, METR, SUPV, TRAN, GGAL, EDN, IRSA, BYMA, BBAR, CEPU"
+np_logistica_delta_negativo,7.0,"PAMP, BMA, TXAR, CRES, TGSU2, ALUA, YPFD"
+np_logistica_aportan,0.0,ninguna
+np_logistica_empeoran,0.0,ninguna
+np_logistica_auc_A_promedio,0.526204,
+np_logistica_auc_B_promedio,0.530222,
+np_logistica_delta_auc_promedio,0.004018,
+np_logistica_delta_auc_mediana,0.007143,
+np_logistica_delta_auc_max,0.052319,LOMA
+np_logistica_delta_auc_min,-0.066106,YPFD
+np_logistica_auc_B_max,0.67381,BBAR
+np_logistica_auc_B_min,0.410226,PAMP
+np_logistica_ancho_ic_promedio,0.16832,
+np_logistica_auc_A_bajo_05,7.0,"METR, TRAN, GGAL, EDN, CEPU, PAMP, TXAR"
+np_logistica_auc_B_bajo_05,8.0,"METR, TRAN, EDN, CEPU, PAMP, TXAR, TGSU2, YPFD"
+np_logistica_sector_conglomerado_empresas,1.0,CRES
+np_logistica_sector_conglomerado_auc_A,0.572282,
+np_logistica_sector_conglomerado_auc_B,0.53644,
+np_logistica_sector_conglomerado_delta_auc,-0.035842,
+np_logistica_sector_energia_empresas,2.0,"TGSU2, YPFD"
+np_logistica_sector_energia_auc_A,0.508986,
+np_logistica_sector_energia_auc_B,0.455695,
+np_logistica_sector_energia_delta_auc,-0.053291,
+np_logistica_sector_financiero_empresas,5.0,"SUPV, GGAL, BYMA, BBAR, BMA"
+np_logistica_sector_financiero_auc_A,0.601488,
+np_logistica_sector_financiero_auc_B,0.620175,
+np_logistica_sector_financiero_delta_auc,0.018687,
+np_logistica_sector_materiales_empresas,3.0,"LOMA, TXAR, ALUA"
+np_logistica_sector_materiales_auc_A,0.552439,
+np_logistica_sector_materiales_auc_B,0.540804,
+np_logistica_sector_materiales_delta_auc,-0.011636,
+np_logistica_sector_real_estate_empresas,1.0,IRSA
+np_logistica_sector_real_estate_auc_A,0.57598,
+np_logistica_sector_real_estate_auc_B,0.609069,
+np_logistica_sector_real_estate_delta_auc,0.033088,
+np_logistica_sector_utilities_empresas,5.0,"METR, TRAN, EDN, CEPU, PAMP"
+np_logistica_sector_utilities_auc_A,0.422896,
+np_logistica_sector_utilities_auc_B,0.446719,
+np_logistica_sector_utilities_delta_auc,0.023823,
+np_random_forest_delta_positivo,3.0,"IRSA, LOMA, BYMA"
+np_random_forest_delta_negativo,14.0,"TRAN, TXAR, GGAL, SUPV, BMA, BBAR, TGSU2, CRES, EDN, METR, PAMP, CEPU, ALUA, YPFD"
+np_random_forest_aportan,0.0,ninguna
+np_random_forest_empeoran,1.0,YPFD
+np_random_forest_auc_A_promedio,0.580028,
+np_random_forest_auc_B_promedio,0.553755,
+np_random_forest_delta_auc_promedio,-0.026272,
+np_random_forest_delta_auc_mediana,-0.034524,
+np_random_forest_delta_auc_max,0.025735,IRSA
+np_random_forest_delta_auc_min,-0.073317,YPFD
+np_random_forest_auc_B_max,0.678922,IRSA
+np_random_forest_auc_B_min,0.463734,PAMP
+np_random_forest_ancho_ic_promedio,0.16877,
+np_random_forest_auc_A_bajo_05,1.0,TXAR
+np_random_forest_auc_B_bajo_05,8.0,"TRAN, TXAR, GGAL, TGSU2, METR, PAMP, ALUA, YPFD"
+np_random_forest_sector_conglomerado_empresas,1.0,CRES
+np_random_forest_sector_conglomerado_auc_A,0.608124,
+np_random_forest_sector_conglomerado_auc_B,0.569892,
+np_random_forest_sector_conglomerado_delta_auc,-0.038232,
+np_random_forest_sector_energia_empresas,2.0,"TGSU2, YPFD"
+np_random_forest_sector_energia_auc_A,0.538954,
+np_random_forest_sector_energia_auc_B,0.483843,
+np_random_forest_sector_energia_delta_auc,-0.055111,
+np_random_forest_sector_financiero_empresas,5.0,"BYMA, GGAL, SUPV, BMA, BBAR"
+np_random_forest_sector_financiero_auc_A,0.617652,
+np_random_forest_sector_financiero_auc_B,0.602486,
+np_random_forest_sector_financiero_delta_auc,-0.015166,
+np_random_forest_sector_materiales_empresas,3.0,"LOMA, TXAR, ALUA"
+np_random_forest_sector_materiales_auc_A,0.553254,
+np_random_forest_sector_materiales_auc_B,0.536537,
+np_random_forest_sector_materiales_delta_auc,-0.016718,
+np_random_forest_sector_real_estate_empresas,1.0,IRSA
+np_random_forest_sector_real_estate_auc_A,0.653186,
+np_random_forest_sector_real_estate_auc_B,0.678922,
+np_random_forest_sector_real_estate_delta_auc,0.025735,
+np_random_forest_sector_utilities_empresas,5.0,"TRAN, EDN, METR, PAMP, CEPU"
+np_random_forest_sector_utilities_auc_A,0.554647,
+np_random_forest_sector_utilities_auc_B,0.515061,
+np_random_forest_sector_utilities_delta_auc,-0.039585,
+np_mismo_signo_en_los_dos,10.0,"ALUA, BMA, BYMA, CRES, IRSA, LOMA, PAMP, TGSU2, TXAR, YPFD"
+np_positivo_en_los_dos,3.0,"BYMA, IRSA, LOMA"
+np_aporta_en_los_dos,0.0,ninguna
+np_correlacion_delta_entre_algoritmos,0.58044,
+ps_ruedas_test_por_empresa_min,19.0,TXAR
+ps_ruedas_test_por_empresa_max,58.0,
+ps_logistica_delta_positivo,12.0,"CRES, EDN, BMA, TGSU2, BBAR, CEPU, METR, TXAR, LOMA, BYMA, GGAL, SUPV"
+ps_logistica_delta_negativo,5.0,"YPFD, TRAN, IRSA, PAMP, ALUA"
+ps_logistica_aportan,3.0,"CRES, EDN, METR"
+ps_logistica_empeoran,1.0,ALUA
+ps_logistica_auc_A_promedio,0.490784,
+ps_logistica_auc_B_promedio,0.569941,
+ps_logistica_delta_auc_promedio,0.079157,
+ps_logistica_delta_auc_mediana,0.084211,
+ps_logistica_delta_auc_max,0.339744,CRES
+ps_logistica_delta_auc_min,-0.153846,ALUA
+ps_logistica_auc_B_max,0.754032,EDN
+ps_logistica_auc_B_min,0.348958,PAMP
+ps_logistica_ancho_ic_promedio,0.448135,
+ps_logistica_auc_A_bajo_05,8.0,"CRES, EDN, BMA, TGSU2, TXAR, BYMA, GGAL, PAMP"
+ps_logistica_auc_B_bajo_05,4.0,"BYMA, YPFD, PAMP, ALUA"
+ps_logistica_sector_conglomerado_empresas,1.0,CRES
+ps_logistica_sector_conglomerado_auc_A,0.310897,
+ps_logistica_sector_conglomerado_auc_B,0.650641,
+ps_logistica_sector_conglomerado_delta_auc,0.339744,
+ps_logistica_sector_energia_empresas,2.0,"TGSU2, YPFD"
+ps_logistica_sector_energia_auc_A,0.474816,
+ps_logistica_sector_energia_auc_B,0.542068,
+ps_logistica_sector_energia_delta_auc,0.067251,
+ps_logistica_sector_financiero_empresas,5.0,"BMA, BBAR, BYMA, GGAL, SUPV"
+ps_logistica_sector_financiero_auc_A,0.475844,
+ps_logistica_sector_financiero_auc_B,0.589039,
+ps_logistica_sector_financiero_delta_auc,0.113195,
+ps_logistica_sector_materiales_empresas,3.0,"TXAR, LOMA, ALUA"
+ps_logistica_sector_materiales_auc_A,0.501202,
+ps_logistica_sector_materiales_auc_B,0.507905,
+ps_logistica_sector_materiales_delta_auc,0.006703,
+ps_logistica_sector_real_estate_empresas,1.0,IRSA
+ps_logistica_sector_real_estate_auc_A,0.666667,
+ps_logistica_sector_real_estate_auc_B,0.6,
+ps_logistica_sector_real_estate_delta_auc,-0.066667,
+ps_logistica_sector_utilities_empresas,5.0,"EDN, CEPU, METR, TRAN, PAMP"
+ps_logistica_sector_utilities_auc_A,0.50666,
+ps_logistica_sector_utilities_auc_B,0.577061,
+ps_logistica_sector_utilities_delta_auc,0.070401,
+ps_random_forest_delta_positivo,12.0,"CRES, TXAR, METR, BBAR, BMA, EDN, TGSU2, LOMA, SUPV, BYMA, GGAL, CEPU"
+ps_random_forest_delta_negativo,5.0,"IRSA, ALUA, TRAN, PAMP, YPFD"
+ps_random_forest_aportan,4.0,"CRES, METR, BBAR, EDN"
+ps_random_forest_empeoran,0.0,ninguna
+ps_random_forest_auc_A_promedio,0.480384,
+ps_random_forest_auc_B_promedio,0.584023,
+ps_random_forest_delta_auc_promedio,0.103639,
+ps_random_forest_delta_auc_mediana,0.146154,
+ps_random_forest_delta_auc_max,0.365385,CRES
+ps_random_forest_delta_auc_min,-0.148148,YPFD
+ps_random_forest_auc_B_max,0.748656,EDN
+ps_random_forest_auc_B_min,0.3125,PAMP
+ps_random_forest_ancho_ic_promedio,0.456834,
+ps_random_forest_auc_A_bajo_05,12.0,"CRES, TXAR, METR, BBAR, BMA, TGSU2, LOMA, BYMA, GGAL, ALUA, TRAN, PAMP"
+ps_random_forest_auc_B_bajo_05,5.0,"BYMA, ALUA, TRAN, PAMP, YPFD"
+ps_random_forest_sector_conglomerado_empresas,1.0,CRES
+ps_random_forest_sector_conglomerado_auc_A,0.336538,
+ps_random_forest_sector_conglomerado_auc_B,0.701923,
+ps_random_forest_sector_conglomerado_delta_auc,0.365385,
+ps_random_forest_sector_energia_empresas,2.0,"TGSU2, YPFD"
+ps_random_forest_sector_energia_auc_A,0.547758,
+ps_random_forest_sector_energia_auc_B,0.564327,
+ps_random_forest_sector_energia_delta_auc,0.016569,
+ps_random_forest_sector_financiero_empresas,5.0,"BBAR, BMA, SUPV, BYMA, GGAL"
+ps_random_forest_sector_financiero_auc_A,0.41516,
+ps_random_forest_sector_financiero_auc_B,0.571084,
+ps_random_forest_sector_financiero_delta_auc,0.155925,
+ps_random_forest_sector_materiales_empresas,3.0,"TXAR, LOMA, ALUA"
+ps_random_forest_sector_materiales_auc_A,0.466389,
+ps_random_forest_sector_materiales_auc_B,0.590793,
+ps_random_forest_sector_materiales_delta_auc,0.124404,
+ps_random_forest_sector_real_estate_empresas,1.0,IRSA
+ps_random_forest_sector_real_estate_auc_A,0.72,
+ps_random_forest_sector_real_estate_auc_B,0.645,
+ps_random_forest_sector_real_estate_delta_auc,-0.075,
+ps_random_forest_sector_utilities_empresas,5.0,"METR, EDN, CEPU, TRAN, PAMP"
+ps_random_forest_sector_utilities_auc_A,0.507902,
+ps_random_forest_sector_utilities_auc_B,0.565003,
+ps_random_forest_sector_utilities_delta_auc,0.0571,
+ps_mismo_signo_en_los_dos,17.0,"ALUA, BBAR, BMA, BYMA, CEPU, CRES, EDN, GGAL, IRSA, LOMA, METR, PAMP, SUPV, TGSU2, TRAN, TXAR, YPFD"
+ps_positivo_en_los_dos,12.0,"BBAR, BMA, BYMA, CEPU, CRES, EDN, GGAL, LOMA, METR, SUPV, TGSU2, TXAR"
+ps_aporta_en_los_dos,3.0,"CRES, EDN, METR"
+ps_correlacion_delta_entre_algoritmos,0.856958,

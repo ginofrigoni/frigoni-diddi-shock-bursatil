@@ -11,10 +11,13 @@ Esto NO sirve para elegir k (sería elegir mirando el test): sirve para ver si l
 (aporta / no aporta) es la misma con cualquier k. Con 10 comparaciones por dirección, que alguna salga
 distinta puede ser azar: se mira el patrón.
 
-Mismas filas, mismas variables, mismo corte y mismo bootstrap que 4_modelado.
+Mismas filas, mismas variables, mismo corte y mismo bootstrap que 4_modelado. Precio → sentimiento es la
+versión por empresa (cuarto cambio, 28/11/2026).
 Salidas: salidas/sensibilidad_k.csv, salidas/sensibilidad_k.png, metricas_sensibilidad_k.csv
 
-Uso:  python sensibilidad_k.py
+Uso:  python sensibilidad_k.py            (las dos direcciones)
+      python sensibilidad_k.py --solo-ps  (rehace solo precio → sentimiento y conserva las filas de noticias → precio
+                                           que ya están en salidas/sensibilidad_k.csv)
 """
 
 import sys
@@ -53,19 +56,27 @@ def noticias_a_precio():
 
 
 def precio_a_sentimiento():
-    """Igual que 4_modelado/precio_a_sentimiento/precio_a_sentimiento.py."""
-    d = pd.read_csv(DATASET / "dataset_mercado.csv").sort_values("rueda").reset_index(drop=True)
-    d = mc.con_rezagos(d, mc.columnas_dataset(mc.PS_PROPIAS + mc.PS_MERCADO), sufijos=mc.CORTOS)
-    d["inesperado_siguiente"] = d["sentimiento_inesperado"].shift(-1)
-    d["sentimiento_sube"] = (d["inesperado_siguiente"] > 0).astype(int)
-    va = lambda k: mc.columnas_k(mc.PS_PROPIAS, k)
-    vb = lambda k: mc.columnas_k(mc.PS_PROPIAS + mc.PS_MERCADO, k)
-    d = d[d[vb(mc.K_MAX) + ["inesperado_siguiente"]].notna().all(axis=1)].reset_index(drop=True)
+    """Igual que 4_modelado/precio_a_sentimiento/precio_a_sentimiento.py (por empresa)."""
+    d = pd.read_csv(DATASET / "dataset_panel.csv").sort_values(["ticker", "rueda"]).reset_index(drop=True)
+    d = mc.con_rezagos(d, mc.columnas_dataset(mc.PS_NOTICIAS + mc.PS_MERCADO_EMPRESA), grupo="ticker", sufijos=mc.CORTOS)
+    d["inesperado_empresa_siguiente"] = d.groupby("ticker")["sentimiento_inesperado_empresa"].shift(-1)
+    d["sentimiento_sube"] = (d["inesperado_empresa_siguiente"] > 0).astype(int)
+    va = lambda k: mc.columnas_k(mc.PS_NOTICIAS, k)
+    vb = lambda k: mc.columnas_k(mc.PS_NOTICIAS + mc.PS_MERCADO_EMPRESA, k)
+    d = d[d[vb(mc.K_MAX) + ["inesperado_empresa_siguiente"]].notna().all(axis=1)].reset_index(drop=True)
     return d, "sentimiento_sube", va, vb
 
 
-filas = []
-for direccion, armar in (("noticias → precio", noticias_a_precio), ("precio → sentimiento", precio_a_sentimiento)):
+SOLO_PS = "--solo-ps" in sys.argv
+DIRECCIONES = [("noticias → precio", noticias_a_precio), ("precio → sentimiento", precio_a_sentimiento)]
+if SOLO_PS:
+    previas = pd.read_csv(SALIDAS / "sensibilidad_k.csv")
+    filas = previas[previas["direccion"] == "noticias → precio"].to_dict("records")
+    assert len(filas) == 20, len(filas)
+    DIRECCIONES = DIRECCIONES[1:]
+else:
+    filas = []
+for direccion, armar in DIRECCIONES:
     d, obj, va, vb = armar()
     ent = d[d["rueda"] < mc.CORTE_TEST].reset_index(drop=True)
     te = d[d["rueda"] >= mc.CORTE_TEST].reset_index(drop=True)
