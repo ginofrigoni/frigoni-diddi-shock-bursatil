@@ -4,15 +4,12 @@ Presentación de la defensa. **Fase de CRISP-DM:** 6, despliegue (la presentaci�
 
 | Archivo | Qué es |
 |---|---|
-| `Presentación Tesina — versión 6.2.pptx` | **En preparación, la versión de trabajo.** Parte de la 6.1, con cambios en las partes 1, 2 y 3: 35 diapositivas. La parte 4 todavía no tiene los cambios pedidos |
+| `Presentación Tesina — versión 6.2.pptx` | **La vigente.** 37 diapositivas: 4 partes (el problema · los datos · preparación y modelado · evaluación y cierre) y un anexo de 4 diapositivas (A1 a A3), con notas del orador que dicen quién habla en cada una |
 | `Presentación Tesina — versión 6.2.pdf` | La 6.2 en PDF |
-| `Presentación Tesina — versión 6.1.pptx` | Paso intermedio: la 6.0 con la parte 2 (los datos) rehecha y dividida en noticias y mercado |
-| `Presentación Tesina — versión 6.1.pdf` | La 6.1 en PDF |
-| `Presentación Tesina — versión 6.0.pptx` | La presentación vigente, 29 diapositivas, con notas del orador que dicen quién habla en cada una |
-| `Presentación Tesina — versión 6.0.pdf` | La 6.0 en PDF |
-| `GUION_PRESENTACION.md` | El guion de la 6.0: qué dice cada uno, cuánto tiempo, 12 preguntas probables con su respuesta y cómo recortar a 15 minutos. Se actualiza a la 6.1 cuando esté terminada |
-| `SIMULACION_PRESENTACION.md` | El guion de la versión anterior (5.0), como referencia |
+| `GUION_PRESENTACION.md` | El guion de la 6.2: qué dice cada uno, cuánto tiempo y las preguntas probables con su respuesta |
+| `figuras_presentacion.py` | Genera las tres imágenes de la presentación que no salen de otras carpetas del proyecto, en `figuras/`: cómo funciona el modelo (A1) y el resultado por empresa en las dos direcciones (A2) |
+| `Presentación Tesina — versión 6.1.pptx` y `.pdf` | Versión anterior: la 6.0 con la parte 2 (los datos) rehecha y dividida en noticias y mercado |
+| `Presentación Tesina — versión 6.0.pptx` y `.pdf` | Versión anterior, de 29 diapositivas |
 
-- **Estructura:** 4 partes, como la presentación de referencia: el problema · los datos · preparación y modelado · evaluación y cierre.
-- **Números:** son los de los `metricas.csv` del proyecto, los mismos que usa el informe.
-- **Para cambiarla:** se edita el `.pptx` en PowerPoint y se vuelve a exportar el PDF (Archivo → Exportar → PDF), con el mismo nombre.
+- **Números:** son los del informe (`6_despliegue/informe/generado/numeros.tex`), que salen de los `metricas.csv` del proyecto. Las filas de ejemplo de la imagen de A1 son inventadas y la imagen lo dice.
+- **Para cambiarla:** se edita el `.pptx` en PowerPoint y se vuelve a exportar el PDF (Archivo → Exportar → PDF), con el mismo nombre. Si cambian los resultados, se corre `python figuras_presentacion.py` y se reemplazan las imágenes de A1 y A2.
