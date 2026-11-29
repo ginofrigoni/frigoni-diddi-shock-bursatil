@@ -14,10 +14,10 @@ acciones. \textbf{Se acepta}: se cumplen las dos partes del criterio fijado de a
         \dato{fb.f1_macro_media@3}, \dato{fbcmp.completo.ventaja_puntos} puntos por encima de un
         modelo de sentimiento en español ya existente, que confunde casi todo con neutro.
   \item \textbf{Relacionar.} En ruedas que ningún modelo vio, el mercado mejora la predicción del
-        sentimiento de las noticias de cada empresa en la rueda siguiente ($\Delta\text{AUC} =
-        \dato{ps.d.logistica.delta_auc@s3}$). En la dirección contraria no hay nada: el
-        sentimiento no mejora la predicción del precio ($\Delta\text{AUC} =
-        \dato{np.d.logistica.delta_auc@s3}$), ni con las \dato{dataset.empresas} empresas juntas
+        sentimiento de las noticias de cada empresa en la rueda siguiente ($\Delta$AUC $=$
+        \dato{ps.d.logistica.delta_auc@s3}). En la dirección contraria no hay nada: el
+        sentimiento no mejora la predicción del precio ($\Delta$AUC $=$
+        \dato{np.d.logistica.delta_auc@s3}), ni con las \dato{dataset.empresas} empresas juntas
         ni en ninguna en particular.
 \end{itemize}
 
@@ -57,8 +57,7 @@ medios económicos es la crónica del propio mercado.
 retorno de la propia acción del mismo día. Por la regla de las 17:00, las notas publicadas después
 del cierre cuentan para la rueda siguiente, y son justamente las que cuentan cómo cerró cada acción:
 si la acción subió, al día siguiente se escribe de esa empresa de forma más positiva que lo
-habitual. Lo mismo pasa con el mercado entero: en la versión que predice el sentimiento del mercado
-(anexo~\ref{anx:psmercado}), lo que más pesa es el retorno del Merval. La relación es el reflejo del
+habitual. La relación es el reflejo del
 mercado en la prensa, no un efecto de la prensa sobre el mercado.
 
 \textbf{Para qué sirve.} Para quien sigue el mercado argentino, leer el sentimiento de los medios
@@ -67,26 +66,9 @@ ciencia de datos, el trabajo deja un pipeline reproducible y un modelo de sentim
 prensa económica en español rioplatense, que no existían.
 
 % ---------------------------------------------------------------------
-\section{Desaciertos y límites}
+\section{Límites}
 \label{sec:limites}
 
-\textbf{Lo que salió mal en el camino y se corrigió.}
-\begin{itemize}
-  \item \textbf{La primera evaluación de FinBETO estaba inflada.} Las oraciones se habían dividido
-        por oración y no por noticia, y había textos repetidos entre entrenamiento y prueba. Al
-        dividir por noticia, el F1 bajó a su valor honesto. Es el error de fuga de información más
-        común con texto \citep{kapoor2023leakage}.
-  \item \textbf{La clase MIXTO no se usaba.} Se había creado una cuarta clase que el sentimiento
-        neto trataba igual que la neutra. Se unió con NEU (sección~\ref{sec:tresclases}).
-  \item \textbf{La cantidad de notas no era confiable.} El plan original definía el shock
-        informativo como un aumento de la cantidad de noticias. Con un corpus recolectado de un
-        archivo web, esa cantidad depende de qué se capturó, y se la dejó afuera de los modelos.
-  \item \textbf{Demasiadas pruebas.} La versión anterior contrastó la hipótesis con cientos de
-        pruebas de Granger y correcciones por pruebas múltiples. Se reemplazaron por una sola
-        comparación predictiva, fijada de antemano, y Granger quedó como verificación.
-\end{itemize}
-
-\textbf{Los límites del resultado.}
 \begin{itemize}
   \item \textbf{El test es corto y calmo.} Tiene \dato{np.ruedas_test} ruedas, y todas cayeron en
         el régimen Calmo: el VIX promedió \dato{vix.vix_media_test}\% en el test, contra
@@ -99,10 +81,9 @@ prensa económica en español rioplatense, que no existían.
         como variable, y el efecto se mantiene
         (\dato{rob.sentimiento_por_portal.ps.logistica.delta_auc@s3}). El sentimiento de cada
         empresa, que es lo que se predice, no tiene una versión ajustada por portal: habría que
-        rehacer el cruce de entidades portal por portal. En la versión del mercado
-        (anexo~\ref{anx:psmercado}), ajustar el objetivo por portal achicaba el efecto y su
-        intervalo incluía el 0, así que parte de él puede venir de \textit{qué} portales publican en
-        cada rueda, por ejemplo, de los que hacen la crónica del cierre.
+        rehacer el cruce de entidades portal por portal. Por eso no se puede descartar que parte
+        del efecto venga de \textit{qué} portales publican en cada rueda, por ejemplo, de los que
+        hacen la crónica del cierre.
   \item \textbf{El tamaño depende del período de test.} Con el test desde el 01/01/2026, el
         $\Delta$AUC de la regresión logística baja a
         \dato{rob.corte_2026_01.ps.logistica.delta_auc@s3} y su intervalo incluye el 0. Sin abril de

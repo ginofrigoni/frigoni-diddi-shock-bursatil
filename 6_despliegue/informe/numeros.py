@@ -313,36 +313,31 @@ for (direccion, alg), g in pemp.groupby(["direccion", "algoritmo"], sort=False):
             poner(f"pemp.{dk}.{alg}.{t}.{c}", x[c], signo=True)
     (TAB / f"por_empresa_{dk}_{alg}.tex").write_text("\n".join(filas) + "\n", encoding="utf-8")
 
-# ── 9. VAR y Granger ─────────────────────────────────────────────────────
-ANX = RAIZ / "5_evaluacion" / "anexo" / "salidas"
-gr = pd.read_csv(ANX / "granger_resultados.csv")
-CLAVE_P = {"sentimiento inesperado → retorno": "ines_ret", "retorno → sentimiento inesperado": "ret_ines",
-           "sentimiento propio → retorno": "prop_ret", "retorno → sentimiento propio": "ret_prop"}
-for _, x in gr[gr["nivel"] == "mercado"].iterrows():
-    k = CLAVE_P[x["prueba"]]
-    D[f"var.mercado.{k}.p"] = pval(x["p"]); poner(f"var.mercado.{k}.F", x["F"]); poner(f"var.mercado.{k}.rezagos", x["rezagos"])
-    poner(f"var.mercado.{k}.efecto", x["efecto_desvios"], signo=True)
-emp = gr[gr["nivel"] == "empresa"]
-filas = []
-for prueba, k in CLAVE_P.items():
-    g = emp[emp["prueba"] == prueba]
-    sig = g[g["p"] < 0.05]
-    poner(f"var.emp.{k}.sig", len(sig)); poner(f"var.emp.{k}.n", len(g)); poner(f"var.emp.{k}.positivas", int((sig["efecto_desvios"] > 0).sum()))
-    mer = gr[(gr["nivel"] == "mercado") & (gr["prueba"] == prueba)]
-    pm = pval(mer["p"].iloc[0]) if len(mer) else "—"
-    celdas = [(prueba[0].upper() + prueba[1:]).replace("→", r"lecha{}"), pm, f"{len(sig)} de {len(g)}"]
-    if len(sig) > 3:
-        celdas = [f"\\textbf{{{c}}}" for c in celdas]
-    filas.append(" & ".join(celdas) + " \\\\")
-(TAB / "granger.tex").write_text("\n".join(filas) + "\n", encoding="utf-8")
-irf = pd.read_csv(ANX / "irf_mercado.csv")
-for imp_, resp, k in (("ret_merval", "sentimiento_inesperado", "ret_ines"), ("sentimiento_inesperado", "ret_merval", "ines_ret")):
-    for h in (0, 1, 2):
-        x = irf[(irf["impulso"] == imp_) & (irf["respuesta"] == resp) & (irf["horizonte"] == h)].iloc[0]
-        for c in ("irf", "banda_baja", "banda_alta"):
-            poner(f"var.irf.{k}.h{h}.{c}", x[c])
-poner("var.estables", int(pd.read_csv(ANX / "rezagos_var.csv")["estable"].sum()))
-poner("var.modelos", len(pd.read_csv(ANX / "rezagos_var.csv")))
+# ── 8c. Las cinco mejores y las cinco peores de cada dirección (cap. 6) ──
+CORTO = {"Grupo Financiero Galicia": "Galicia", "IRSA Inversiones y Representaciones": "IRSA",
+         "Bolsas y Mercados Argentinos": "BYMA", "BBVA Banco Francés": "BBVA", "Transportadora de Gas del Sur": "TGS",
+         "YPF SA": "YPF", "Ternium Argentina": "Ternium"}   # los mismos nombres cortos que la presentación
+
+
+def fila_ranking(x, rf):
+    t = num(x["delta_auc"], 3, True)
+    if x["aporta"] or x["empeora"]:
+        t = f"\\textbf{{{t}}}"
+    return f"{esc(CORTO.get(x['empresa'], x['empresa']))} & {t} & {num(rf, 3, True)}"
+
+
+bloques = {}
+for dk, direccion in (("np", "noticias → precio"), ("ps", "precio → sentimiento")):
+    g = pemp[pemp["direccion"] == direccion]
+    lo = g[g["algoritmo"] == "logistica"].sort_values("delta_auc", ascending=False)
+    rf = g[g["algoritmo"] == "random_forest"].set_index("ticker")["delta_auc"]
+    bloques[dk] = [fila_ranking(x, rf[x["ticker"]]) for _, x in pd.concat([lo.head(5), lo.tail(5)]).iterrows()]
+filas = [r"\multicolumn{3}{@{}l}{\textit{Las cinco mejores}} & \multicolumn{3}{l@{}}{\textit{Las cinco mejores}} \\"]
+for i in range(10):
+    if i == 5:
+        filas.append(r"\addlinespace" + "\n" + r"\multicolumn{3}{@{}l}{\textit{Las cinco peores}} & \multicolumn{3}{l@{}}{\textit{Las cinco peores}} \\")
+    filas.append(f"{bloques['np'][i]} & {bloques['ps'][i]} \\\\")
+(TAB / "ranking_empresas.tex").write_text("\n".join(filas) + "\n", encoding="utf-8")
 
 # ── 10. Regímenes (anexo) ────────────────────────────────────────────────
 H = P3 / "regimen_hmm" / "salidas"

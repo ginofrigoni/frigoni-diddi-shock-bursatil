@@ -26,7 +26,6 @@ Precio → sentimiento es la versión por empresa desde el cuarto cambio (28/11/
 - **Noticias → precio:**
   - en la robustez, con la regresión logística, el intervalo queda entero por encima de 0 en 2 de 9 variantes, por muy poco; con el random forest, en ninguna;
   - empresa por empresa, en ninguna.
-- **Granger:** retorno → sentimiento en 14 de 17 empresas, y sentimiento → retorno en 0 de 17.
 
 **Lectura para el informe:** la metodología **mide** el sentimiento de la prensa económica mejor que un modelo genérico, y lo **relaciona** con el mercado. La relación va del mercado hacia las noticias: **los medios siguen al mercado; no lo anticipan.**
 

@@ -1,6 +1,6 @@
 # anexo
 
-Pruebas de robustez del modelo predictivo y verificación clásica con VAR y Granger.
+Pruebas de robustez y de sensibilidad del modelo predictivo, resultado empresa por empresa y la versión anterior de precio → sentimiento.
 
 **Fase de CRISP-DM:** 5, evaluación.
 
@@ -8,7 +8,6 @@ Pruebas de robustez del modelo predictivo y verificación clásica con VAR y Gra
 |---|---|
 | `robustez.py` | Repite la comparación A contra B en las dos direcciones, **cambiando una sola decisión por vez** (9 variantes). En cada variante, k y los hiperparámetros se vuelven a elegir por validación |
 | `sensibilidad_k.py` | Fija k de 1 a 10 y, para cada uno, compara A y B con ese mismo k en el test. Sirve para ver si la conclusión depende de k, **no para elegir k** |
-| `var_granger.py` | VAR y Granger con las variables del modelo, a nivel mercado y para las 17 empresas |
 | `por_empresa.py` | En las dos direcciones, la nota (AUC) del modelo principal calculada con las filas de cada empresa por separado. No reentrena nada: usa las probabilidades guardadas del test |
 | `precio_a_sentimiento_mercado.py` | La versión anterior de precio → sentimiento, que predice el sentimiento del mercado con una fila por rueda. Fue la principal hasta el cuarto cambio (28/11/2026, `4_modelado/README.md`) |
 
@@ -18,7 +17,6 @@ Precio → sentimiento es, en todos los scripts menos el último, la versión po
 - **Entrega:**
   - `salidas/robustez.csv` y `robustez.png`; `metricas_robustez.csv`;
   - `salidas/sensibilidad_k.csv` y `sensibilidad_k.png`; `metricas_sensibilidad_k.csv`;
-  - `salidas/granger_resultados.csv`, `rezagos_var.csv`, `irf_mercado.csv` y `var_granger.png`; `metricas_var_granger.csv`;
   - `salidas/por_empresa.csv`, `por_empresa.png` (noticias → precio) y `por_empresa_ps.png` (precio → sentimiento); `metricas_por_empresa.csv`;
   - `salidas/ps_mercado/` (las mismas salidas que `4_modelado/precio_a_sentimiento/`) y `metricas_ps_mercado.csv`.
 
@@ -166,15 +164,4 @@ Lo mismo que en noticias → precio, con las ruedas de test en que cada empresa 
 - k = 1; ΔAUC logística **+0,130 [+0,036; +0,255]**; random forest +0,106 [+0,002; +0,247].
 - Dice lo mismo que la versión por empresa: el mercado anticipa el sentimiento. Lo que más pesa es el retorno del Merval de hoy.
 
-## Verificación clásica (VAR y Granger, 224 ruedas)
-
-| Prueba | Mercado | Empresas con p < 0,05 (de 17) |
-|---|---|---|
-| Sentimiento inesperado → retorno | p = 0,37 | 0 |
-| **Retorno → sentimiento inesperado** | **p = 0,000003** | **14**, todas con efecto positivo |
-| Sentimiento propio → retorno | — | 1 |
-| **Retorno → sentimiento propio** | — | **14**, todas con efecto positivo |
-
-Por azar se esperaría menos de 1 empresa de 17. En el impulso-respuesta, una suba del Merval hace subir el sentimiento de la rueda siguiente (+1,8 puntos, banda de +1,1 a +2,6). **Los dos métodos, el predictivo y el clásico, dicen lo mismo.**
-
-**Estado:** ✅ la variante principal reproduce `4_modelado`, y los 18 VAR son estables.
+**Estado:** ✅ la variante principal reproduce `4_modelado`.

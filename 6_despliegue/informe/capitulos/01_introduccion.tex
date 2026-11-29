@@ -36,11 +36,11 @@ ruedas anteriores (sección~\ref{sec:inesperado}).
 \begin{quote}
 \textbf{Hipótesis (H1).} Es posible construir una metodología de ciencia de datos que mida el
 sentimiento de las noticias económicas argentinas y lo relacione con el comportamiento de las
-acciones que cotizan en BYMA.
+acciones de BYMA.
 
-\textbf{Hipótesis nula (H0).} No es posible construir esa metodología: o el sentimiento no se
-puede medir mejor que con un modelo genérico, o no se relaciona con el comportamiento de las
-acciones en ninguna dirección.
+\textbf{Hipótesis nula (H0).} No es posible desarrollar una metodología de ciencia de datos que
+permita medir el sentimiento de las noticias económicas argentinas y establecer una relación
+predictiva significativa con el comportamiento de las acciones de BYMA.
 \end{quote}
 
 H0 es la negación exacta de H1. Para que la hipótesis no sea trivialmente verdadera, se fijó de
@@ -57,11 +57,11 @@ tienen que cumplir a la vez:
         \begin{itemize}
           \item \textit{noticias \flecha{} precio}: el sentimiento ayuda a predecir si la acción
                 sube en la rueda siguiente;
-          \item \textit{precio \flecha{} sentimiento}: el mercado ayuda a predecir si el
-                sentimiento de las noticias de la rueda siguiente es más positivo que lo habitual.
+          \item \textit{precio \flecha{} sentimiento}: el mercado ayuda a predecir si las
+                noticias de la rueda siguiente sobre cada empresa son más positivas que su habitual.
         \end{itemize}
         «Supera» quiere decir que el intervalo de confianza del 95\% de la diferencia de AUC entre
-        los dos modelos queda entero por encima de 0 (sección~\ref{sec:criterio}).
+        los dos modelos, con regresión logística, queda entero por encima de 0 (sección~\ref{sec:criterio}).
 \end{enumerate}
 
 Las dos direcciones se prueban porque cualquiera de las dos es una relación entre noticias y
@@ -148,7 +148,7 @@ el orden en que se ejecuta cada paso. Fuente: elaboración propia.}
 2. Comprensión de los datos & Recolección y auditoría de las noticias; panel de acciones & \ref{cap:datos} \\
 3. Preparación de los datos & Cada nota a su rueda; etiquetado y FinBETO; sentimiento inesperado y propio; retorno de la acción y del Merval, volumen anormal y VIX; dataset unificado & \ref{cap:preparacion} \\
 4. Modelado & Modelo A contra B, regresión logística y random forest, corte temporal & \ref{cap:modelado} \\
-5. Evaluación & Métricas en el test, robustez, verificación clásica y veredicto & \ref{cap:evaluacion} \\
+5. Evaluación & Métricas en el test, robustez y veredicto & \ref{cap:evaluacion} \\
 6. Despliegue & Este informe, la presentación y la reproducibilidad del proyecto & Anexo~\ref{anx:repro} \\
 \bottomrule
 \end{tabularx}
@@ -160,9 +160,3 @@ El trabajo se dividió en dos partes: el \textbf{lado de noticias} (corpus, sent
 entidades), a cargo de Gino Frigoni, y el \textbf{lado bursátil} (panel de acciones y VIX
 argentino), a cargo de Nicolás Diddi. Las fases de modelado y evaluación integran el trabajo de
 ambos.
-
-\textbf{Qué cambió respecto de la versión anterior.} Una versión previa de este trabajo contrastó
-la relación con modelos VAR y pruebas de causalidad de Granger. Siguiendo la devolución de la
-cátedra, la prueba de la hipótesis pasó a ser un modelo predictivo evaluado con métricas de
-ciencia de datos (matriz de confusión, F1 y AUC) en ruedas no vistas. El VAR y Granger quedan como
-verificación clásica en la sección~\ref{sec:verificacion}.

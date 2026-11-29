@@ -30,7 +30,6 @@ FIGURAS = [
     "5_evaluacion/anexo/salidas/robustez.png",
     "5_evaluacion/anexo/salidas/por_empresa.png",
     "5_evaluacion/anexo/salidas/por_empresa_ps.png",
-    "5_evaluacion/anexo/salidas/var_granger.png",
 ]
 
 

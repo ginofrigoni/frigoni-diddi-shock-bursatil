@@ -63,7 +63,6 @@ PASOS = [
     ("5 · Evaluación", "5_evaluacion/anexo", "por_empresa.py", "cpu"),
     ("5 · Evaluación", "5_evaluacion/anexo", "robustez.py", "robustez"),
     ("5 · Evaluación", "5_evaluacion/anexo", "sensibilidad_k.py", "robustez"),
-    ("5 · Evaluación", "5_evaluacion/anexo", "var_granger.py", "cpu"),
     ("5 · Evaluación", "5_evaluacion/veredicto_hipotesis", "veredicto.py", "cpu"),
     ("6 · Despliegue", "6_despliegue/informe", "compilar_tesina.py", "informe"),
 ]

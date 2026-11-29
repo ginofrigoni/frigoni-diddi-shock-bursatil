@@ -97,13 +97,3 @@ casos de cada clase real se predijeron en cada clase. De ella salen:
 es real o del azar, se remuestrea el test muchas veces y se mira cómo varía la diferencia. Con
 series de tiempo se remuestrean \textit{bloques} de días consecutivos, para conservar la
 dependencia entre días cercanos \citep{kunsch1989}.
-
-% ---------------------------------------------------------------------
-\section{Verificación clásica: VAR y causalidad de Granger}
-
-Con datos observacionales no se prueba una causa, pero sí qué variable se mueve antes. $X$
-\textit{causa en sentido de Granger} a $Y$ si el pasado de $X$ mejora la predicción de $Y$ más allá
-de su propio pasado \citep{granger1969}. La prueba se hace dentro de un vector autorregresivo
-(VAR), que explica cada variable con los rezagos de todas \citep{sims1980,lutkepohl2005}. Es la
-misma idea del modelo predictivo, pero dentro de la muestra y con una prueba F: por eso se usa
-como verificación del resultado principal.

@@ -44,7 +44,7 @@ Fase 4 de CRISP-DM: los modelos, el diseño de la prueba (el corte temporal) y l
 
 ## Cambio de diseño: k elegido por validación (25/11/2026)
 
-**Antes:** k estaba fijo en 5 (de t a t−4) y solo para algunas variables: los retornos de la acción en noticias → precio, y el sentimiento inesperado y el retorno del Merval en precio → sentimiento. El resto entraba solo con el dato de hoy. El 5 venía del tope de rezagos del VAR del anexo, no de una razón propia del modelo predictivo.
+**Antes:** k estaba fijo en 5 (de t a t−4) y solo para algunas variables: los retornos de la acción en noticias → precio, y el sentimiento inesperado y el retorno del Merval en precio → sentimiento. El resto entraba solo con el dato de hoy. El 5 no tenía una razón propia del modelo predictivo.
 
 **Ahora:** k se elige por validación temporal dentro del entrenamiento, igual que C, y vale para todas las variables del modelo, el VIX incluido. El VIX resume las últimas 20 ruedas, pero en las elecciones de octubre de 2025 saltó 50 puntos en un día, así que sus valores de días anteriores también pueden aportar.
 
