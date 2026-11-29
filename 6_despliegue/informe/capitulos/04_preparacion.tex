@@ -335,6 +335,21 @@ rueda; en gris, ruedas sin noticias de la empresa. Fuente: elaboración propia
 \label{fig:cobertura}
 \end{figure}
 
+\textbf{El sentimiento inesperado de cada empresa.}
+\label{sec:inesperado-empresa}
+Es la salida de precio \flecha{} sentimiento (capítulo~\ref{cap:modelado}): cuánto más positivas o
+negativas que lo habitual fueron las noticias de la empresa. Sigue la misma lógica que el
+sentimiento inesperado del mercado, pero con el «habitual» de cada empresa:
+\begin{equation}
+E_{i,t} = S_{i,t} - \frac{1}{20}\sum_{j=1}^{20} S_{i,(j)},
+\end{equation}
+donde $S_{i,(1)},\dots,S_{i,(20)}$ son los sentimientos de las últimas 20 ruedas \textit{anteriores}
+en que la empresa tuvo noticias. Solo existe en las ruedas con noticias de la empresa, y desde la
+número 21 de cada una: quedan \dato{dataset.filas_con_sentimiento_inesperado_empresa} de las
+\dato{dataset.filas_con_noticia} combinaciones de empresa y rueda con noticias. Es más positivo que
+lo habitual en el \dato{dataset.pct_sentimiento_inesperado_empresa_positivo}\% de ellas, así que las
+dos clases quedan parejas.
+
 % ---------------------------------------------------------------------
 \section{Las variables del mercado}
 \label{sec:vix}
@@ -420,8 +435,9 @@ vale para el sentimiento inesperado y el volumen anormal.
 
 Todo se juntó en una tabla con una fila por acción y por rueda: \dato{dataset.empresas} empresas
 $\times$ \dato{dataset.ruedas} ruedas $=$ \textbf{\dato{dataset.filas_panel} filas}
-(figura~\ref{fig:panorama}). Para la dirección inversa, en la que se predice el sentimiento del
-mercado, se armó además una tabla con una fila por rueda. El retorno, el volumen anormal y el VIX
+(figura~\ref{fig:panorama}). Las dos direcciones del modelo usan esta tabla. Para la versión de la
+dirección inversa que predice el sentimiento del mercado, que quedó en el anexo~\ref{anx:psmercado},
+se armó además una tabla con una fila por rueda. El retorno, el volumen anormal y el VIX
 son idénticos a los de la versión anterior, y la preparación pasó todos sus controles
 automáticos: por ejemplo, ninguna variable de la rueda $t$ usa información posterior al cierre de
 $t$.

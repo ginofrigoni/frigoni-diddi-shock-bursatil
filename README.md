@@ -71,11 +71,11 @@ Esta tesina construye y evalúa una **metodología de ciencia de datos** que **m
 | Criterio de aceptación de la hipótesis | Resultado | ¿Cumple? |
 |---|---|:---:|
 | FinBETO supera a un modelo de sentimiento existente | F1 macro 0,697 contra 0,542 | ✅ |
-| Las noticias ayudan a predecir el precio | ΔAUC −0,012 [−0,054; +0,036] | ❌ |
-| El mercado ayuda a predecir el sentimiento | ΔAUC **+0,152** [+0,074; +0,267] | ✅ |
+| Las noticias ayudan a predecir el precio | ΔAUC +0,006 [−0,019; +0,051] | ❌ |
+| El mercado ayuda a predecir el sentimiento de cada empresa | ΔAUC **+0,074** [+0,019; +0,141] | ✅ |
 
-- **Las noticias no anticipan al mercado.** Agregar el sentimiento no mejora la predicción de si una acción sube al día siguiente, en ninguna de las nueve variantes de robustez.
-- **El mercado anticipa a las noticias.** Agregar el retorno del Merval mejora la predicción del sentimiento de la rueda siguiente. Lo que más pesa es el cierre del mismo día. Granger da lo mismo: retorno → sentimiento en 14 de 17 empresas y sentimiento → retorno en 0 de 17.
+- **Las noticias no anticipan al mercado.** Agregar el sentimiento no mejora la predicción de si una acción sube al día siguiente, ni con las 17 empresas juntas ni en ninguna en particular.
+- **El mercado anticipa a las noticias.** Agregar el mercado mejora la predicción del sentimiento de las noticias de cada empresa en la rueda siguiente. Lo que más pesa es el retorno de la propia acción del mismo día. Granger da lo mismo: retorno → sentimiento en 14 de 17 empresas y sentimiento → retorno en 0 de 17.
 - **Se rechaza la hipótesis nula:** la metodología mide el sentimiento y lo relaciona con el mercado, en una sola dirección.
 
 <div align="center">
@@ -104,7 +104,7 @@ Ningún número de la tesina se escribe a mano: `6_despliegue/informe/numeros.py
 
 | Parte | Cómo |
 |---|---|
-| **Todo el pipeline** | `python correr_todo.py`. Corre todos los pasos en orden (unos 2 minutos), verifica los **56 controles automáticos** y compara los **82 archivos de resultados** con la corrida anterior. Opciones: `--con-robustez` (unos 105 minutos), `--con-informe` (compila el PDF) y `--con-gpu` (reentrena FinBETO) |
+| **Todo el pipeline** | `python correr_todo.py`. Corre todos los pasos en orden (unos 18 minutos), verifica los **64 controles automáticos** y compara los **106 archivos de resultados** con la corrida anterior. Opciones: `--con-robustez` (la robustez y la sensibilidad a k: unas 2 horas y media más), `--con-informe` (compila el PDF) y `--con-gpu` (reentrena FinBETO) |
 | **Entorno** | Python 3.14 con `requirements.txt`. Para `--con-gpu`, un entorno con torch y CUDA (ver `requirements.txt`) |
 | **Tesina** | Desde `6_despliegue/informe`, `python compilar_tesina.py` genera el PDF, con [tectonic](https://tectonic-typesetting.github.io/) en `~/tools/tectonic/tectonic.exe` |
 | **Corpus** | Los scrapers están en `2_comprension_de_los_datos/noticias/scripts_recoleccion` como documentación. La recolección usa credenciales de Internet Archive en un `.env`, que no se sube: copiar `.env.example` y completarlo |

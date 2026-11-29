@@ -1,0 +1,69 @@
+direccion,ticker,empresa,sector,algoritmo,ruedas_test,pct_clase_1,auc_A,auc_B,delta_auc,ic95_inf,ic95_sup,p_unilateral,repeticiones,aporta,empeora
+noticias → precio,LOMA.BA,Loma Negra,Materiales,logistica,58,0.5,0.602854,0.655172,0.052319,-0.032144,0.197577,0.08046,2000,False,False
+noticias → precio,METR.BA,MetroGas,Utilities,logistica,58,0.448276,0.377404,0.426683,0.049279,-0.004969,0.114286,0.036482,2000,False,False
+noticias → precio,SUPV.BA,Supervielle,Financiero,logistica,58,0.465517,0.618877,0.663082,0.044205,-0.026193,0.097984,0.115942,2000,False,False
+noticias → precio,TRAN.BA,Transener,Utilities,logistica,58,0.551724,0.373798,0.417067,0.043269,-0.048985,0.118038,0.224388,2000,False,False
+noticias → precio,GGAL.BA,Grupo Financiero Galicia,Financiero,logistica,58,0.396552,0.478261,0.514286,0.036025,-0.031944,0.13222,0.123438,2000,False,False
+noticias → precio,EDN.BA,Edenor,Utilities,logistica,58,0.396552,0.453416,0.488199,0.034783,-0.02509,0.131688,0.121939,2000,False,False
+noticias → precio,IRSA.BA,IRSA Inversiones y Representaciones,Real Estate,logistica,58,0.413793,0.57598,0.609069,0.033088,-0.021508,0.108081,0.07946,2000,False,False
+noticias → precio,BYMA.BA,Bolsas y Mercados Argentinos,Financiero,logistica,58,0.431034,0.578182,0.598788,0.020606,-0.052569,0.1826,0.162419,2000,False,False
+noticias → precio,BBAR.BA,BBVA Banco Francés,Financiero,logistica,58,0.482759,0.666667,0.67381,0.007143,-0.032151,0.097356,0.162919,2000,False,False
+noticias → precio,CEPU.BA,Central Puerto,Utilities,logistica,58,0.413793,0.487745,0.491422,0.003676,-0.060871,0.094364,0.370315,2000,False,False
+noticias → precio,PAMP.BA,Pampa Energía,Utilities,logistica,58,0.5,0.422117,0.410226,-0.011891,-0.058083,0.105769,0.261369,2000,False,False
+noticias → precio,BMA.BA,Banco Macro,Financiero,logistica,58,0.431034,0.665455,0.650909,-0.014545,-0.077298,0.078125,0.548726,2000,False,False
+noticias → precio,TXAR.BA,Ternium Argentina,Materiales,logistica,58,0.448276,0.46875,0.435096,-0.033654,-0.09558,0.088242,0.53973,2000,False,False
+noticias → precio,CRES.BA,Cresud,Conglomerado,logistica,58,0.465517,0.572282,0.53644,-0.035842,-0.105394,0.071431,0.632184,2000,False,False
+noticias → precio,TGSU2.BA,Transportadora de Gas del Sur,Energía,logistica,58,0.482759,0.505952,0.465476,-0.040476,-0.102381,0.041618,0.802099,2000,False,False
+noticias → precio,ALUA.BA,Aluar,Materiales,logistica,58,0.517241,0.585714,0.532143,-0.053571,-0.175781,0.088204,0.752124,2000,False,False
+noticias → precio,YPFD.BA,YPF SA,Energía,logistica,58,0.551724,0.512019,0.445913,-0.066106,-0.145243,0.017681,0.928536,2000,False,False
+noticias → precio,IRSA.BA,IRSA Inversiones y Representaciones,Real Estate,random_forest,58,0.413793,0.653186,0.678922,0.025735,-0.049289,0.118766,0.192404,2000,False,False
+noticias → precio,LOMA.BA,Loma Negra,Materiales,random_forest,58,0.5,0.636147,0.65874,0.022592,-0.051374,0.098558,0.274863,2000,False,False
+noticias → precio,BYMA.BA,Bolsas y Mercados Argentinos,Financiero,random_forest,58,0.431034,0.580606,0.6,0.019394,-0.059348,0.102169,0.245377,2000,False,False
+noticias → precio,TRAN.BA,Transener,Utilities,random_forest,58,0.551724,0.501202,0.49399,-0.007212,-0.103536,0.065714,0.667166,2000,False,False
+noticias → precio,TXAR.BA,Ternium Argentina,Materiales,random_forest,58,0.448276,0.479567,0.466346,-0.013221,-0.083341,0.092148,0.417291,2000,False,False
+noticias → precio,GGAL.BA,Grupo Financiero Galicia,Financiero,random_forest,58,0.396552,0.511801,0.495652,-0.016149,-0.11155,0.115387,0.483258,2000,False,False
+noticias → precio,SUPV.BA,Supervielle,Financiero,random_forest,58,0.465517,0.67503,0.654719,-0.020311,-0.113653,0.096975,0.52024,2000,False,False
+noticias → precio,BMA.BA,Banco Macro,Financiero,random_forest,58,0.431034,0.632727,0.608485,-0.024242,-0.086809,0.062136,0.691154,2000,False,False
+noticias → precio,BBAR.BA,BBVA Banco Francés,Financiero,random_forest,58,0.482759,0.688095,0.653571,-0.034524,-0.106613,0.059395,0.709145,2000,False,False
+noticias → precio,TGSU2.BA,Transportadora de Gas del Sur,Energía,random_forest,58,0.482759,0.522619,0.485714,-0.036905,-0.096429,0.039244,0.806097,2000,False,False
+noticias → precio,CRES.BA,Cresud,Conglomerado,random_forest,58,0.465517,0.608124,0.569892,-0.038232,-0.100606,0.053763,0.731634,2000,False,False
+noticias → precio,EDN.BA,Edenor,Utilities,random_forest,58,0.396552,0.57764,0.535404,-0.042236,-0.132569,0.051376,0.805597,2000,False,False
+noticias → precio,METR.BA,MetroGas,Utilities,random_forest,58,0.448276,0.540865,0.496394,-0.044471,-0.137931,0.044068,0.842579,2000,False,False
+noticias → precio,PAMP.BA,Pampa Energía,Utilities,random_forest,58,0.5,0.508918,0.463734,-0.045184,-0.117578,0.039144,0.850075,2000,False,False
+noticias → precio,CEPU.BA,Central Puerto,Utilities,random_forest,58,0.413793,0.644608,0.585784,-0.058824,-0.137503,0.027674,0.908546,2000,False,False
+noticias → precio,ALUA.BA,Aluar,Materiales,random_forest,58,0.517241,0.544048,0.484524,-0.059524,-0.138248,0.035722,0.865567,2000,False,False
+noticias → precio,YPFD.BA,YPF SA,Energía,random_forest,58,0.551724,0.555288,0.481971,-0.073317,-0.146475,-0.006008,0.983508,2000,False,True
+precio → sentimiento,CRES.BA,Cresud,Conglomerado,logistica,37,0.351351,0.310897,0.650641,0.339744,0.20229,0.609102,0.0005,2000,True,False
+precio → sentimiento,EDN.BA,Edenor,Utilities,logistica,55,0.563636,0.494624,0.754032,0.259409,0.076562,0.440332,0.003998,2000,True,False
+precio → sentimiento,BMA.BA,Banco Macro,Financiero,logistica,37,0.594595,0.481818,0.687879,0.206061,-0.172515,0.413467,0.176912,2000,False,False
+precio → sentimiento,TGSU2.BA,Transportadora de Gas del Sur,Energía,logistica,46,0.413043,0.434698,0.606238,0.17154,-0.039586,0.384831,0.047476,2000,False,False
+precio → sentimiento,BBAR.BA,BBVA Banco Francés,Financiero,logistica,53,0.433962,0.52029,0.673913,0.153623,-0.042857,0.357605,0.063468,2000,False,False
+precio → sentimiento,CEPU.BA,Central Puerto,Utilities,logistica,45,0.4,0.545267,0.666667,0.121399,-0.102888,0.33541,0.113443,2000,False,False
+precio → sentimiento,METR.BA,MetroGas,Utilities,logistica,26,0.538462,0.5,0.595238,0.095238,0.006061,0.385685,0.0235,1999,True,False
+precio → sentimiento,TXAR.BA,Ternium Argentina,Materiales,logistica,19,0.315789,0.461538,0.551282,0.089744,-0.122222,0.3125,0.188094,1998,False,False
+precio → sentimiento,LOMA.BA,Loma Negra,Materiales,logistica,39,0.512821,0.531579,0.615789,0.084211,-0.162865,0.31017,0.28086,2000,False,False
+precio → sentimiento,BYMA.BA,Bolsas y Mercados Argentinos,Financiero,logistica,26,0.384615,0.30625,0.38125,0.075,-0.173611,0.383459,0.269865,2000,False,False
+precio → sentimiento,GGAL.BA,Grupo Financiero Galicia,Financiero,logistica,38,0.447368,0.467787,0.540616,0.072829,-0.173305,0.380689,0.24088,2000,False,False
+precio → sentimiento,SUPV.BA,Supervielle,Financiero,logistica,51,0.490196,0.603077,0.661538,0.058462,-0.112727,0.247659,0.233883,2000,False,False
+precio → sentimiento,YPFD.BA,YPF SA,Energía,logistica,58,0.465517,0.514934,0.477897,-0.037037,-0.14696,0.159364,0.495752,2000,False,False
+precio → sentimiento,TRAN.BA,Transener,Utilities,logistica,28,0.5,0.566327,0.520408,-0.045918,-0.358984,0.241094,0.636682,2000,False,False
+precio → sentimiento,IRSA.BA,IRSA Inversiones y Representaciones,Real Estate,logistica,50,0.6,0.666667,0.6,-0.066667,-0.35965,0.101689,0.845077,2000,False,False
+precio → sentimiento,PAMP.BA,Pampa Energía,Utilities,logistica,40,0.4,0.427083,0.348958,-0.078125,-0.302026,0.136373,0.728136,2000,False,False
+precio → sentimiento,ALUA.BA,Aluar,Materiales,logistica,24,0.458333,0.51049,0.356643,-0.153846,-0.47555,-0.041958,0.992004,2000,False,True
+precio → sentimiento,CRES.BA,Cresud,Conglomerado,random_forest,37,0.351351,0.336538,0.701923,0.365385,0.227273,0.544557,0.0005,2000,True,False
+precio → sentimiento,TXAR.BA,Ternium Argentina,Materiales,random_forest,19,0.315789,0.435897,0.730769,0.294872,-0.045455,0.619286,0.055028,1998,False,False
+precio → sentimiento,METR.BA,MetroGas,Utilities,random_forest,26,0.538462,0.440476,0.678571,0.238095,0.082834,0.516726,0.002,1999,True,False
+precio → sentimiento,BBAR.BA,BBVA Banco Francés,Financiero,random_forest,53,0.433962,0.436232,0.644928,0.208696,0.025369,0.400022,0.016492,2000,True,False
+precio → sentimiento,BMA.BA,Banco Macro,Financiero,random_forest,37,0.594595,0.375758,0.578788,0.20303,-0.027335,0.437067,0.036982,2000,False,False
+precio → sentimiento,EDN.BA,Edenor,Utilities,random_forest,55,0.563636,0.561828,0.748656,0.186828,0.00126,0.410376,0.025487,2000,True,False
+precio → sentimiento,TGSU2.BA,Transportadora de Gas del Sur,Energía,random_forest,46,0.413043,0.465887,0.647173,0.181287,-0.0125,0.404775,0.033483,2000,False,False
+precio → sentimiento,LOMA.BA,Loma Negra,Materiales,random_forest,39,0.512821,0.494737,0.65,0.155263,-0.149249,0.396835,0.158921,2000,False,False
+precio → sentimiento,SUPV.BA,Supervielle,Financiero,random_forest,51,0.490196,0.527692,0.673846,0.146154,-0.037115,0.363668,0.05997,2000,False,False
+precio → sentimiento,BYMA.BA,Bolsas y Mercados Argentinos,Financiero,random_forest,26,0.384615,0.31875,0.43125,0.1125,-0.097744,0.361111,0.093453,2000,False,False
+precio → sentimiento,GGAL.BA,Grupo Financiero Galicia,Financiero,random_forest,38,0.447368,0.417367,0.526611,0.109244,-0.119119,0.419882,0.152424,2000,False,False
+precio → sentimiento,CEPU.BA,Central Puerto,Utilities,random_forest,45,0.4,0.615226,0.697531,0.082305,-0.119443,0.350046,0.156422,2000,False,False
+precio → sentimiento,IRSA.BA,IRSA Inversiones y Representaciones,Real Estate,random_forest,50,0.6,0.72,0.645,-0.075,-0.376842,0.108771,0.850075,2000,False,False
+precio → sentimiento,ALUA.BA,Aluar,Materiales,random_forest,24,0.458333,0.468531,0.391608,-0.076923,-0.370629,0.164062,0.864568,2000,False,False
+precio → sentimiento,TRAN.BA,Transener,Utilities,random_forest,28,0.5,0.494898,0.387755,-0.107143,-0.323077,0.118061,0.784608,2000,False,False
+precio → sentimiento,PAMP.BA,Pampa Energía,Utilities,random_forest,40,0.4,0.427083,0.3125,-0.114583,-0.352024,0.145049,0.7996,2000,False,False
+precio → sentimiento,YPFD.BA,YPF SA,Energía,random_forest,58,0.465517,0.62963,0.481481,-0.148148,-0.297794,0.014287,0.96052,2000,False,False

@@ -20,6 +20,10 @@ random forest dice lo mismo: $\Delta\text{AUC} = \dato{np.d.random_forest.delta_
 [\dato{np.d.random_forest.ic95_inf@s3};\ \dato{np.d.random_forest.ic95_sup@s3}]. Predecir si una
 acción sube mañana es difícil con cualquier información diaria, y el sentimiento de las noticias
 no agrega nada a lo que ya dicen el retorno de la acción y el del Merval, el volumen y el VIX.
+Ese resultado junta las \dato{dataset.empresas} empresas. El anexo~\ref{anx:porempresa} calcula la
+misma nota empresa por empresa: el intervalo queda entero por encima de 0 en
+\dato{pemp.np_logistica_aportan} de las \dato{pemp.empresas} con regresión logística, y en
+\dato{pemp.np_random_forest_aportan} con random forest.
 
 \begin{table}[H]
 \centering\small
@@ -49,14 +53,23 @@ Fuente: elaboración propia (\carpeta{4_modelado/noticias_a_precio}).}
 \section{Precio \flecha{} sentimiento}
 \label{sec:res-ps}
 
-\textbf{El mercado sí mejora la predicción del sentimiento de las noticias.} Con solo el pasado de
-las noticias, el modelo A predice si el sentimiento de mañana será más positivo que lo habitual con
-un AUC de \dato{ps.m.logistica.A.auc@3}, casi el azar. Al agregar el retorno del Merval y el VIX, el
-modelo B sube a \textbf{\dato{ps.m.logistica.B.auc@3}} (tabla~\ref{tab:res-ps}):
+\textbf{El mercado sí mejora la predicción del sentimiento de las noticias de cada empresa.} Con
+solo las noticias, el modelo A predice si las noticias de mañana sobre una empresa serán más
+positivas que su habitual con un AUC de \dato{ps.m.logistica.A.auc@3}: el azar. Al agregar el
+retorno de la acción y el del Merval, el volumen anormal y el VIX, el modelo B sube a
+\textbf{\dato{ps.m.logistica.B.auc@3}} (tabla~\ref{tab:res-ps}):
 $\Delta\text{AUC} = \textbf{\dato{ps.d.logistica.delta_auc@s3}}$, con un intervalo del 95\% de
 [\dato{ps.d.logistica.ic95_inf@s3};\ \dato{ps.d.logistica.ic95_sup@s3}], que queda entero por
 encima de 0. El random forest lo confirma: $\Delta\text{AUC} = \dato{ps.d.random_forest.delta_auc@s3}$
 [\dato{ps.d.random_forest.ic95_inf@s3};\ \dato{ps.d.random_forest.ic95_sup@s3}].
+
+Ese resultado junta las \dato{dataset.empresas} empresas. Empresa por empresa
+(anexo~\ref{anx:porempresa}), el $\Delta$AUC de la regresión logística es positivo en
+\dato{pemp.ps_logistica_delta_positivo} de las \dato{pemp.empresas}, y su intervalo queda entero por
+encima de 0 en \dato{pemp.ps_logistica_aportan} (\dato{pemp.ps_logistica_aportan:det}). La versión
+anterior de esta dirección, que predecía el sentimiento del mercado con una fila por rueda
+(anexo~\ref{anx:psmercado}), dice lo mismo: $\Delta$AUC $=$ \dato{psm.d.logistica.delta_auc@s3}
+[\dato{psm.d.logistica.ic95_inf@s3};\ \dato{psm.d.logistica.ic95_sup@s3}].
 
 \begin{table}[H]
 \centering\small
@@ -67,9 +80,9 @@ encima de 0. El random forest lo confirma: $\Delta\text{AUC} = \dato{ps.d.random
 \tabla{metricas_ps}
 \bottomrule
 \end{tabular}
-\caption{Precio \flecha{} sentimiento: métricas en el test (\dato{ps.ruedas_test} ruedas). Modelo A:
-solo el pasado de las noticias; modelo B: noticias más mercado. Fuente: elaboración propia
-(\carpeta{4_modelado/precio_a_sentimiento}).}
+\caption{Precio \flecha{} sentimiento: métricas en el test (\dato{ps.filas_test} filas: las ruedas
+del test en que cada empresa tiene noticias al día siguiente). Modelo A: solo noticias; modelo B:
+noticias más mercado. Fuente: elaboración propia (\carpeta{4_modelado/precio_a_sentimiento}).}
 \label{tab:res-ps}
 \end{table}
 
@@ -82,21 +95,22 @@ separa de la diagonal. Centro y derecha: matrices de confusión. Fuente: elabora
 \label{fig:res-ps}
 \end{figure}
 
-\textbf{Qué variable pesa.} En esta dirección la validación eligió $k=\dato{ps.k}$: alcanza con
-los datos de hoy. En el modelo B, la variable con el coeficiente más grande es el
-\textbf{retorno del Merval del mismo día} (coeficiente estandarizado
-\dato{ps.coef.B.ret_merval_t0@s3}), seguida por el sentimiento inesperado de hoy
-(\dato{ps.coef.B.inesperado_t0@s3}) y el VIX de hoy
-(\dato{ps.coef.B.vix_t0@s3}). El signo del retorno es positivo: \textbf{cuando el mercado sube hoy, las
-noticias de mañana son más positivas que lo habitual}. Por la regla de las 17:00, las noticias de
-mañana incluyen las publicadas esta noche, después del cierre: las que cuentan cómo cerró el
-mercado.
+\textbf{Qué variable pesa.} En esta dirección la validación eligió $k=\dato{ps.k}$: los datos de hoy
+y de ayer. En el modelo B, la variable con el coeficiente más grande, lejos de las demás, es el
+\textbf{retorno de la propia acción hoy} (coeficiente estandarizado
+\dato{ps.coef.B.retorno_t0@s3}), seguida por el sentimiento inesperado del mercado de hoy
+(\dato{ps.coef.B.inesperado_t0@s3}) y el volumen anormal de ayer
+(\dato{ps.coef.B.vol_anormal_t1@s3}). El signo del retorno es positivo: \textbf{cuando una acción
+sube hoy, las noticias de mañana sobre esa empresa son más positivas que su habitual}. Por la regla
+de las 17:00, las noticias de mañana incluyen las publicadas esta noche, después del cierre: las que
+cuentan cómo le fue a la acción.
 
-\textbf{Una lectura de la matriz.} En el test, el sentimiento fue más positivo que lo habitual en
-menos ruedas que en el entrenamiento (\dato{ps.m.logistica.B.pct_clase_1_real@pct1}\% contra
-\dato{ps.pct_clase_1_entrenamiento@pct1}\%). Con el umbral fijo de 0,5, el modelo B predice la
-clase 1 en pocas ruedas, por lo que su F1 es moderado (\dato{ps.m.logistica.B.f1@3}). El AUC, que
-no depende del umbral, es la métrica que corresponde para comparar A y B.
+\textbf{Una lectura de la matriz.} Las dos clases quedan parejas: en el test, las noticias de la
+empresa fueron más positivas que su habitual en el \dato{ps.m.logistica.B.pct_clase_1_real@pct1}\%
+de las filas (\dato{ps.pct_clase_1_entrenamiento@pct1}\% en el entrenamiento). Con el umbral de 0,5,
+el modelo B tiene una balanced accuracy de \dato{ps.m.logistica.B.balanced_accuracy@3}, contra
+\dato{ps.m.logistica.A.balanced_accuracy@3} del modelo A. El AUC, que no depende del umbral, es la
+métrica que corresponde para comparar A y B.
 
 % ---------------------------------------------------------------------
 \section{Robustez}
@@ -131,37 +145,49 @@ discontinua es el 0. Fuente: elaboración propia (\carpeta{5_evaluacion/anexo}).
 \end{figure}
 
 \begin{itemize}
-  \item \textbf{Noticias \flecha{} precio:} no aporta en \textbf{ninguna} de las variantes
-        (\dato{rob.noticias_a_precio_variantes_que_aportan_logistica} con regresión logística y
-        \dato{rob.noticias_a_precio_variantes_que_aportan_rf} con random forest). Es el resultado
-        más estable del trabajo.
+  \item \textbf{Noticias \flecha{} precio:} el intervalo queda entero por encima de 0 en
+        \dato{rob.noticias_a_precio_variantes_que_aportan_logistica} variantes con regresión
+        logística (con el régimen y con la ventana de 60 ruedas), y en
+        \dato{rob.noticias_a_precio_variantes_que_aportan_rf} con random forest. El $\Delta$AUC de
+        la logística va de \dato{rob.noticias_a_precio_delta_auc_min_logistica@s3} a
+        \dato{rob.noticias_a_precio_delta_auc_max_logistica@s3}.
   \item \textbf{Precio \flecha{} sentimiento:} el $\Delta$AUC es \textbf{positivo en las nueve
         variantes}, entre \dato{rob.precio_a_sentimiento_delta_auc_min_logistica@s3} y
         \dato{rob.precio_a_sentimiento_delta_auc_max_logistica@s3}, y su intervalo excluye el 0 en
         \dato{rob.precio_a_sentimiento_variantes_que_aportan_logistica} (con random forest, en
         \dato{rob.precio_a_sentimiento_variantes_que_aportan_rf}). En cada variante, $k$ se vuelve
         a elegir por validación, con la misma regla que en el modelo principal. El resultado
-        sobrevive al régimen, al test desde el 01/01/2026 y a sacar los días electorales. No
-        alcanza en cinco casos:
+        sobrevive al régimen, a la ventana de 10 ruedas, al test desde el 01/03/2026, a sacar los
+        días electorales y al ajuste por portal. No alcanza en tres casos:
         \begin{itemize}
-          \item con el \textbf{test desde el 01/03/2026} y \textbf{sin abril de 2026}, el
-                $\Delta$AUC es del mismo tamaño que en el principal
-                (\dato{rob.corte_2026_03.ps.logistica.delta_auc@s3} y
-                \dato{rob.sin_abril_2026.ps.logistica.delta_auc@s3}). Pero con unas 40 ruedas de
-                test, el intervalo toca el 0 por poco: su extremo inferior es
-                \dato{rob.corte_2026_03.ps.logistica.ic95_inf@s3} y
-                \dato{rob.sin_abril_2026.ps.logistica.ic95_inf@s3}. Con random forest, el corte del
-                01/03 sí alcanza;
-          \item con una ventana de \textbf{10 ruedas}, porque el «habitual» de dos semanas es más
-                ruidoso y el objetivo se vuelve más difícil de predecir: el $\Delta$AUC baja a
-                \dato{rob.ventana_10.ps.logistica.delta_auc@s3};
-          \item con una ventana de \textbf{60 ruedas}, porque se pierden las primeras 60 ruedas y
-                quedan \dato{rob.ventana_60.ps.logistica.filas_entrenamiento} para entrenar: el
-                intervalo es muy ancho;
-          \item con el \textbf{sentimiento ajustado por portal}, que se discute en la
-                sección~\ref{sec:limites}.
+          \item con el \textbf{test desde el 01/01/2026}, el $\Delta$AUC baja a
+                \dato{rob.corte_2026_01.ps.logistica.delta_auc@s3}. Con random forest sí alcanza
+                (\dato{rob.corte_2026_01.ps.random_forest.delta_auc@s3}
+                [\dato{rob.corte_2026_01.ps.random_forest.ic95_inf@s3};
+                \dato{rob.corte_2026_01.ps.random_forest.ic95_sup@s3}]);
+          \item \textbf{sin abril de 2026}, el $\Delta$AUC es del mismo tamaño que en el principal
+                (\dato{rob.sin_abril_2026.ps.logistica.delta_auc@s3}), pero con
+                \dato{rob.sin_abril_2026.ps.logistica.ruedas_test} ruedas de test el intervalo toca
+                el 0 por poco: su extremo inferior es
+                \dato{rob.sin_abril_2026.ps.logistica.ic95_inf@s3}. Con random forest sí alcanza;
+          \item con una ventana de \textbf{60 ruedas}, el $\Delta$AUC también es del mismo tamaño
+                (\dato{rob.ventana_60.ps.logistica.delta_auc@s3}), pero se pierden las primeras 60
+                ruedas con noticia de cada empresa, quedan
+                \dato{rob.ventana_60.ps.logistica.filas_entrenamiento} filas para entrenar, y el
+                extremo inferior queda en \dato{rob.ventana_60.ps.logistica.ic95_inf@s3}.
         \end{itemize}
+        En esta dirección, las ventanas de 10 y 60 ruedas cambian también el «habitual» de cada
+        empresa, y el ajuste por portal se aplica solo al sentimiento del mercado que entra como
+        variable: el sentimiento de cada empresa no tiene una versión ajustada por portal
+        (sección~\ref{sec:limites}).
 \end{itemize}
+
+\textbf{Sensibilidad a $k$.} La comparación también se repitió con cada $k$ de 1 a 10
+(anexo~\ref{anx:hiper}). En noticias \flecha{} precio, el intervalo queda entero por encima de 0 en
+\dato{sens.noticias_a_precio_logistica_k_que_aportan} con regresión logística. En precio \flecha{}
+sentimiento, el $\Delta$AUC es positivo en \dato{sens.precio_a_sentimiento_logistica_k_con_delta_positivo},
+y el intervalo excluye el 0 en \dato{sens.precio_a_sentimiento_logistica_k_que_aportan} con regresión
+logística y en \dato{sens.precio_a_sentimiento_random_forest_k_que_aportan} con random forest.
 
 % ---------------------------------------------------------------------
 \section{Verificación clásica: VAR y Granger}

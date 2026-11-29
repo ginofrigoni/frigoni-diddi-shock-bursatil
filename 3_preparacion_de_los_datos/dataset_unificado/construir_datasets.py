@@ -18,6 +18,10 @@ Definiciones (las mismas de la 5.0):
     empresa, y 0 si no hubo. peso = n / (n + K), con n = oraciones que mencionan a la empresa ese día.
     K sale de los datos (estimación empírica de Bayes): varianza de una oración suelta ÷ varianza real del
     sentimiento relativo entre días.
+  - sentimiento_inesperado_empresa (nueva, 28/11/2026) = sentimiento de las noticias de la empresa en la rueda
+    − su «habitual», el promedio de las últimas 20 ruedas en que la empresa tuvo noticias (sin contar la de
+    hoy). Vacío si ese día no hubo noticia de la empresa o si todavía no tiene 20 ruedas con noticias. Es el
+    objetivo de precio → sentimiento por empresa (4_modelado/README.md, «Cuarto cambio»).
 
 Cambio de la 6.0 en K: en la 5.0 se estimaba con las 244 ruedas. Para que el período de test no influya
 en ninguna variable del modelo, ahora K se estima SOLO con las ruedas de entrenamiento (antes de
@@ -61,8 +65,9 @@ SALIDAS.mkdir(exist_ok=True)
 REF_50 = RAIZ.parent / "tesis version 5.0" / "Unión" / "04_dataset_unificado"
 
 VENTANA_VOL = 20
+VENTANA_SENT_EMPRESA = 20      # ruedas CON noticia de la empresa que forman su «habitual»
 INICIO = "2025-05-05"
-CORTE_TEST = "2026-02-01"      # primera fecha del período de test (decisión pendiente de confirmar; ver PLAN)
+CORTE_TEST = "2026-02-01"      # primera fecha del período de test (fijada el 22/11/2026)
 ECO = 20                       # ruedas en que un salto del día electoral sigue dentro de la ventana del VIX
 
 # ── 1. Mercado ───────────────────────────────────────────────────────────
@@ -132,9 +137,20 @@ p["peso_sentimiento_propio"] = peso.round(4)
 p["sentimiento_propio"] = np.where(p["hubo_noticia"] == 1, peso * (p["sent_neto_empresa"] - p["sent_neto"]), 0.0)
 p["sentimiento_propio_k_todas"] = np.where(
     p["hubo_noticia"] == 1, p["n_oraciones_empresa"] / (p["n_oraciones_empresa"] + K_TODAS) * (p["sent_neto_empresa"] - p["sent_neto"]), 0.0)
+
+
+def inesperado_empresa(s, ventana=VENTANA_SENT_EMPRESA):
+    """Sentimiento de la empresa − promedio de sus `ventana` ruedas anteriores CON noticia (vacío sin noticia)."""
+    con = s.dropna()
+    habitual = con.shift(1).rolling(ventana, min_periods=ventana).mean()
+    return (con - habitual).reindex(s.index)
+
+
+p["sentimiento_inesperado_empresa"] = p.groupby("ticker", group_keys=False)["sent_neto_empresa"].apply(inesperado_empresa)
 orden = ["ticker", "empresa", "sector", "oficial", "rueda", "periodo", "cierre", "retorno", "volumen", "vol_anormal", "sin_operar",
          "precio_quieto", "hubo_noticia", "n_articulos_empresa", "n_oraciones_empresa", "sent_neto_empresa",
-         "peso_sentimiento_propio", "sentimiento_propio", "sentimiento_propio_k_todas"] + [c for c in de_mercado[1:] if c != "periodo"]
+         "peso_sentimiento_propio", "sentimiento_propio", "sentimiento_propio_k_todas", "sentimiento_inesperado_empresa"] + \
+        [c for c in de_mercado[1:] if c != "periodo"]
 p = p[orden]
 p_out = p.copy(); p_out["rueda"] = p_out["rueda"].dt.strftime("%Y-%m-%d")
 p_out.round(6).to_csv(SALIDAS / "dataset_panel.csv", index=False, encoding="utf-8")
@@ -173,6 +189,7 @@ D = [
     ("peso_sentimiento_propio", "panel", "Cuánto se confía en las oraciones de la empresa: n / (n + K), K estimado con el período de entrenamiento", "0 a 1", "dataset_unificado"),
     ("sentimiento_propio", "panel", "peso × (sentimiento de la empresa − sentimiento del mercado); 0 si no hubo noticia. Variable de empresa del modelo B", "puntos (0 = como el mercado)", "dataset_unificado"),
     ("sentimiento_propio_k_todas", "panel", "Lo mismo con K estimado con las 244 ruedas, como en la 5.0 (control)", "puntos", "dataset_unificado"),
+    ("sentimiento_inesperado_empresa", "panel", "Sentimiento de la empresa − promedio de sus últimas 20 ruedas con noticia; vacío sin noticia. Objetivo de precio → sentimiento", "puntos (0 = habitual de la empresa)", "dataset_unificado"),
 ]
 dic = pd.DataFrame(D, columns=["variable", "dataset", "descripcion", "unidad", "origen"])
 dic.to_csv(SALIDAS / "diccionario_variables.csv", index=False, encoding="utf-8")
@@ -205,6 +222,14 @@ controles = [
      bool(p.merge(m[["rueda", "sent_neto"]], on="rueda", suffixes=("", "_m")).eval("sent_neto == sent_neto_m").all())),
     ("K se estimó solo con ruedas de entrenamiento", bool((p.loc[p["periodo"] == "entrenamiento", "rueda"] < CORTE_TEST).all())),
     ("Todas las columnas de los dos datasets están en el diccionario", set(m_out.columns) | set(p_out.columns) <= documentadas),
+    ("Sentimiento inesperado de la empresa: solo con noticia, y vacío en las primeras 20 ruedas con noticia de cada empresa",
+     bool(p.loc[p["hubo_noticia"] == 0, "sentimiento_inesperado_empresa"].isna().all()
+          and (p[p["hubo_noticia"] == 1].groupby("ticker")["sentimiento_inesperado_empresa"]
+               .apply(lambda s: s.iloc[:VENTANA_SENT_EMPRESA].isna().all() and s.iloc[VENTANA_SENT_EMPRESA:].notna().all())).all())),
+    ("Sentimiento inesperado de la empresa: el habitual usa solo las 20 ruedas con noticia anteriores (recalculado a mano)",
+     all(np.isclose(g["sent_neto_empresa"].iloc[j] - g["sent_neto_empresa"].iloc[j - VENTANA_SENT_EMPRESA:j].mean(),
+                    g["sentimiento_inesperado_empresa"].iloc[j])
+         for _, g in p[p["hubo_noticia"] == 1].groupby("ticker") for j in (VENTANA_SENT_EMPRESA, len(g) - 1))),
 ]
 if (REF_50 / "dataset_panel.csv").exists():
     v50 = pd.read_csv(REF_50 / "dataset_panel.csv", parse_dates=["rueda"])
@@ -241,8 +266,23 @@ for n_or in (1, 2, 5, 10, 30):
     r(f"peso_con_{n_or}_oraciones", round(n_or / (n_or + K_PESO), 3))
 if (REF_50 / "dataset_panel.csv").exists():
     r("correlacion_sentimiento_propio_con_tono_propio_5.0", corr_propio)
+ie = p["sentimiento_inesperado_empresa"]
+r("filas_con_sentimiento_inesperado_empresa", int(ie.notna().sum()), f"de {int(p['hubo_noticia'].sum())} con noticia")
+r("pct_sentimiento_inesperado_empresa_positivo", round(100 * (ie.dropna() > 0).mean(), 1))
 r("controles_ok", int(verif["pasa"].sum()), f"de {len(verif)}")
 pd.DataFrame(res).to_csv(AQUI / "metricas.csv", index=False, encoding="utf-8")
+
+# por empresa: cuántas ruedas con noticia y con sentimiento inesperado, en entrenamiento y en test
+por_emp = p.groupby(["ticker", "empresa"]).apply(lambda g: pd.Series({
+    "ruedas": len(g),
+    "ruedas_con_noticia": int(g["hubo_noticia"].sum()),
+    "pct_con_noticia": round(100 * g["hubo_noticia"].mean(), 1),
+    "con_inesperado_entrenamiento": int(g.loc[g["periodo"] == "entrenamiento", "sentimiento_inesperado_empresa"].notna().sum()),
+    "con_inesperado_test": int(g.loc[g["periodo"] == "test", "sentimiento_inesperado_empresa"].notna().sum()),
+    "pct_inesperado_positivo": round(100 * (g["sentimiento_inesperado_empresa"].dropna() > 0).mean(), 1),
+}), include_groups=False).reset_index()
+por_emp = por_emp.astype({c: int for c in ("ruedas", "ruedas_con_noticia", "con_inesperado_entrenamiento", "con_inesperado_test")})
+por_emp.to_csv(SALIDAS / "inesperado_por_empresa.csv", index=False, encoding="utf-8")
 
 # ── 9. Figura panorama ───────────────────────────────────────────────────
 COL = {"Calmo": "#4A90C8", "Moderado": "#F2A900", "Tenso": "#D7301F"}

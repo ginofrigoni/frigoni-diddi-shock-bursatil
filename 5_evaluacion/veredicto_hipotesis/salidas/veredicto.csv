@@ -1,9 +1,9 @@
 parte,resultado,cumple
 1. FinBETO supera a la referencia,F1 macro 0.697 contra 0.542 (+15.5 puntos),sí
-2a. Noticias → precio,ΔAUC logística +0.013 [-0.021; +0.073]; RF -0.024 [-0.081; +0.058],no
-2b. Precio → sentimiento,ΔAUC logística +0.130 [+0.036; +0.255]; RF +0.106 [+0.002; +0.247],sí
+2a. Noticias → precio,ΔAUC logística +0.006 [-0.019; +0.051]; RF -0.029 [-0.066; +0.024],no
+2b. Precio → sentimiento,ΔAUC logística +0.074 [+0.019; +0.141]; RF +0.094 [+0.034; +0.161],sí
 2. Al menos una dirección,precio → sentimiento,sí
-Robustez precio → sentimiento,aporta en 4 de 9 variantes (ΔAUC entre +0.027 y +0.149),—
-Robustez noticias → precio,aporta en 0 de 9 variantes,—
+Robustez precio → sentimiento,aporta en 6 de 9 variantes (ΔAUC entre +0.027 y +0.137),—
+Robustez noticias → precio,aporta en 2 de 9 variantes,—
 Verificación clásica (Granger),retorno → sentimiento en 14 de 17 empresas; sentimiento → retorno en 0 de 17,—
 VEREDICTO,Se rechaza H0: se acepta H1,sí

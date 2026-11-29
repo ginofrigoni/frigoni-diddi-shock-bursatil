@@ -109,6 +109,9 @@ ALIAS = {
     RAIZ / "4_modelado" / "noticias_a_precio" / "metricas.csv": "np",
     RAIZ / "4_modelado" / "precio_a_sentimiento" / "metricas.csv": "ps",
     RAIZ / "5_evaluacion" / "anexo" / "metricas_robustez.csv": "rob",
+    RAIZ / "5_evaluacion" / "anexo" / "metricas_sensibilidad_k.csv": "sens",
+    RAIZ / "5_evaluacion" / "anexo" / "metricas_por_empresa.csv": "pemp",
+    RAIZ / "5_evaluacion" / "anexo" / "metricas_ps_mercado.csv": "psm",
     RAIZ / "5_evaluacion" / "veredicto_hipotesis" / "metricas.csv": "ver",
 }
 for ruta, alias in ALIAS.items():
@@ -222,8 +225,10 @@ filas = [f"Bajo & hasta {num(float(v['tercil_1']), 1)}\\% & {num(int(float(v['ru
 
 # ── 7. Modelos predictivos ───────────────────────────────────────────────
 NOMBRE_ALG = {"línea base": "Línea base", "logistica": "Regresión logística", "random_forest": "Random forest"}
-for sub, al in (("noticias_a_precio", "np"), ("precio_a_sentimiento", "ps")):
-    S = RAIZ / "4_modelado" / sub / "salidas"
+# psm: precio → sentimiento del mercado, la versión anterior, ahora en el anexo
+for S, al in ((RAIZ / "4_modelado" / "noticias_a_precio" / "salidas", "np"),
+              (RAIZ / "4_modelado" / "precio_a_sentimiento" / "salidas", "ps"),
+              (RAIZ / "5_evaluacion" / "anexo" / "salidas" / "ps_mercado", "psm")):
     mt = pd.read_csv(S / "metricas_test.csv")
     filas = []
     for _, x in mt.iterrows():
@@ -278,6 +283,35 @@ for _, x in rob.iterrows():
     for c in ("delta_auc", "ic95_inf", "ic95_sup"):
         poner(f"rob.{x['variante']}.{dk}.{x['algoritmo']}.{c}", x[c], signo=True)
     poner(f"rob.{x['variante']}.{dk}.{x['algoritmo']}.filas_entrenamiento", x["filas_entrenamiento"])
+    poner(f"rob.{x['variante']}.{dk}.{x['algoritmo']}.ruedas_test", x["ruedas_test"])
+
+# ── 8a. Sensibilidad a k: la comparación con cada k de 1 a 10 (anexo) ────
+sens = pd.read_csv(RAIZ / "5_evaluacion" / "anexo" / "salidas" / "sensibilidad_k.csv")
+for direccion, g in sens.groupby("direccion", sort=False):
+    dk = "np" if direccion.startswith("noticias") else "ps"
+    k_elegido = int(float(D[f"{dk}.k"]))
+    filas = []
+    for k in sorted(g["k"].unique()):
+        a = g[(g["k"] == k) & (g["algoritmo"] == "logistica")].iloc[0]
+        b = g[(g["k"] == k) & (g["algoritmo"] == "random_forest")].iloc[0]
+        nombre = f"\\textbf{{{k}}} (elegido)" if k == k_elegido else f"{k}"
+        filas.append(f"{nombre} & {num(a['auc_A'], 3)} & {num(a['auc_B'], 3)} & {celda(a)} & {celda(b)} \\\\")
+    (TAB / f"sensibilidad_k_{dk}.tex").write_text("\n".join(filas) + "\n", encoding="utf-8")
+
+# ── 8b. Resultado empresa por empresa, en las dos direcciones (anexo) ────
+pemp = pd.read_csv(RAIZ / "5_evaluacion" / "anexo" / "salidas" / "por_empresa.csv")
+for (direccion, alg), g in pemp.groupby(["direccion", "algoritmo"], sort=False):
+    dk = "np" if direccion.startswith("noticias") else "ps"
+    filas = []
+    for _, x in g.iterrows():
+        t = x["ticker"].replace(".BA", "")
+        filas.append(f"{t} & {esc(x['empresa'])} & {esc(x['sector'])} & {int(x['ruedas_test'])} & "
+                     f"{num(100 * x['pct_clase_1'], 0)}\\% & {num(x['auc_A'], 3)} & {num(x['auc_B'], 3)} & {celda(x)} \\\\")
+        for c in ("auc_A", "auc_B"):
+            poner(f"pemp.{dk}.{alg}.{t}.{c}", x[c])
+        for c in ("delta_auc", "ic95_inf", "ic95_sup"):
+            poner(f"pemp.{dk}.{alg}.{t}.{c}", x[c], signo=True)
+    (TAB / f"por_empresa_{dk}_{alg}.tex").write_text("\n".join(filas) + "\n", encoding="utf-8")
 
 # ── 9. VAR y Granger ─────────────────────────────────────────────────────
 ANX = RAIZ / "5_evaluacion" / "anexo" / "salidas"

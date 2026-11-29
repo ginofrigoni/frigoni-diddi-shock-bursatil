@@ -31,3 +31,4 @@ sent_neto_empresa,panel,Sentimiento de las oraciones que mencionan a la empresa;
 peso_sentimiento_propio,panel,"Cuánto se confía en las oraciones de la empresa: n / (n + K), K estimado con el período de entrenamiento",0 a 1,dataset_unificado
 sentimiento_propio,panel,peso × (sentimiento de la empresa − sentimiento del mercado); 0 si no hubo noticia. Variable de empresa del modelo B,puntos (0 = como el mercado),dataset_unificado
 sentimiento_propio_k_todas,panel,"Lo mismo con K estimado con las 244 ruedas, como en la 5.0 (control)",puntos,dataset_unificado
+sentimiento_inesperado_empresa,panel,Sentimiento de la empresa − promedio de sus últimas 20 ruedas con noticia; vacío sin noticia. Objetivo de precio → sentimiento,puntos (0 = habitual de la empresa),dataset_unificado

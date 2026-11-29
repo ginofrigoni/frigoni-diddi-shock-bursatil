@@ -9,5 +9,7 @@ Sentimiento de la empresa presente ⇔ hubo noticia,True
 Cada rueda del panel tiene el mismo sentimiento de mercado que el dataset de mercado,True
 K se estimó solo con ruedas de entrenamiento,True
 Todas las columnas de los dos datasets están en el diccionario,True
+"Sentimiento inesperado de la empresa: solo con noticia, y vacío en las primeras 20 ruedas con noticia de cada empresa",True
+Sentimiento inesperado de la empresa: el habitual usa solo las 20 ruedas con noticia anteriores (recalculado a mano),True
 "Retorno, volumen anormal y VIX idénticos a los de la 5.0 en las 17 empresas",True
 hubo_noticia idéntico al de la 5.0,True

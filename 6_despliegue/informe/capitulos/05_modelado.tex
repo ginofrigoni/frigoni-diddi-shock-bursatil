@@ -4,11 +4,15 @@
 
 Este capítulo corresponde a la cuarta fase de CRISP-DM: cómo se convierte la pregunta en un
 problema de clasificación, qué recibe y qué devuelve cada modelo, y cómo se diseñó la prueba.
-\textbf{Lo que se describe acá se fijó antes de ver los resultados, salvo dos cambios
+\textbf{Lo que se describe acá se fijó antes de ver los resultados, salvo tres cambios
 posteriores}: cuántas ruedas hacia atrás mira el modelo ($k$, que pasó de 5 fijo a elegirse por
-validación, uno por dirección) y el retorno del Merval en el modelo A de noticias \flecha{} precio,
-que figuraba entre las variables preparadas pero no entraba. Los dos se decidieron después de ver
-resultados, ninguno cambió la conclusión, y quedaron documentados, con la fecha y el motivo, en
+validación, uno por dirección); el retorno del Merval en el modelo A de noticias \flecha{} precio,
+que figuraba entre las variables preparadas pero no entraba; y precio \flecha{} sentimiento, que
+pasó a hacerse empresa por empresa, como noticias \flecha{} precio y con las mismas siete
+variables. Los dos primeros se decidieron después de ver resultados y no cambiaron la conclusión. El
+tercero se decidió antes de correrlo, junto con cuál de las dos versiones sería la principal: la
+versión anterior, que predecía el sentimiento del mercado con una fila por rueda, quedó en el
+anexo~\ref{anx:psmercado}. Los tres están documentados, con la fecha y el motivo, en
 \carpeta{4_modelado/README.md}. El criterio de aceptación de H1 no cambió.
 
 % ---------------------------------------------------------------------
@@ -30,11 +34,11 @@ hace en las dos direcciones (tabla~\ref{tab:variables}).
 \toprule
  & \textbf{Noticias \flecha{} precio} & \textbf{Precio \flecha{} sentimiento} \\
 \midrule
-Pregunta & ¿El sentimiento ayuda a predecir si la acción sube mañana? & ¿El mercado ayuda a predecir el sentimiento de mañana? \\
-Unidad & Una acción en una rueda (\dato{dataset.empresas} empresas) & Una rueda \\
-Salida & 1 si el retorno de la acción en $t+1$ es mayor que 0 & 1 si el sentimiento inesperado de $t+1$ es mayor que 0 \\
-Modelo A & Retorno de la acción, retorno del Merval, volumen anormal y VIX ($4k$ variables) & Sentimiento inesperado ($k$ variables) \\
-Modelo B & A $+$ sentimiento inesperado, sentimiento propio y \var{hubo\_noticia} ($7k$ variables) & A $+$ retorno del Merval y VIX ($3k$ variables) \\
+Pregunta & ¿El sentimiento ayuda a predecir si la acción sube mañana? & ¿El mercado ayuda a predecir el sentimiento de las noticias de cada empresa mañana? \\
+Unidad & Una acción en una rueda (\dato{dataset.empresas} empresas) & Una acción en una rueda, si la empresa tiene noticias en la rueda siguiente (\dato{dataset.empresas} empresas) \\
+Salida & 1 si el retorno de la acción en $t+1$ es mayor que 0 & 1 si el sentimiento inesperado de la empresa en $t+1$ es mayor que 0 \\
+Modelo A & Retorno de la acción, retorno del Merval, volumen anormal y VIX ($4k$ variables) & Sentimiento inesperado, sentimiento propio y \var{hubo\_noticia} ($3k$ variables) \\
+Modelo B & A $+$ sentimiento inesperado, sentimiento propio y \var{hubo\_noticia} ($7k$ variables) & A $+$ retorno de la acción, retorno del Merval, volumen anormal y VIX ($7k$ variables) \\
 \bottomrule
 \end{tabularx}
 \caption{Variables de entrada y de salida de los modelos. Cada variable de entrada entra con su
@@ -53,9 +57,11 @@ entrenamiento, junto con los hiperparámetros (sección~\ref{sec:diseno}).
 \textbf{Tipos de variables.} Todas las variables de entrada son numéricas continuas, salvo
 \var{hubo\_noticia}, que es binaria (0 o 1). Los retornos anteriores de la acción dan al modelo su
 inercia o su rebote; el retorno del Merval, cómo le fue al mercado entero; el volumen anormal y el
-VIX, cuán agitadas están la acción y el mercado. En precio \flecha{} sentimiento la fila es una
-rueda, así que solo entran las variables que tienen un valor por rueda: el sentimiento inesperado,
-el retorno del Merval y el VIX. Las salidas son
+VIX, cuán agitadas están la acción y el mercado. Las dos direcciones usan las mismas siete
+variables, con los papeles al revés. En precio \flecha{} sentimiento, la salida es el sentimiento
+inesperado de la empresa (sección~\ref{sec:inesperado-empresa}), y solo entran las filas en que la
+empresa tiene noticias en la rueda siguiente: los días sin noticias no tienen nada que predecir, y no
+se completan con nada. Las salidas son
 binarias, y cada modelo devuelve la \textit{probabilidad} de la clase 1. No se usaron la cantidad de
 notas, porque depende de la recolección (sección~\ref{sec:recoleccion}), ni el régimen de mercado,
 porque se estima con el mismo VIX que ya está en el modelo: agregarlo sería duplicar información.
@@ -90,11 +96,14 @@ valores dentro de una misma variable.
   \item \textbf{Entrenamiento:} hasta el 30/01/2026, desde la primera rueda con todas las
         variables disponibles. En la dirección noticias \flecha{} precio son
         \dato{np.filas_entrenamiento} filas (\dato{np.ruedas_entrenamiento} ruedas); en la
-        dirección inversa, \dato{ps.ruedas_entrenamiento} ruedas.
+        dirección inversa, \dato{ps.filas_entrenamiento}, porque solo entran los días en que la
+        empresa tiene noticias al día siguiente.
   \item \textbf{Prueba (test):} del 01/02/2026 al final de la ventana, es decir, los últimos tres
-        meses: \dato{np.filas_test} filas (\dato{np.ruedas_test} ruedas). Las ruedas quedan
+        meses: \dato{np.filas_test} filas en noticias \flecha{} precio y \dato{ps.filas_test} en
+        la dirección inversa (\dato{np.ruedas_test} ruedas). Las ruedas quedan
         repartidas \dato{np.pct_ruedas_entrenamiento}/\dato{np.pct_ruedas_test}, con un corte
-        fácil de explicar. \textbf{El test se usa una sola vez}, al final.
+        fácil de explicar. \textbf{El test no se usa para elegir nada}: $k$ y los hiperparámetros
+        salen de la validación dentro del entrenamiento.
 \end{itemize}
 
 \textbf{Elección de hiperparámetros.} Dentro del entrenamiento, con validación cruzada temporal: el
@@ -109,7 +118,8 @@ y B es la información del otro lado. Para cada $k$, cada uno de los cuatro mode
 regresión logística y con random forest) busca sus mejores hiperparámetros; gana el $k$ con el mayor
 AUC de validación promediado entre los cuatro (si empatan, el más chico). Todos los $k$ se evalúan
 sobre las mismas filas: las que tienen completas las variables con 10 ruedas. La validación eligió
-$k=\dato{np.k}$ en noticias \flecha{} precio y $k=\dato{ps.k}$ en precio \flecha{} sentimiento.
+$k=\dato{np.k}$ en noticias \flecha{} precio y $k=\dato{ps.k}$ en precio \flecha{} sentimiento. La
+comparación con cada $k$ de 1 a 10 está en el anexo~\ref{anx:hiper}.
 
 % ---------------------------------------------------------------------
 \section{Métricas y criterio}

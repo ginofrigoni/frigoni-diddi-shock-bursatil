@@ -1,0 +1,3 @@
+algoritmo,delta_auc,ic95_inf,ic95_sup,p_unilateral,repeticiones
+logistica,0.129987,0.036017,0.255087,0.006497,2000
+random_forest,0.106178,0.001931,0.24732,0.024488,2000

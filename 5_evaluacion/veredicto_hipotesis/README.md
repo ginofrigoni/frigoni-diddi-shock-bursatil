@@ -10,17 +10,23 @@ Aplica el criterio de aceptación de H1, fijado antes de ver los resultados, a l
 | Parte del criterio | Resultado | ¿Cumple? |
 |---|---|---|
 | 1. FinBETO supera a la referencia | F1 macro 0,697 contra 0,542 (+15,5 puntos) | ✅ |
-| 2a. Noticias → precio | ΔAUC +0,013 [−0,021; +0,073] (k = 10) | ❌ |
-| 2b. Precio → sentimiento | ΔAUC **+0,130 [+0,036; +0,255]** (k = 1) | ✅ |
+| 2a. Noticias → precio | ΔAUC +0,006 [−0,019; +0,051] (k = 10) | ❌ |
+| 2b. Precio → sentimiento (por empresa) | ΔAUC **+0,074 [+0,019; +0,141]** (k = 2) | ✅ |
 | 2. Al menos una dirección | precio → sentimiento | ✅ |
 | **Veredicto** | **Se rechaza H0: se acepta H1** | |
 
-El criterio usa la regresión logística. Con random forest: noticias → precio −0,024 [−0,081; +0,058]; precio → sentimiento +0,106 [+0,002; +0,247].
+El criterio usa la regresión logística. Con random forest: noticias → precio −0,029 [−0,066; +0,024]; precio → sentimiento +0,094 [+0,034; +0,161].
+
+Precio → sentimiento es la versión por empresa desde el cuarto cambio (28/11/2026, decidido antes de correrla; `4_modelado/README.md`). La versión del mercado, que fue la principal hasta entonces, también cumplía: +0,130 [+0,036; +0,255] (anexo).
 
 **Contexto para la discusión:**
-- precio → sentimiento: el ΔAUC es positivo en las 9 variantes de robustez, y su intervalo excluye el 0 en 4 de 9 con la regresión logística y en 5 de 9 con el random forest;
-- noticias → precio no aporta en ninguna de las 9;
-- Granger da retorno → sentimiento en 14 de 17 empresas, y sentimiento → retorno en 0 de 17.
+- **Precio → sentimiento:**
+  - el ΔAUC es positivo en las 9 variantes de robustez, y su intervalo excluye el 0 en 6 de 9 con la regresión logística y en 8 de 9 con el random forest;
+  - empresa por empresa, es positivo en 12 de 17.
+- **Noticias → precio:**
+  - en la robustez, con la regresión logística, el intervalo queda entero por encima de 0 en 2 de 9 variantes, por muy poco; con el random forest, en ninguna;
+  - empresa por empresa, en ninguna.
+- **Granger:** retorno → sentimiento en 14 de 17 empresas, y sentimiento → retorno en 0 de 17.
 
 **Lectura para el informe:** la metodología **mide** el sentimiento de la prensa económica mejor que un modelo genérico, y lo **relaciona** con el mercado. La relación va del mercado hacia las noticias: **los medios siguen al mercado; no lo anticipan.**
 

@@ -14,10 +14,11 @@ acciones. \textbf{Se acepta}: se cumplen las dos partes del criterio fijado de a
         \dato{fb.f1_macro_media@3}, \dato{fbcmp.completo.ventaja_puntos} puntos por encima de un
         modelo de sentimiento en español ya existente, que confunde casi todo con neutro.
   \item \textbf{Relacionar.} En ruedas que ningún modelo vio, el mercado mejora la predicción del
-        sentimiento de las noticias de la rueda siguiente ($\Delta\text{AUC} =
+        sentimiento de las noticias de cada empresa en la rueda siguiente ($\Delta\text{AUC} =
         \dato{ps.d.logistica.delta_auc@s3}$). En la dirección contraria no hay nada: el
         sentimiento no mejora la predicción del precio ($\Delta\text{AUC} =
-        \dato{np.d.logistica.delta_auc@s3}$), en ninguna de las nueve variantes de robustez.
+        \dato{np.d.logistica.delta_auc@s3}$), ni con las \dato{dataset.empresas} empresas juntas
+        ni en ninguna en particular.
 \end{itemize}
 
 La respuesta a la pregunta del título es, entonces, que en el período estudiado \textbf{los medios
@@ -53,10 +54,12 @@ antes de que sirva para predecir el día siguiente. Además, buena parte de lo q
 medios económicos es la crónica del propio mercado.
 
 \textbf{Por qué el precio sí anticipa el sentimiento.} La variable que más pesa en el modelo es el
-retorno del Merval del mismo día. Por la regla de las 17:00, las notas publicadas después del cierre
-cuentan para la rueda siguiente, y son justamente las que cuentan cómo cerró el mercado: si el
-Merval subió, se escribe de forma más positiva. La relación es el reflejo del mercado en la
-prensa, no un efecto de la prensa sobre el mercado.
+retorno de la propia acción del mismo día. Por la regla de las 17:00, las notas publicadas después
+del cierre cuentan para la rueda siguiente, y son justamente las que cuentan cómo cerró cada acción:
+si la acción subió, al día siguiente se escribe de esa empresa de forma más positiva que lo
+habitual. Lo mismo pasa con el mercado entero: en la versión que predice el sentimiento del mercado
+(anexo~\ref{anx:psmercado}), lo que más pesa es el retorno del Merval. La relación es el reflejo del
+mercado en la prensa, no un efecto de la prensa sobre el mercado.
 
 \textbf{Para qué sirve.} Para quien sigue el mercado argentino, leer el sentimiento de los medios
 económicos como una señal de lo que va a pasar es leer un reflejo de lo que ya pasó. Para la
@@ -90,17 +93,22 @@ prensa económica en español rioplatense, que no existían.
         \dato{vix.vix_media_entrenamiento}\% en el entrenamiento. El resultado vale para un mercado
         tranquilo; \citet{garcia2013} encontró que el sentimiento anticipa los retornos sobre todo
         en las recesiones, un período que esta ventana no tiene.
-  \item \textbf{El efecto se achica con el sentimiento ajustado por portal.} Si a cada nota se le
-        resta el promedio de su portal, el $\Delta$AUC de precio \flecha{} sentimiento baja de
-        \dato{ps.d.logistica.delta_auc@s3} a \dato{rob.sentimiento_por_portal.ps.logistica.delta_auc@s3}
-        y su intervalo incluye el 0.
-        Puede indicar que parte del efecto viene de \textit{qué} portales publican en cada rueda,
-        por ejemplo, de los que hacen la crónica del cierre. Es una hipótesis que no se verificó.
-  \item \textbf{El tamaño depende de la ventana.} Con 10 o con 60 ruedas el $\Delta$AUC sigue
-        siendo positivo, pero se achica y su intervalo incluye el 0.
-  \item \textbf{Con tests más cortos, el intervalo toca el 0.} Con el test desde el 01/03/2026 o
-        sin abril de 2026 quedan unas 40 ruedas: el $\Delta$AUC no cambia de tamaño, pero el
-        extremo inferior del intervalo queda apenas por debajo de 0.
+  \item \textbf{El ajuste por portal es parcial.} Si a cada nota se le resta el promedio de su
+        portal, el sentimiento ya no depende de qué portales publican cada día. En precio
+        \flecha{} sentimiento por empresa solo se pudo ajustar el sentimiento del mercado que entra
+        como variable, y el efecto se mantiene
+        (\dato{rob.sentimiento_por_portal.ps.logistica.delta_auc@s3}). El sentimiento de cada
+        empresa, que es lo que se predice, no tiene una versión ajustada por portal: habría que
+        rehacer el cruce de entidades portal por portal. En la versión del mercado
+        (anexo~\ref{anx:psmercado}), ajustar el objetivo por portal achicaba el efecto y su
+        intervalo incluía el 0, así que parte de él puede venir de \textit{qué} portales publican en
+        cada rueda, por ejemplo, de los que hacen la crónica del cierre.
+  \item \textbf{El tamaño depende del período de test.} Con el test desde el 01/01/2026, el
+        $\Delta$AUC de la regresión logística baja a
+        \dato{rob.corte_2026_01.ps.logistica.delta_auc@s3} y su intervalo incluye el 0. Sin abril de
+        2026, o con una ventana de 60 ruedas, el $\Delta$AUC no cambia de tamaño, pero el extremo
+        inferior del intervalo queda apenas por debajo de 0. Con random forest, los dos primeros
+        casos alcanzan.
   \item \textbf{Las etiquetas no tienen revisión humana.} El F1 de FinBETO mide su acuerdo con Gemma,
         no con un criterio humano.
   \item \textbf{El corpus.} El \dato{regla17.pct_hora_sospechosa}\% de las notas tiene una hora
@@ -115,8 +123,9 @@ prensa económica en español rioplatense, que no existían.
 \section{Líneas futuras}
 
 Etiquetar a mano una muestra de oraciones para medir el acuerdo de Gemma con personas; recuperar el
-matiz de las oraciones mixtas como una dimensión aparte; analizar el resultado portal por portal,
-para explicar por qué se achica con el ajuste por portal; extender la ventana a varios años, con
+matiz de las oraciones mixtas como una dimensión aparte; medir el sentimiento de cada empresa
+ajustado por portal, para saber cuánto del efecto viene de qué portales publican cada día; extender
+la ventana a varios años, con
 períodos de crisis, para probar si el sentimiento anticipa al mercado cuando está tenso, como
 encontró \citet{garcia2013}; repetir el modelo con precios intradiarios y en dólares; e incorporar
 otras fuentes, como redes sociales.

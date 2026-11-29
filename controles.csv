@@ -9,6 +9,8 @@ paso,control,pasa
 3_preparacion_de_los_datos/dataset_unificado,Cada rueda del panel tiene el mismo sentimiento de mercado que el dataset de mercado,True
 3_preparacion_de_los_datos/dataset_unificado,K se estimó solo con ruedas de entrenamiento,True
 3_preparacion_de_los_datos/dataset_unificado,Todas las columnas de los dos datasets están en el diccionario,True
+3_preparacion_de_los_datos/dataset_unificado,"Sentimiento inesperado de la empresa: solo con noticia, y vacío en las primeras 20 ruedas con noticia de cada empresa",True
+3_preparacion_de_los_datos/dataset_unificado,Sentimiento inesperado de la empresa: el habitual usa solo las 20 ruedas con noticia anteriores (recalculado a mano),True
 3_preparacion_de_los_datos/dataset_unificado,"Retorno, volumen anormal y VIX idénticos a los de la 5.0 en las 17 empresas",True
 3_preparacion_de_los_datos/dataset_unificado,hubo_noticia idéntico al de la 5.0,True
 3_preparacion_de_los_datos/regla_17,Cada nota tiene una rueda o un motivo para no tenerla,True
@@ -35,16 +37,22 @@ paso,control,pasa
 3_preparacion_de_los_datos/sentimiento_por_rueda,Con las etiquetas de la 5.0 se reproduce el sentimiento por rueda de la 5.0,True
 3_preparacion_de_los_datos/sentimiento_por_rueda,Con las etiquetas de la 5.0 se reproduce el sent_anormal de la 5.0,True
 4_modelado/noticias_a_precio,Los rezagos usan solo ruedas anteriores de la misma acción,True
+4_modelado/noticias_a_precio,El rezago j de cada variable es el valor de j ruedas antes en la misma acción,True
+4_modelado/noticias_a_precio,El modelo A usa las 4 variables de mercado preparadas y B agrega las 3 de noticias,True
+4_modelado/noticias_a_precio,Todas las k se comparan sobre las mismas filas,True
 4_modelado/noticias_a_precio,El objetivo de cada fila es el retorno de la rueda siguiente de la misma acción,True
 4_modelado/noticias_a_precio,Entrenamiento y test no comparten ruedas,True
 4_modelado/noticias_a_precio,El test empieza en febrero de 2026,True
 4_modelado/noticias_a_precio,17 empresas en entrenamiento y en test,True
-4_modelado/noticias_a_precio,Sin faltantes en las variables de los modelos,True
-4_modelado/precio_a_sentimiento,Los rezagos usan solo ruedas anteriores,True
-4_modelado/precio_a_sentimiento,El objetivo es el sentimiento inesperado de la rueda siguiente,True
+4_modelado/precio_a_sentimiento,Los rezagos usan solo ruedas anteriores de la misma empresa,True
+4_modelado/precio_a_sentimiento,El rezago j de cada variable es el valor de j ruedas antes en la misma empresa,True
+4_modelado/precio_a_sentimiento,El modelo A usa las 3 variables de noticias y B agrega las 4 de mercado,True
+4_modelado/precio_a_sentimiento,Todas las k se comparan sobre las mismas filas,True
+4_modelado/precio_a_sentimiento,El objetivo es el sentimiento inesperado de la misma empresa en la rueda siguiente,True
+4_modelado/precio_a_sentimiento,Solo entran filas en que la empresa tiene noticias en la rueda siguiente,True
 4_modelado/precio_a_sentimiento,Entrenamiento y test no comparten ruedas,True
 4_modelado/precio_a_sentimiento,El test empieza en febrero de 2026,True
-4_modelado/precio_a_sentimiento,Sin faltantes en las variables de los modelos,True
+4_modelado/precio_a_sentimiento,17 empresas en entrenamiento y en test,True
 3_preparacion_de_los_datos/sentimiento_finbeto (dataset),no_queda_ninguna_MIXTO,True
 3_preparacion_de_los_datos/sentimiento_finbeto (dataset),solo_3_clases,True
 3_preparacion_de_los_datos/sentimiento_finbeto (dataset),sin_label_id_vacios,True

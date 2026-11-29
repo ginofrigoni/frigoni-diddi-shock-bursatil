@@ -23,12 +23,21 @@ validación temporal dentro del entrenamiento, igual que en el modelo principal 
   sentimiento_por_portal       se usa el sentimiento ajustado por portal (a cada nota se le resta el
                                promedio de su portal), que no depende de qué portales hay cada día
 
+Precio → sentimiento es la versión por empresa (cuarto cambio, 28/11/2026): una fila por empresa y rueda, y el
+objetivo es el sentimiento inesperado de la empresa en la rueda siguiente. Dos diferencias en sus variantes:
+  - ventana_10 y ventana_60 cambian también el «habitual» de cada empresa (sus últimas 10 o 60 ruedas con
+    noticia), además del sentimiento inesperado del mercado y del volumen anormal;
+  - sentimiento_por_portal ajusta solo el sentimiento del mercado que entra como variable: el sentimiento de
+    cada empresa no tiene una versión ajustada por portal (habría que rehacer el cruce de entidades por portal).
+
 Entradas: dataset_unificado/salidas/dataset_panel.csv y dataset_mercado.csv, y los precios completos
           (2_comprension_de_los_datos/mercado/datos/precios_diarios_47_acciones.csv) para recalcular el
           volumen anormal con otras ventanas.
 Salidas: salidas/robustez.csv, salidas/robustez.png, metricas.csv
 
-Uso:  python robustez.py
+Uso:  python robustez.py            (las dos direcciones)
+      python robustez.py --solo-ps  (rehace solo precio → sentimiento y conserva las filas de noticias → precio
+                                     que ya están en salidas/robustez.csv)
 """
 
 import sys
@@ -103,25 +112,42 @@ def armar_panel(ventana=20, portal=False, regimen=False):
     return d, "sube", va, vb
 
 
-def armar_mercado(ventana=20, portal=False, regimen=False):
-    d = mercado0.sort_values("rueda").reset_index(drop=True).copy()
+def inesperado_empresa(s, w):
+    """Igual que en dataset_unificado: sentimiento de la empresa − promedio de sus w ruedas anteriores con noticia."""
+    con = s.dropna()
+    return (con - con.shift(1).rolling(w, min_periods=w).mean()).reindex(s.index)
+
+
+def armar_empresa(ventana=20, portal=False, regimen=False):
+    """Precio → sentimiento por empresa, igual que 4_modelado/precio_a_sentimiento/precio_a_sentimiento.py."""
+    m = mercado0.sort_values("rueda").copy()
     col = "sent_neto_portal" if portal else "sent_neto"
-    d["ines"] = inesperado(d[col], ventana)
+    m["ines"] = inesperado(m[col], ventana)
+    d = panel0.drop(columns=["sentimiento_inesperado"]).merge(m[["rueda", "ines"]], on="rueda")
+    d = d.sort_values(["ticker", "rueda"]).reset_index(drop=True)
+    if ventana != 20:
+        d = d.drop(columns=["vol_anormal"]).merge(vol_anormal(ventana).rename(columns={"vol_anormal_w": "vol_anormal"}),
+                                                  on=["ticker", "rueda"], how="left")
+        d = d.sort_values(["ticker", "rueda"]).reset_index(drop=True)
+        d["sentimiento_inesperado_empresa"] = d.groupby("ticker", group_keys=False)["sent_neto_empresa"].apply(
+            lambda s: inesperado_empresa(s, ventana))
     d["regimen_num"] = d["regimen_filtrado"].map(REGIMEN)
-    d = mc.con_rezagos(d, ["ines", "ret_merval", "vix_arg", "regimen_num"],
-                       sufijos={"ines": "inesperado", "vix_arg": "vix", "regimen_num": "regimen"})
-    d["rueda_siguiente"] = d["rueda"].shift(-1)
-    d["ines_siguiente"] = d["ines"].shift(-1)
-    d["sentimiento_sube"] = (d["ines_siguiente"] > 0).astype(int)
-    propias = mc.PS_PROPIAS + (["regimen"] if regimen else [])
+    d = mc.con_rezagos(d, ["retorno", "ret_merval", "vol_anormal", "vix_arg", "ines", "sentimiento_propio", "hubo_noticia", "regimen_num"],
+                       grupo="ticker", sufijos={"vix_arg": "vix", "ines": "inesperado", "sentimiento_propio": "propio",
+                                                "regimen_num": "regimen"})
+    g = d.groupby("ticker")
+    d["rueda_siguiente"] = g["rueda"].shift(-1)
+    d["ie_siguiente"] = g["sentimiento_inesperado_empresa"].shift(-1)
+    d["sentimiento_sube"] = (d["ie_siguiente"] > 0).astype(int)
+    noticias = mc.PS_NOTICIAS + (["regimen"] if regimen else [])
 
     def va(k):
-        return mc.columnas_k(propias, k)
+        return mc.columnas_k(noticias, k)
 
     def vb(k):
-        return mc.columnas_k(propias + mc.PS_MERCADO, k)
+        return mc.columnas_k(noticias + mc.PS_MERCADO_EMPRESA, k)
 
-    d = d[d[vb(mc.K_MAX) + ["ines_siguiente"]].notna().all(axis=1)].reset_index(drop=True)
+    d = d[d[vb(mc.K_MAX) + ["ie_siguiente"]].notna().all(axis=1)].reset_index(drop=True)
     return d, "sentimiento_sube", va, vb
 
 
@@ -137,9 +163,18 @@ VARIANTES = [
     ("sentimiento_por_portal", {"portal": True}, None, None),
 ]
 
+SOLO_PS = "--solo-ps" in sys.argv
+DIRECCIONES = [("noticias → precio", armar_panel), ("precio → sentimiento", armar_empresa)]
+if SOLO_PS:
+    previas = pd.read_csv(SALIDAS / "robustez.csv")
+    previas_np = previas[previas["direccion"] == "noticias → precio"]
+    assert len(previas_np) == 2 * len(VARIANTES), len(previas_np)
+    DIRECCIONES = DIRECCIONES[1:]
 filas = []
 for nombre, kw, corte, filtro in VARIANTES:
-    for direccion, armar in (("noticias → precio", armar_panel), ("precio → sentimiento", armar_mercado)):
+    if SOLO_PS:
+        filas += previas_np[previas_np["variante"] == nombre].to_dict("records")
+    for direccion, armar in DIRECCIONES:
         d, obj, va, vb = armar(**kw)
         if filtro == "electorales":
             d = d[~d["rueda"].isin(ELECTORALES) & ~d["rueda_siguiente"].isin(ELECTORALES)]
