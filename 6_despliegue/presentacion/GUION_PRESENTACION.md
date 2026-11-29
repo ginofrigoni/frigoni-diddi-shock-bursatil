@@ -1,6 +1,6 @@
 # Guion de la presentación · versión 6.2
 
-Presentación: `Presentación Tesina — versión 6.2.pptx` (y su copia en PDF), en esta misma carpeta. Son 37 diapositivas: 33 se exponen y 4 forman el anexo (A1 a A3), que se muestra solo si hay preguntas. Los números son los del informe (`6_despliegue/informe/generado/numeros.tex`). Quién habla en cada diapositiva está también en las notas del orador.
+Presentación: `Presentacion_Final_NicolasDiddi-GinoFrigoni.pptx` (versión 6.2, y su copia en PDF), en esta misma carpeta. Son 37 diapositivas: 33 se exponen y 4 forman el anexo (A1 a A3), que se muestra solo si hay preguntas. Los números son los del informe (`6_despliegue/informe/generado/numeros.tex`). Quién habla en cada diapositiva está también en las notas del orador.
 
 **Duración prevista: 25 minutos** (a confirmar con la cátedra). Nicolás habla unos 13 minutos y Gino unos 12. Si hay que recortar, ver el final.
 
