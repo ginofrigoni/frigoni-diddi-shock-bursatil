@@ -81,6 +81,12 @@ de cada $k$ está en \carpeta{4_modelado/*/salidas/validacion_por_k.csv}. Fuente
 \label{tab:hiper}
 \end{table}
 
+En la regresión logística, la $C$ elegida queda en un borde de la grilla en los cuatro modelos: 0,001
+o 10. Para el AUC no es un problema, porque solo depende del orden de las probabilidades. Con $C$ muy
+chica, los coeficientes se achican hacia 0 pero su dirección se estabiliza, así que bajar de 0,001
+casi no cambia el orden; con $C = 10$, la penalización ya es casi nula, y subirla da casi el mismo
+modelo que sin penalizar.
+
 % ---------------------------------------------------------------------
 \section{Sensibilidad a $k$}
 \label{anx:sensk}
@@ -362,11 +368,12 @@ Fuente: elaboración propia (\carpeta{5_evaluacion/anexo}).}
 El lado bursátil clasificó cada rueda en un régimen de mercado con un modelo oculto de Markov: un
 modelo que supone que el mercado pasa por unos pocos estados que no se observan directamente, con
 una media y una varianza del VIX propias, y que salta de uno a otro según una matriz de
-probabilidades de transición \citep{hamilton1989,kim1994,rabiner1989}. Se estimó con
+probabilidades de transición \citep{hamilton1989,kim1994,rabiner1989}; se usa, por ejemplo, para
+distinguir mercados alcistas y bajistas \citep{majumder2023}. Se estimó con
 \texttt{MarkovRegression} de \texttt{statsmodels} sobre las \dato{hmm.ruedas_total} ruedas del VIX
-argentino. Como el régimen se estima con el mismo VIX que ya está en el modelo, en esta versión no
+argentino, test incluido (sección~\ref{sec:limites}). Como el régimen se estima con el mismo VIX que ya está en el modelo, en esta versión no
 entra en el modelo principal: se usa solo como prueba de robustez (sección~\ref{sec:robustez}), con
-la versión \textit{filtrada}, que solo usa información hasta cada día \citep{majumder2023}. Coincide
+la versión \textit{filtrada}, que solo usa información hasta cada día \citep{hamilton1989}. Coincide
 con la suavizada en el \dato{hmm.coincidencia_filtrado_pct}\% de los días.
 
 El número de regímenes se eligió con el criterio bayesiano de información \citep{schwarz1978},

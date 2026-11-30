@@ -3,8 +3,10 @@ Veredicto sobre la hipótesis — tesis versión 6.0
 Fase 5 de CRISP-DM (evaluación): se contrastan los resultados con el criterio de éxito.
 
 H1: es posible construir una metodología de ciencia de datos que mida el sentimiento de las noticias
-    económicas y lo relacione con el comportamiento de las acciones argentinas.
-H0: no es posible.
+    económicas argentinas y lo relacione con el comportamiento de las acciones de BYMA.
+H0: no es posible desarrollar una metodología de ciencia de datos que permita medir el sentimiento de las
+    noticias económicas argentinas y establecer una relación predictiva significativa con el
+    comportamiento de las acciones de BYMA.
 
 Criterio de aceptación de H1 (fijado antes de ver resultados, PLAN_VERSION_6.md):
   1. FinBETO supera al modelo de referencia en noticias no vistas (F1 macro), y

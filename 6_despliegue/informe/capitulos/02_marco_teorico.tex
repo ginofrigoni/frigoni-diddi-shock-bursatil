@@ -72,7 +72,7 @@ interacciones que la regresión logística no ve. Se usa como confirmación: si 
 lo mismo, el resultado no depende de la forma del modelo.
 
 \textbf{Evaluación con datos no vistos.} Un modelo se evalúa en datos que no usó para entrenar. Con
-series de tiempo, la división tiene que respetar el orden temporal: entrenar con el pasado y
+series de tiempo, la división tiene que respetar el orden temporal \citep{bergmeir2012}: entrenar con el pasado y
 evaluar con el futuro. Si no, información del futuro se filtra al entrenamiento y las métricas
 salen infladas, el problema de \textit{fuga de información} \citep{kapoor2023leakage}, que con
 noticias cambia mucho el resultado \citep{xue2026temporal}.
@@ -82,8 +82,8 @@ casos de cada clase real se predijeron en cada clase. De ella salen:
 \begin{itemize}
   \item \textbf{Exactitud} (\textit{accuracy}): proporción de aciertos. Engaña si una clase es mucho
         más frecuente que la otra.
-  \item \textbf{Balanced accuracy}: promedio de la proporción de aciertos dentro de cada clase real.
-        Un modelo que predice siempre lo mismo obtiene 0,5.
+  \item \textbf{Balanced accuracy}: promedio de la proporción de aciertos dentro de cada clase real
+        \citep{brodersen2010}. Un modelo que predice siempre lo mismo obtiene 0,5.
   \item \textbf{F1}: media armónica entre la precisión (de lo que el modelo predijo como clase 1,
         cuánto lo era) y la sensibilidad (de lo que era clase 1, cuánto encontró). El
         \textbf{F1 macro} es el promedio simple del F1 de cada clase.

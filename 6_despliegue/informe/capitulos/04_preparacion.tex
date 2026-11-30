@@ -12,7 +12,8 @@ es una subcarpeta de \carpeta{3_preparacion_de_los_datos}, en el orden en que se
 \label{sec:alineacion}
 
 Las noticias se publican a cualquier hora, pero el precio se forma solo en las ruedas, de lunes a
-viernes de 11:00 a 17:00. Para relacionar una nota con el precio hay que compararla con el primer
+viernes. La rueda de BYMA cierra a las 17:00; abría a las 11:00, y desde el 28/07/2025 abre a las
+10:30 \citep{lafuente2025horario}. La regla solo usa el cierre, que fue el mismo en toda la ventana. Para relacionar una nota con el precio hay que compararla con el primer
 precio que pudo verse afectado por ella: una nota del martes a las 20:00 sale con el mercado
 cerrado, y la primera vez que alguien puede operar con esa información es el miércoles. Se aplicó
 la siguiente regla, la \textbf{regla de las 17:00}:
@@ -40,9 +41,9 @@ días (figura~\ref{fig:regla17}).
 \toprule
 \textbf{Dónde quedó cada nota} & \textbf{Notas} & \textbf{\%} \\
 \midrule
-En su mismo día (antes de las 17:00 de un día con rueda) & \dato{regla17.en_ventana_rueda_del_dia} & \dato{regla17.en_ventana_rueda_del_dia@pct1} \\
-En la rueda siguiente, por salir después del cierre & \dato{regla17.en_ventana_tras_el_cierre} & \dato{regla17.en_ventana_tras_el_cierre@pct1} \\
-En la rueda siguiente, por salir en un día sin rueda & \dato{regla17.en_ventana_dia_sin_rueda} & \dato{regla17.en_ventana_dia_sin_rueda@pct1} \\
+En su mismo día (antes de las 17:00 de un día con rueda) & \dato{regla17.en_ventana_rueda_del_dia} & \dato{regla17.pct_en_ventana_rueda_del_dia@1} \\
+En la rueda siguiente, por salir después del cierre & \dato{regla17.en_ventana_tras_el_cierre} & \dato{regla17.pct_en_ventana_tras_el_cierre@1} \\
+En la rueda siguiente, por salir en un día sin rueda & \dato{regla17.en_ventana_dia_sin_rueda} & \dato{regla17.pct_en_ventana_dia_sin_rueda@1} \\
 \midrule
 Total dentro de la ventana & \dato{regla17.notas_en_ventana_union} & 100,0 \\
 \bottomrule
@@ -86,7 +87,8 @@ con Ollama y con temperatura 0,1, para que respondiera siempre de la misma maner
         \dato{gemma.noticias_fuente_max} por fuente), para que ningún portal domine.
   \item \textbf{Contexto.} Gemma leyó el título, la bajada y los primeros 3.000 caracteres de la
         noticia, y escribió un análisis de contexto: tema central, encuadre, actores y sentimiento general.
-  \item \textbf{Etiqueta por oración.} Con ese contexto como referencia, Gemma etiquetó cada oración
+  \item \textbf{Etiqueta por oración.} Cada noticia se dividió en oraciones con el divisor de NLTK
+        para español \citep{bird2009nltk}. Con el contexto como referencia, Gemma etiquetó cada oración
         de al menos 30 caracteres como positiva (POS), negativa (NEG), neutra (NEU) o mixta
         (MIXTO), con la instrucción de que el sentimiento surgiera de lo que la oración expresa por
         sí misma. Para cada oración devolvió la etiqueta, su confianza y una \textbf{razón} escrita.
@@ -144,7 +146,8 @@ ocultas al azar, sobre el texto de las 14.667 notas recolectadas, durante 3 épo
 nota van al mismo conjunto, de modo que la prueba mide al modelo sobre noticias que nunca vio
 (tabla~\ref{tab:division}). Si se dividiera por oración, el modelo vería al entrenar otras
 oraciones de la misma nota y el resultado saldría inflado \citep{kapoor2023leakage}. El sorteo se
-hizo por portal y con semilla fija. Para que la clase neutra no dominara, se tomó un tope por clase,
+hizo por portal y con semilla fija, sin separar por fecha: algunas noticias del período de prueba
+del modelo predictivo quedaron en el ajuste de FinBETO (sección~\ref{sec:limites}). Para que la clase neutra no dominara, se tomó un tope por clase,
 y los errores en las clases menos frecuentes se penalizaron algo más\footnote{La pérdida se ponderó
 por la raíz cuadrada de la frecuencia inversa de cada clase.}. Se entrenó 5 épocas, con lotes de
 32, tasa de aprendizaje $2\cdot10^{-5}$ y selección de la mejor época por F1 macro en validación,
@@ -215,8 +218,11 @@ Fuente: elaboración propia (\carpeta{3_preparacion_de_los_datos/sentimiento_fin
 \section{El sentimiento de cada nota y de cada rueda}
 \label{sec:sentimiento}
 
-FinBETO clasificó las \dato{fbclas.oraciones_clasificadas} oraciones del corpus, con la misma
-división en oraciones que usa el cruce con las entidades (sección~\ref{sec:propio}). Sin contar \dato{fbnota.oraciones_relleno_excluidas}
+FinBETO clasificó \dato{fbclas.oraciones_clasificadas} oraciones, con la misma división en oraciones
+que usa el cruce con las entidades (sección~\ref{sec:propio}). De ellas,
+\dato{fbclas.oraciones_corpus_final} son de las \dato{corpus.notas} notas del corpus; las otras
+\dato{fbclas.oraciones_descartadas} son de \dato{fbclas.notas_descartadas} notas que la depuración
+sacó después, y no se usan. Sin contar \dato{fbnota.oraciones_relleno_excluidas}
 oraciones de relleno, cada nota tiene su \textbf{sentimiento neto}:
 \begin{equation}
 S_j = 100\cdot\frac{n^{\text{POS}}_j - n^{\text{NEG}}_j}{n_j},
@@ -243,8 +249,8 @@ Chicago, que mide la volatilidad de los próximos 30 días corridos, unas 21 rue
 \citep{cboe_vix}, y el del componente mensual del modelo de volatilidad de \citet{corsi2009}, de
 22 días. Es también la ventana del VIX argentino y del volumen anormal, de modo que las tres
 variables se comparan con el mismo «mes habitual». No se eligió con los datos: siguiendo a
-\citet{tetlock2007}, que compara el volumen con su promedio móvil y verifica otras ventanas, el
-anexo de robustez repite el sentimiento inesperado y el volumen anormal con 10 y con 60 ruedas
+\citet{tetlock2007}, que compara el volumen con su promedio móvil y verifica otras ventanas, la
+robustez repite el sentimiento inesperado y el volumen anormal con 10 y con 60 ruedas
 (sección~\ref{sec:robustez}). El VIX queda con 20, porque es la definición del lado bursátil. Con
 60, además, se pierde el primer cuarto de la muestra.
 
@@ -269,7 +275,9 @@ organizaciones en un texto \citep{tjongkimsang2002conll}. Se combinó el modelo
 \dato{mercado.acciones} empresas del panel, donde cada alias se resuelve a su ticker: «Banco
 Galicia», «Grupo Financiero Galicia» y «GGAL» cuentan como una sola empresa. Cada mención se unió
 con el sentimiento de su oración, exigiendo que el texto coincida: se unieron el
-\dato{empresa.cobertura_cruce_pct}\% de las oraciones con entidades.
+\dato{empresa.cobertura_cruce_pct}\% de las oraciones con entidades. En total,
+\dato{ner.notas_con_empresa} noticias nombran a \dato{ner.empresas_nombradas} de las
+\dato{mercado.acciones} empresas del panel.
 
 El sentimiento de la empresa $i$ en la rueda $t$ es el de las oraciones que la mencionan,
 $S_{i,t} = 100\cdot(n^{\text{POS}}_{i,t} - n^{\text{NEG}}_{i,t})/n_{i,t}$. Como la mediana es de
@@ -330,9 +338,10 @@ dos clases quedan parejas.
 \section{Las variables del mercado}
 \label{sec:vix}
 
-\textbf{Retorno.} Es la variación porcentual del precio de cierre de una rueda a la siguiente:
+\textbf{Retorno.} Es la variación porcentual del precio de cierre $C_{i,t}$ de una rueda a la
+siguiente:
 \begin{equation}
-r_{i,t} = \frac{P_{i,t} - P_{i,t-1}}{P_{i,t-1}}.
+r_{i,t} = \frac{C_{i,t} - C_{i,t-1}}{C_{i,t-1}}.
 \end{equation}
 Se usa la variación y no el precio porque se puede comparar entre acciones: \$100 en una acción y
 \$100 en otra no significan lo mismo, un $+3\%$ sí.
@@ -356,7 +365,7 @@ Vale 0 en una rueda habitual; $+0{,}69$ es el doble de lo habitual y $-0{,}69$, 
 
 \textbf{VIX argentino.} Mide cuánta tensión hay en el mercado. Es la \textit{volatilidad
 realizada} del S\&P~Merval: el desvío estándar de sus retornos diarios en las últimas 20 ruedas,
-anualizado \citep{sakowski2023}:
+anualizado \citep{andersen2003,sakowski2023}:
 \begin{equation}
 \sigma_t = \sqrt{252}\cdot\operatorname{desv}\left(r_{t-19},\dots,r_t\right)\cdot 100,
 \end{equation}
@@ -384,7 +393,9 @@ umbrales de 20 y 30, pero no sirven para Argentina, donde el promedio supera el 
 \bottomrule
 \end{tabular}
 \caption{Escala del VIX argentino por terciles de la ventana (\dato{vix.ruedas_ventana} ruedas). La
-última columna cuenta las ruedas del período de prueba del modelo (capítulo~\ref{cap:modelado}).
+última columna cuenta las \dato{dataset.ruedas_test} ruedas del período de prueba que tiene el dataset
+(capítulo~\ref{cap:modelado}); los modelos usan \dato{np.ruedas_test}, porque la última no tiene una
+rueda siguiente que predecir.
 Fuente: elaboración propia (\carpeta{3_preparacion_de_los_datos/vix_argentino}).}
 \label{tab:escala-vix}
 \end{table}
@@ -402,7 +413,7 @@ Finance (\carpeta{3_preparacion_de_los_datos/vix_argentino}).}
 
 Una regla de lectura: como el VIX es un desvío de 20 ruedas, un único día extremo queda dentro del
 cálculo durante exactamente 20 ruedas. El índice salta el día del shock y cae de golpe 20 ruedas
-después, aunque ese día el mercado no haga nada especial \citep{papaioannou2014}. La misma regla
+después, aunque ese día el mercado no haga nada especial \citep{alexander2008,papaioannou2014}. La misma regla
 vale para el sentimiento inesperado y el volumen anormal.
 
 \textbf{Cómo se relacionan.} En las \dato{corr.filas} filas del panel, la correlación de Pearson
@@ -413,8 +424,9 @@ el VIX (\dato{corr.corr_volumen_vix@2}), porque es propio de cada acción; y los
 movimientos grandes se negocia más (\dato{corr.corr_movimiento_volumen@2}). Cuánto sigue cada
 acción al Merval cambia mucho de una a otra: \dato{corr.empresas_merval_mayor_0_8} de las
 \dato{dataset.empresas} tienen una correlación de más de 0,8 con el índice, encabezadas por los
-bancos, y Ternium y Aluar, del acero y el aluminio, quedan por debajo de 0,5. Por eso el VIX y el
-retorno de la acción entran al modelo como variables separadas.
+bancos, y Ternium y Aluar, del acero y el aluminio, quedan por debajo de 0,5. Por eso el modelo usa
+el retorno de la acción y el del Merval por separado. Y como el VIX casi no acompaña el movimiento de
+cada acción, también aporta información propia.
 
 \begin{table}[H]
 \centering\small

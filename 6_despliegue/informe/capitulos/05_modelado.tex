@@ -59,7 +59,8 @@ se completan con nada. Las salidas son
 binarias, y cada modelo devuelve la \textit{probabilidad} de la clase 1. No se usaron la cantidad de
 notas, porque depende de la recolección (sección~\ref{sec:recoleccion}), ni el régimen de mercado,
 porque se estima con el mismo VIX que ya está en el modelo: agregarlo sería duplicar información.
-Su efecto se prueba en el anexo de robustez.
+Su efecto se prueba en la robustez (sección~\ref{sec:robustez}), y el modelo de regímenes está en
+el anexo~\ref{anx:hmm}.
 
 \textbf{Cuándo se conoce cada dato.} Todas las variables de la rueda $t$ se conocen al cierre de
 $t$, a las 17:00. La regla de las 17:00 manda a la rueda $t+1$ las notas publicadas después del
@@ -91,7 +92,8 @@ valores dentro de una misma variable.
         variables disponibles. En la dirección noticias \flecha{} precio son
         \dato{np.filas_entrenamiento} filas (\dato{np.ruedas_entrenamiento} ruedas); en la
         dirección inversa, \dato{ps.filas_entrenamiento}, porque solo entran los días en que la
-        empresa tiene noticias al día siguiente.
+        empresa tiene noticias al día siguiente. La salida de la última rueda de entrenamiento es
+        el retorno del 02/02/2026, que ya es del test (sección~\ref{sec:limites}).
   \item \textbf{Prueba (test):} del 01/02/2026 al final de la ventana, es decir, los últimos tres
         meses: \dato{np.filas_test} filas en noticias \flecha{} precio y \dato{ps.filas_test} en
         la dirección inversa (\dato{np.ruedas_test} ruedas). Las ruedas quedan
@@ -100,7 +102,8 @@ valores dentro de una misma variable.
         salen de la validación dentro del entrenamiento.
 \end{itemize}
 
-\textbf{Elección de hiperparámetros.} Dentro del entrenamiento, con validación cruzada temporal: el
+\textbf{Elección de hiperparámetros.} Dentro del entrenamiento, con validación cruzada temporal
+\citep{bergmeir2012}: el
 entrenamiento se corta en 5 tramos que se van extendiendo, separados por fecha; cada combinación de
 hiperparámetros se entrena con los tramos anteriores y se evalúa con el siguiente, y gana la de mayor
 AUC promedio. Con la combinación ganadora se reentrena con todo el entrenamiento. Las filas de una

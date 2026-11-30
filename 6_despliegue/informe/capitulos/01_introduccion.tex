@@ -43,7 +43,7 @@ permita medir el sentimiento de las noticias económicas argentinas y establecer
 predictiva significativa con el comportamiento de las acciones de BYMA.
 \end{quote}
 
-H0 es la negación exacta de H1. Para que la hipótesis no sea trivialmente verdadera, se fijó de
+H0 es su negación. Para que la hipótesis no sea trivialmente verdadera, se fijó de
 antemano, antes de ver los resultados, un \textbf{criterio de aceptación} con dos partes que se
 tienen que cumplir a la vez:
 
@@ -65,8 +65,10 @@ tienen que cumplir a la vez:
 \end{enumerate}
 
 Las dos direcciones se prueban porque cualquiera de las dos es una relación entre noticias y
-mercado. Lo que se esperaba de antemano, por la literatura \citep{tetlock2007,verma2026}, era que
-las noticias no anticiparan el precio y que el precio sí anticipara el sentimiento de las notas.
+mercado. Lo que se esperaba de antemano era que las noticias no anticiparan el precio, porque el
+mercado incorpora la información pública el mismo día \citep{fama1970} y el sentimiento anticipa los
+retornos sobre todo en las recesiones \citep{garcia2013}, y que el precio sí anticipara el
+sentimiento de las notas, porque los retornos bajos anticipan más pesimismo \citep{tetlock2007}.
 
 % ---------------------------------------------------------------------
 \section{Objetivos}
@@ -109,8 +111,9 @@ precio o reflejan lo que ya tiene \citep{verma2026}, en qué momento lo incorpor
 \textbf{Medición del sentimiento.} Se pasó de los diccionarios \citep{loughran2011} a los modelos
 de lenguaje: FinBERT en inglés \citep{araci2019finbert} y, en español, BETO
 \citep{canete2020beto}, MarIA \citep{gutierrez2022maria} y los modelos evaluados en titulares
-económicos \citep{pan2023peerj}. A nivel de empresa, se clasifica el sentimiento hacia cada
-entidad de la nota \citep{tang2023finentity}.
+económicos \citep{pan2023peerj}. A nivel de empresa, la proporción de palabras negativas en las
+noticias de cada firma anticipa sus ganancias y sus retornos \citep{tetlock2008}, y se clasifica el
+sentimiento hacia cada entidad de la nota \citep{tang2023finentity}.
 
 \textbf{Argentina y la región.} \citet{brana2016} clasificaron frases de noticias financieras
 argentinas sin cruzarlas con precios; \citet{galdi2018} y \citet{cruzmontana2025} cruzaron
@@ -127,7 +130,7 @@ Es un estudio observacional y longitudinal: sigue las variables durante \dato{da
 ruedas, de mayo de 2025 a abril de 2026, y evalúa su relación con modelos predictivos. El trabajo
 sigue las seis fases de CRISP-DM \citep{wirth2000crispdm,chapman2000}, que organizan tanto este
 documento como las carpetas del proyecto (figura~\ref{fig:pipeline} y tabla~\ref{tab:crispdm}).
-Se trabajó en Python con \texttt{transformers}, \texttt{spaCy}, \texttt{scikit-learn}
+Se trabajó en Python con \texttt{transformers} \citep{wolf2020transformers}, \texttt{spaCy}, \texttt{scikit-learn}
 \citep{pedregosa2011} y \texttt{statsmodels} \citep{seabold2010}.
 
 \begin{figure}[H]

@@ -363,6 +363,42 @@ bic = pd.read_csv(H / "bic_por_k.csv")
      f"{int(x['k'])} & {num(x['bic'], 1)} & {'Sí' if x['convergio'] else 'No'} & {num(int(x['min_dias_regimen']))} día{'s' if x['min_dias_regimen'] > 1 else ''} & No \\\\")
     for _, x in bic.iterrows()) + "\n", encoding="utf-8")
 
+# ── 10b. Datos que se derivan de archivos que ya existen (revisión del 29/11/2026) ──
+# Robustez: la primera fila es el modelo principal; las variantes son las otras 8
+for dk, direccion in (("np", "noticias → precio"), ("ps", "precio → sentimiento")):
+    for alg in ("logistica", "random_forest"):
+        g = rob[(rob["variante"] != "principal") & (rob["direccion"] == direccion) & (rob["algoritmo"] == alg)]
+        poner(f"rob.var.{dk}.{alg}.n", len(g))
+        poner(f"rob.var.{dk}.{alg}.aportan", int(g["aporta"].sum()))
+        poner(f"rob.var.{dk}.{alg}.positivas", int((g["delta_auc"] > 0).sum()))
+# Regla de las 17:00: porcentaje de las notas de la ventana en cada destino (tabla 4.1)
+_r17 = pd.read_csv(P3 / "regla_17" / "metricas.csv").set_index("metrica")["valor"]
+for k in ("en_ventana_rueda_del_dia", "en_ventana_tras_el_cierre", "en_ventana_dia_sin_rueda"):
+    poner(f"regla17.pct_{k}", 100 * float(_r17[k]) / float(_r17["notas_en_ventana_union"]))
+# Notas que nombran a alguna empresa del panel (reconocimiento de entidades)
+_ner = pd.read_csv(P3 / "sentimiento_por_empresa" / "datos" / "ner_oraciones.csv", usecols=["url", "entidad", "tipo"])
+_ner = _ner[_ner["tipo"] == "EMP_MERVAL"]
+poner("ner.notas_con_empresa", _ner["url"].nunique())
+poner("ner.empresas_nombradas", _ner["entidad"].nunique())
+# Oraciones clasificadas: las de las notas del corpus final y las de notas que la depuración sacó después
+_nota = pd.read_csv(FB / "salidas" / "sentimiento_por_nota.csv", usecols=["url", "fuente", "fecha"])
+_ora = pd.read_csv(FB / "salidas" / "beto_oraciones_finetuned.csv", usecols=["url"])
+_fuera = _ora[~_ora["url"].isin(set(_nota["url"]))]
+poner("fbclas.oraciones_corpus_final", len(_ora) - len(_fuera))
+poner("fbclas.oraciones_descartadas", len(_fuera))
+poner("fbclas.notas_descartadas", _fuera["url"].nunique())
+# iProfesional en abril de 2026, contra marzo
+_mes = _nota.loc[_nota["fuente"].str.contains("iprof", case=False), "fecha"].astype(str).str[:7]
+poner("corpus.iprof_marzo_2026", int((_mes == "2026-03").sum()))
+poner("corpus.iprof_abril_2026", int((_mes == "2026-04").sum()))
+# Notas del ajuste de FinBETO que son del período de test del modelo predictivo
+_corte = pd.read_csv(P3 / "dataset_unificado" / "metricas.csv").set_index("metrica").loc["corte_test", "valor"]
+_fecha = _nota.set_index("url")["fecha"].astype(str).str[:10]
+for s in ("train", "val"):
+    _u = pd.Series(pd.read_csv(FB / "salidas" / "dataset_3clases" / f"{s}.csv", usecols=["url"])["url"].unique())
+    poner(f"fuga.finbeto_{s}_notas", len(_u))
+    poner(f"fuga.finbeto_{s}_notas_en_test", int((_u.map(_fecha).fillna("") >= _corte).sum()))
+
 # ── 11. Veredicto ────────────────────────────────────────────────────────
 V = pd.read_csv(RAIZ / "5_evaluacion" / "veredicto_hipotesis" / "salidas" / "veredicto.csv")
 

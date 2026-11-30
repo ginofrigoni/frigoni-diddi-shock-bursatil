@@ -12,7 +12,10 @@ Convierte el texto de las noticias en sentimiento. MIXTO pasa a NEU, se reentren
 | 2 | `preparar_dataset_v2.py` | Divide por noticia en train, val y test; **MIXTO → NEU**, con las mismas oraciones que la 5.0 | ✅ 10/10 controles |
 | 3 | `fase3_reentrenar_para_medir.py` | Entrena con 3 semillas y guarda el modelo de la semilla 42 | ✅ |
 | 4 | `comparar_baseline.py` | FinBETO contra el modelo de referencia, en el mismo test | ✅ |
-| 5 | `clasificar_oraciones.py` | Clasifica las 413.515 oraciones del corpus | ⏳ falta la entrada `datos/oraciones_corpus.csv` |
+| 5 | `clasificar_oraciones.py` | Clasifica 413.515 oraciones. 406.817 son de las 14.012 notas del corpus; las otras 6.698 son de 450 notas que la depuración sacó después, y no se usan | ✅ |
+
+- **División sin fecha:** el sorteo de train, val y test es por noticia y por portal, no por fecha. 62 de las 329 noticias de train y 12 de las 38 de val son de febrero a abril de 2026, el período de test del modelo predictivo. Está declarado como límite en la sección 7.4 del informe.
+- **La prueba de «inflación» (0,81):** se hizo en la 5.0 con el modelo preentrenado (`modelos/beto_further_pretrained`) y no quedó guardada en un archivo. Se reproduce pidiéndole a ese modelo (`fill-mask`) que complete «La [MASK] llegó al 3 % mensual según el INDEC».
 
 ## Resultados (test: 786 oraciones de 39 noticias no vistas)
 

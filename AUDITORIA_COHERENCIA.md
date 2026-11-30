@@ -11,6 +11,36 @@
 
 Cada afirmación sobre el método se comparó con el código. Cada número de las diapositivas se buscó entre los valores que genera el código (`6_despliegue/informe/generado/`).
 
+## Revisión de Nicolás (29/11/2026)
+
+Se aplicó todo lo que no requiere volver a correr el pipeline. Rama `revision-nicolas`.
+
+| Qué | Cómo quedó |
+|---|---|
+| Tabla 4.1 | Decía 833.200,0 (conteos multiplicados por 100); ahora 59,8 / 24,8 / 15,4, calculados en `numeros.py` |
+| Diapositiva 7 | Sin «VAR y Granger» |
+| Diapositiva 1 | El título oficial arriba; el subtítulo y la pregunta abajo |
+| Citas | 1.2 y 7.1: Fama (1970) y Garcia (2013) para «las noticias no anticipan», Tetlock (2007) para «los retornos anticipan el pesimismo». Anexo E: el filtrado con Hamilton (1989); Majumder et al. queda como ejemplo de uso |
+| Fugas temporales | Declaradas en 7.4, y nombradas en 4.3, 5.3 y el anexo E: 62 de 329 noticias del ajuste de FinBETO (y 12 de 38 de validación) son del test; la HMM se estimó con las 323 ruedas; la salida del 30/01 es el retorno del 02/02 |
+| Anexos D y E | Citados en el cuerpo (6.2 y 6.4, y 5.1 para el E). «Anexo de robustez» pasa a «la robustez (sección 6.4)» |
+| Robustez | «La principal y 8 variantes»: noticias → precio 2 de 8 (RF 0 de 8); precio → sentimiento positivo en 8 de 8, alcanza en 5 de 8 (RF 7 de 8). En el informe, la diapositiva 31, el guion y los README |
+| Datos | Abril tiene 3 notas de iProfesional (512 en marzo); la referencia dice «neutra» a 493 de 786; de las 413.515 oraciones, 6.698 son de 450 notas descartadas; la escala del VIX cuenta 59 ruedas de test y los modelos usan 58 |
+| Horario de BYMA | Desde el 28/07/2025 la rueda abre a las 10:30 (antes, 11:00); el cierre, que es lo que usa la regla, siguió a las 17:00. Fuente: La Nación, 18/07/2025 |
+| Redacción | 7.1 nombra las 2 variantes de noticias → precio; 7.4 tiene un ítem para ellas; el argumento de la correlación justifica el retorno del Merval por separado (4.6 y nota de la 17) |
+| Notación y formato | El precio de cierre es $C_{i,t}$; H0 igual a la diapositiva 5 en el informe, los README y `veredicto.py` («su negación», no «la negación exacta»); glosario con BERT, BIC, IC, RF y ROC; los marcadores del PDF muestran la flecha; las URL largas se cortan |
+| C en el borde | Anexo B: por qué no cambia el AUC |
+| Números con fuente | «2.486 noticias» y «44 empresas» salen ahora de `numeros.py`; el «0,81» queda explicado en el README de `sentimiento_finbeto` |
+| README | `regimen_hmm` (anexo E), `hipotesis_y_objetivos` (H0 y objetivo 3), `dataset_unificado` (sin «6.1»), `sentimiento_finbeto` (paso 5 hecho) |
+| Bibliografía | 67 referencias: autores completos (hasta 20, APA 7), revistas en cursiva, sin «2022a» ni «?.», sin la nota de Devlin, PDF de Verma sin duplicar. Nuevas: Qwen3, Transformers, yfinance, NLTK, el horario de BYMA, Bergmeir y Benítez, Brodersen et al., Tetlock et al. (2008), Andersen et al. y Alexander |
+
+**Queda para cuando se pueda volver a correr:**
+- reestimar la HMM solo con el entrenamiento y rehacer la variante «con el régimen»;
+- reentrenar FinBETO sin las noticias del período de test, o dejar un día entre el entrenamiento y el test;
+- guardar el «0,81» de la prueba de «inflación» en un archivo;
+- que `robustez.py` y `veredicto.py` cuenten 8 variantes sin la principal (hoy `metricas_robustez.csv` y `veredicto.csv` cuentan las 9 filas; el informe ya usa 8).
+
+**Sin tocar:** los tres puntos de `REVISION_NICOLAS.md` para que confirme Nicolás.
+
 ## El informe, alineado con la presentación (29/11/2026)
 
 **Por qué:** el informe seguía contando la historia del proyecto, con la verificación con VAR y Granger, comparaciones con la «versión anterior» y los desaciertos del camino, mientras que la presentación cuenta solo lo que se hizo: el modelo A contra B, con regresión logística y random forest, y el ΔAUC. Rama `sin-var-granger`.
@@ -97,7 +127,7 @@ Cada punto quedó resuelto en la rama `cierre-6.2`, con un commit por tema:
 | D5 | `REVISION_NICOLAS.md`: anexo E y 58 ruedas | 8501eff |
 | D6 | Este estado final | este commit |
 | D7 | `PLAN_VERSION_6.md` con un aviso al principio: los cuatro cambios y que la referencia vigente es `4_modelado/README.md`. Está fuera del repositorio, así que no tiene commit | — |
-| G | Unir a `main` y hacer push: pendiente del ok de ustedes | — |
+| G | `cierre-6.2` unida a `main` y subida a GitHub (29/11/2026) | 8750066 |
 
 **Agregado al final:** la sensibilidad a k (cada k de 1 a 10, en las dos direcciones), que estaba calculada pero el informe no reportaba, ahora está en el anexo B («Hiperparámetros elegidos y sensibilidad a k»), con una mención en los capítulos 5 y 6. La nota de la diapositiva 25 y el guion remiten ahí.
 

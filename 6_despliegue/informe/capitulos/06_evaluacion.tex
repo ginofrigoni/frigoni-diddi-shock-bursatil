@@ -82,7 +82,10 @@ encima de 0. El random forest lo confirma: $\Delta$AUC $=$ \dato{ps.d.random_for
 [\dato{ps.d.random_forest.ic95_inf@s3};\ \dato{ps.d.random_forest.ic95_sup@s3}].
 
 La línea base, que predice siempre «no fue más positivo», acierta el
-\dato{ps.m.base.accuracy@pct1}\% de las filas del test.
+\dato{ps.m.base.accuracy@pct1}\% de las filas del test. Una variante que predice el sentimiento de las
+noticias del mercado en general, con una fila por rueda, dice lo mismo: $\Delta$AUC $=$
+\dato{psm.d.logistica.delta_auc@s3} [\dato{psm.d.logistica.ic95_inf@s3};
+\dato{psm.d.logistica.ic95_sup@s3}] (anexo~\ref{anx:psmercado}).
 
 \begin{table}[H]
 \centering\small
@@ -192,9 +195,11 @@ ranking es descriptivo, y la hipótesis se decide con las \dato{dataset.empresas
 \label{sec:robustez}
 
 ¿El resultado depende de alguna decisión del diseño? Para responderlo se repitió la comparación
-cambiando \textbf{una sola decisión por vez}, en nueve variantes (tabla~\ref{tab:robustez} y
-figura~\ref{fig:robustez}). Las variantes se fijaron antes de ver los resultados, salvo «sin abril
-de 2026», que se agregó al notar que abril, el mes sin notas de iProfesional, cae dentro del test.
+cambiando \textbf{una sola decisión por vez}, en ocho variantes (tabla~\ref{tab:robustez} y
+figura~\ref{fig:robustez}; la primera fila es el modelo principal). Las variantes se fijaron antes de
+ver los resultados, salvo «sin abril de 2026», que se agregó al notar que abril, el mes en que
+iProfesional casi no tiene notas, cae dentro del test. El régimen de la variante «con el régimen»
+sale de un modelo oculto de Markov (anexo~\ref{anx:hmm}).
 
 \begin{table}[H]
 \centering\footnotesize
@@ -221,16 +226,16 @@ discontinua es el 0. Fuente: elaboración propia (\carpeta{5_evaluacion/anexo}).
 
 \begin{itemize}
   \item \textbf{Noticias \flecha{} precio:} el intervalo queda entero por encima de 0 en
-        \dato{rob.noticias_a_precio_variantes_que_aportan_logistica} variantes con regresión
-        logística (con el régimen y con la ventana de 60 ruedas), y en
-        \dato{rob.noticias_a_precio_variantes_que_aportan_rf} con random forest. El $\Delta$AUC de
+        \dato{rob.var.np.logistica.aportan} de las \dato{rob.var.np.logistica.n} variantes con
+        regresión logística (con el régimen y con la ventana de 60 ruedas), por muy poco, y en
+        \dato{rob.var.np.random_forest.aportan} con random forest. El $\Delta$AUC de
         la logística va de \dato{rob.noticias_a_precio_delta_auc_min_logistica@s3} a
         \dato{rob.noticias_a_precio_delta_auc_max_logistica@s3}.
-  \item \textbf{Precio \flecha{} sentimiento:} el $\Delta$AUC es \textbf{positivo en las nueve
-        variantes}, entre \dato{rob.precio_a_sentimiento_delta_auc_min_logistica@s3} y
+  \item \textbf{Precio \flecha{} sentimiento:} el $\Delta$AUC es \textbf{positivo en las
+        \dato{rob.var.ps.logistica.positivas} variantes} y en el modelo principal, entre \dato{rob.precio_a_sentimiento_delta_auc_min_logistica@s3} y
         \dato{rob.precio_a_sentimiento_delta_auc_max_logistica@s3}, y su intervalo excluye el 0 en
-        \dato{rob.precio_a_sentimiento_variantes_que_aportan_logistica} (con random forest, en
-        \dato{rob.precio_a_sentimiento_variantes_que_aportan_rf}). En cada variante, $k$ se vuelve
+        \dato{rob.var.ps.logistica.aportan} de las \dato{rob.var.ps.logistica.n} variantes (con random
+        forest, en \dato{rob.var.ps.random_forest.aportan}). En cada variante, $k$ se vuelve
         a elegir por validación, con la misma regla que en el modelo principal. El resultado
         sobrevive al régimen, a la ventana de 10 ruedas, al test desde el 01/03/2026, a sacar los
         días electorales y al ajuste por portal. No alcanza en tres casos:

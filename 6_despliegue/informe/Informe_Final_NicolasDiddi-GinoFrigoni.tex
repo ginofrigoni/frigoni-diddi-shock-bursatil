@@ -46,6 +46,7 @@
 \usepackage[round]{natbib}
 \setcitestyle{aysep={,},yysep={;}}
 \usepackage[obeyspaces,spaces]{url}
+\usepackage{xurl}  % corta las URL largas en cualquier punto
 \usepackage[hidelinks,bookmarksnumbered,bookmarksopen,pdfusetitle]{hyperref}
 \hypersetup{pdftitle={Impacto de shocks informativos en el comportamiento bursátil de empresas argentinas},
             pdfauthor={Gino Frigoni; Nicolás Diddi}}
@@ -110,7 +111,7 @@
 \newcommand{\archivo}[1]{\href{run:#1}{\nolinkurl{#1}}}
 \newcommand{\carpeta}[1]{\nolinkurl{#1}}
 \newcommand{\var}[1]{\texttt{#1}}
-\newcommand{\flecha}{$\rightarrow$}
+\newcommand{\flecha}{\texorpdfstring{$\rightarrow$}{→}}
 \newcommand{\fuente}[1]{\par\vspace{2pt}{\footnotesize\textit{Fuente:} #1\par}}
 % Datos que completan los autores antes de entregar
 \newcommand{\completar}[1]{\textcolor{red!70!black}{[#1]}}
@@ -231,14 +232,19 @@ y aprendizaje automático aplicados a mercados financieros.}
 \midrule
 \endhead
 AUC & Área bajo la curva ROC: probabilidad de que el modelo ordene bien un caso positivo y uno negativo. \\
+BERT & Modelo de lenguaje de Google que aprende a adivinar palabras ocultas en un texto; la base de BETO. \\
 BETO & Modelo BERT preentrenado en español (Universidad de Chile). \\
+BIC & Criterio bayesiano de información: compara modelos penalizando la cantidad de parámetros. \\
 BYMA & Bolsas y Mercados Argentinos. \\
 CRISP-DM & Proceso estándar para proyectos de ciencia de datos, en seis fases. \\
 F1 macro & Promedio simple del F1 de cada clase. \\
 FinBETO & BETO adaptado a la prensa económica y ajustado para clasificar sentimiento en tres clases. \\
 HMM & Modelo oculto de Markov; aquí, modelo de cambio de régimen (solo en el anexo). \\
+IC & Intervalo de confianza; aquí, el del 95\% del $\Delta$AUC, calculado con bootstrap por bloques de ruedas. \\
 NER & Reconocimiento de entidades nombradas. \\
-Rueda & Día hábil de operación en BYMA (de 11:00 a 17:00). \\
+RF & Random forest: un conjunto de árboles de decisión. \\
+ROC & Curva que muestra, para cada umbral, la proporción de casos positivos detectados contra la de negativos mal clasificados. \\
+Rueda & Día hábil de operación en BYMA, que cierra a las 17:00. \\
 Sentimiento neto & Porcentaje de oraciones positivas menos porcentaje de negativas de una nota. \\
 Sentimiento inesperado & Sentimiento de la rueda menos el promedio de las 20 ruedas anteriores. \\
 Sentimiento propio & Cuánto mejor o peor se habla de una empresa que del mercado, ponderado por la cantidad de oraciones. \\

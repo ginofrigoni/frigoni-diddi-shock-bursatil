@@ -12,19 +12,23 @@ acciones. \textbf{Se acepta}: se cumplen las dos partes del criterio fijado de a
 \begin{itemize}
   \item \textbf{Medir.} FinBETO clasifica oraciones de noticias que nunca vio con un F1 macro de
         \dato{fb.f1_macro_media@3}, \dato{fbcmp.completo.ventaja_puntos} puntos por encima de un
-        modelo de sentimiento en español ya existente, que confunde casi todo con neutro.
+        modelo de sentimiento en español ya existente, que clasifica como neutras
+        \dato{fbcmp.completo.referencia_dice_neutro} de las \dato{fbcmp.completo.n} oraciones.
   \item \textbf{Relacionar.} En ruedas que ningún modelo vio, el mercado mejora la predicción del
         sentimiento de las noticias de cada empresa en la rueda siguiente ($\Delta$AUC $=$
-        \dato{ps.d.logistica.delta_auc@s3}). En la dirección contraria no hay nada: el
-        sentimiento no mejora la predicción del precio ($\Delta$AUC $=$
+        \dato{ps.d.logistica.delta_auc@s3}). En la dirección contraria no hay un
+        efecto: el sentimiento no mejora la predicción del precio ($\Delta$AUC $=$
         \dato{np.d.logistica.delta_auc@s3}), ni con las \dato{dataset.empresas} empresas juntas
-        ni en ninguna en particular.
+        ni en ninguna en particular, y en la robustez solo alcanza en
+        \dato{rob.var.np.logistica.aportan} de las \dato{rob.var.np.logistica.n} variantes, por muy
+        poco (sección~\ref{sec:limites}).
 \end{itemize}
 
 La respuesta a la pregunta del título es, entonces, que en el período estudiado \textbf{los medios
 económicos argentinos siguieron al mercado}: contaron lo que el mercado ya había hecho, y no lo
-anticiparon. Coincide con lo que se esperaba, y con la parte de la evidencia internacional que
-encuentra que el sentimiento de los medios refleja los precios \citep{tetlock2007,verma2026}.
+anticiparon. Coincide con lo que se esperaba: con la eficiencia del mercado \citep{fama1970}, en la
+dirección noticias \flecha{} precio, y con la evidencia de que los retornos bajos anticipan un
+sentimiento más pesimista \citep{tetlock2007}, en la dirección contraria.
 
 % ---------------------------------------------------------------------
 \section{Los objetivos}
@@ -90,11 +94,34 @@ prensa económica en español rioplatense, que no existían.
         2026, o con una ventana de 60 ruedas, el $\Delta$AUC no cambia de tamaño, pero el extremo
         inferior del intervalo queda apenas por debajo de 0. Con random forest, los dos primeros
         casos alcanzan.
+  \item \textbf{Noticias \flecha{} precio en la robustez.} Con la regresión logística, el intervalo
+        queda entero por encima de 0 en \dato{rob.var.np.logistica.aportan} de las
+        \dato{rob.var.np.logistica.n} variantes (con el régimen y con la ventana de 60 ruedas), por
+        muy poco, y con random forest en \dato{rob.var.np.random_forest.aportan}. No alcanza para
+        decir que las noticias aportan, pero tampoco descarta un efecto chico.
+  \item \textbf{Tres fugas temporales menores.} Tres datos del período de test se usaron antes de
+        llegar a él, el problema que estudian \citet{xue2026temporal}:
+        \begin{itemize}
+          \item de las \dato{fuga.finbeto_train_notas} noticias con las que se ajustó FinBETO,
+                \dato{fuga.finbeto_train_notas_en_test} son de febrero a abril de 2026, y también
+                \dato{fuga.finbeto_val_notas_en_test} de las \dato{fuga.finbeto_val_notas} de
+                validación; el preentrenamiento, además, leyó todas las notas;
+          \item el modelo de regímenes se estimó con las \dato{hmm.ruedas_total} ruedas del VIX,
+                test incluido: la versión filtrada usa en cada día solo la información hasta ese día,
+                pero sus parámetros vienen de toda la serie;
+          \item la salida de la última rueda de entrenamiento, el 30/01/2026, es el retorno del
+                02/02, la primera rueda del test.
+        \end{itemize}
+        Ninguna cambia la conclusión. En precio \flecha{} sentimiento, la fuga de FinBETO afecta
+        igual a los modelos A y B, que predicen el mismo objetivo y comparten las variables de
+        noticias. En noticias \flecha{} precio favorecería al modelo B, y B no ganó. El régimen
+        entra solo en una variante de la robustez, aunque es una de las dos en que noticias
+        \flecha{} precio alcanza.
   \item \textbf{Las etiquetas no tienen revisión humana.} El F1 de FinBETO mide su acuerdo con Gemma,
         no con un criterio humano.
   \item \textbf{El corpus.} El \dato{regla17.pct_hora_sospechosa}\% de las notas tiene una hora
-        por defecto, que puede mandarla a la rueda equivocada; abril de 2026 no tiene notas de
-        iProfesional (sacarlo no cambia el tamaño del efecto); y el sentimiento propio solo se pudo medir
+        por defecto, que puede mandarla a la rueda equivocada; abril de 2026 casi no tiene notas
+        de iProfesional (sacarlo no cambia el tamaño del efecto); y el sentimiento propio solo se pudo medir
         en \dato{dataset.empresas} empresas.
   \item \textbf{Los datos.} Un año de ruedas, datos diarios, que no ordenan lo que pasa dentro de
         una rueda, y precios en pesos nominales.
