@@ -6,7 +6,7 @@ Pruebas de robustez y de sensibilidad del modelo predictivo, resultado empresa p
 
 | Script | Qué hace |
 |---|---|
-| `robustez.py` | Repite la comparación A contra B en las dos direcciones, **cambiando una sola decisión por vez** (9 variantes). En cada variante, k y los hiperparámetros se vuelven a elegir por validación |
+| `robustez.py` | Repite la comparación A contra B en las dos direcciones, **cambiando una sola decisión por vez** (8 variantes, más la principal). En cada variante, k y los hiperparámetros se vuelven a elegir por validación |
 | `sensibilidad_k.py` | Fija k de 1 a 10 y, para cada uno, compara A y B con ese mismo k en el test. Sirve para ver si la conclusión depende de k, **no para elegir k** |
 | `por_empresa.py` | En las dos direcciones, la nota (AUC) del modelo principal calculada con las filas de cada empresa por separado. No reentrena nada: usa las probabilidades guardadas del test |
 | `precio_a_sentimiento_mercado.py` | La versión anterior de precio → sentimiento, que predice el sentimiento del mercado con una fila por rueda. Fue la principal hasta el cuarto cambio (28/11/2026, `4_modelado/README.md`) |
@@ -49,20 +49,20 @@ Precio → sentimiento es la versión por empresa. En esa dirección, las ventan
 | Sin abril de 2026 (39 ruedas) | +0,003 [−0,024; +0,072] (10) | +0,084 [−0,003; +0,146] (2) |
 | Sentimiento ajustado por portal | +0,002 [−0,022; +0,047] (10) | **+0,068 [+0,013; +0,130]** (2) |
 
-**Cómo se lee:**
+**Cómo se lee** (la primera fila es el modelo principal; las variantes son las otras 8. `metricas_robustez.csv` cuenta las 9 filas, con la principal incluida):
 - **Noticias → precio:**
-  - con la regresión logística, el intervalo queda entero por encima de 0 en **2 de 9** variantes, por muy poco (extremo inferior +0,003 y +0,002): con el régimen y con la ventana de 60 ruedas;
-  - con el random forest, en **0 de 9**;
-  - en las otras 7, el intervalo incluye el 0. En la principal, +0,006.
+  - con la regresión logística, el intervalo queda entero por encima de 0 en **2 de 8** variantes, por muy poco (extremo inferior +0,003 y +0,002): con el régimen y con la ventana de 60 ruedas;
+  - con el random forest, en **0 de 8**;
+  - en las otras 6, el intervalo incluye el 0. En la principal, +0,006.
 - **Precio → sentimiento:**
-  - el ΔAUC es **positivo en las 9 variantes**: entre +0,027 y +0,137 con la regresión logística;
-  - el intervalo excluye el 0 en **6 de 9** con la regresión logística y en **8 de 9** con el random forest;
+  - el ΔAUC es **positivo en las 8 variantes** y en la principal: entre +0,027 y +0,137 con la regresión logística;
+  - el intervalo excluye el 0 en **5 de 8** variantes con la regresión logística (y en la principal) y en **7 de 8** con el random forest;
   - **dónde no alcanza con la logística:**
     - **test desde el 01/01/2026:** el ΔAUC baja a +0,027. Con el random forest sí alcanza (+0,070 [+0,010; +0,124]);
     - **sin abril de 2026:** el ΔAUC es del mismo tamaño que el principal (+0,084), pero con 39 ruedas de test el intervalo toca el 0 por poco (−0,003). Con el random forest sí alcanza;
     - **ventana de 60 ruedas:** el ΔAUC también es del mismo tamaño (+0,078), pero se pierden las primeras 60 ruedas con noticia de cada empresa, quedan 1.210 filas para entrenar y el extremo inferior queda en −0,002. Con el random forest tampoco alcanza.
   - **El ajuste por portal no lo cambia:** +0,068 [+0,013; +0,130].
-  - **La versión del mercado** (la anterior; sus variantes quedan en el historial de git) alcanzaba en 4 de 9: no alcanzaba con las ventanas de 10 y 60, el test desde el 01/03, sin abril ni con el ajuste por portal, que la achicaba a +0,110 [−0,013; +0,255].
+  - **La versión del mercado** (la anterior; sus variantes quedan en el historial de git) alcanzaba en 4 de las 9 filas (la principal incluida): no alcanzaba con las ventanas de 10 y 60, el test desde el 01/03, sin abril ni con el ajuste por portal, que la achicaba a +0,110 [−0,013; +0,255].
 
 ## Noticias → precio, empresa por empresa
 

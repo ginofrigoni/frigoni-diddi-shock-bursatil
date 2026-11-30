@@ -65,7 +65,7 @@ Quedan \dato{corpus.notas}. Cada nota eliminada figura, con su motivo, en
 \textbf{Problema} & \textbf{Qué se encontró} & \textbf{Solución} \\
 \midrule
 Duplicados exactos & 205 notas de Clarín descargadas dos veces, por la Wayback Machine y por el mapa del sitio & Una copia por URL \\
-Publicación cruzada & 208 grupos de título repetido; 33 grupos (68 notas) a menos de 48 horas & Verificación con el modelo de lenguaje Qwen3: 14 republicaciones reales, eliminadas \\
+Publicación cruzada & 208 grupos de título repetido; 33 grupos (68 notas) a menos de 48 horas & Verificación con el modelo de lenguaje Qwen3 \citep{yang2025qwen3}: 14 republicaciones reales, eliminadas \\
 Metadatos faltantes & 194 notas de El Economista sin fecha, por un error de lectura del JSON-LD & Lectura tolerante; 192 notas recuperaron su fecha \\
 Contenido que no es noticia & Páginas índice, de suscripción y notas fechadas por su última modificación & Se eliminaron \\
 Plantillas & Notas como «Dólar hoy», con texto fijo y un sentimiento constante que sesgaba el promedio diario & Se eliminaron 419 notas (2,9\%): el corpus pasó de 14.431 a \dato{corpus.notas} \\
@@ -79,7 +79,8 @@ auditoría del corpus (\carpeta{2_comprension_de_los_datos/noticias/documentacio
 \textbf{Límites de la fuente.} La cobertura depende de qué capturó la Wayback Machine y de cuánto
 tiempo guardan los portales sus mapas del sitio. Por eso la \textit{cantidad} de notas de un día
 no es una medida confiable de cuánto se habló de economía ese día: depende también de la
-recolección. Abril de 2026, por ejemplo, no tiene notas de iProfesional, el portal más grande. Esta
+recolección. Abril de 2026, por ejemplo, tiene \dato{corpus.iprof_abril_2026} notas de iProfesional, el
+portal más grande, contra \dato{corpus.iprof_marzo_2026} en marzo. Esta
 es la razón por la que la cantidad de notas no entra en los modelos: se usa solo el sentimiento,
 que es un promedio y depende mucho menos de cuántas notas hay. Las notas pertenecen a sus medios y
 se usaron con fines académicos: el análisis trabaja con medidas agregadas y no reproduce las
@@ -90,7 +91,7 @@ notas, salvo oraciones sueltas como ejemplo.
 \label{sec:panel}
 
 Los precios diarios (apertura, máximo, mínimo, cierre y volumen) se descargaron de Yahoo Finance
-con \texttt{yfinance}. Se partió de \dato{mercado.candidatas} acciones candidatas del Panel General
+con \texttt{yfinance} \citep{aroussi_yfinance}. Se partió de \dato{mercado.candidatas} acciones candidatas del Panel General
 y del Panel Líderes de BYMA, y se exigieron dos condiciones en los tres años de datos
 (\dato{mercado.ruedas_3anos} ruedas): cobertura completa del calendario y al menos 90\% de días
 con volumen real, porque un día sin operaciones no es un faltante sino una fila con el precio

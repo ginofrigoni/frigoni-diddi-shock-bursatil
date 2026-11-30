@@ -4,8 +4,8 @@ Aplica el criterio de aceptación de H1, fijado antes de ver los resultados, a l
 
 **Fase de CRISP-DM:** 5, evaluación (los resultados contra el criterio de éxito).
 
-- **H1:** es posible construir una metodología de ciencia de datos que mida el sentimiento de las noticias económicas y lo relacione con el comportamiento de las acciones argentinas.
-- **H0:** no es posible.
+- **H1:** es posible construir una metodología de ciencia de datos que mida el sentimiento de las noticias económicas argentinas y lo relacione con el comportamiento de las acciones de BYMA.
+- **H0:** no es posible desarrollar una metodología de ciencia de datos que permita medir el sentimiento de las noticias económicas argentinas y establecer una relación predictiva significativa con el comportamiento de las acciones de BYMA.
 
 | Parte del criterio | Resultado | ¿Cumple? |
 |---|---|---|
@@ -21,10 +21,10 @@ Precio → sentimiento es la versión por empresa desde el cuarto cambio (28/11/
 
 **Contexto para la discusión:**
 - **Precio → sentimiento:**
-  - el ΔAUC es positivo en las 9 variantes de robustez, y su intervalo excluye el 0 en 6 de 9 con la regresión logística y en 8 de 9 con el random forest;
+  - el ΔAUC es positivo en las 8 variantes de robustez, y su intervalo excluye el 0 en 5 de 8 con la regresión logística y en 7 de 8 con el random forest (`salidas/veredicto.csv` cuenta las 9 filas, con la principal incluida);
   - empresa por empresa, es positivo en 12 de 17.
 - **Noticias → precio:**
-  - en la robustez, con la regresión logística, el intervalo queda entero por encima de 0 en 2 de 9 variantes, por muy poco; con el random forest, en ninguna;
+  - en la robustez, con la regresión logística, el intervalo queda entero por encima de 0 en 2 de 8 variantes, por muy poco; con el random forest, en ninguna;
   - empresa por empresa, en ninguna.
 
 **Lectura para el informe:** la metodología **mide** el sentimiento de la prensa económica mejor que un modelo genérico, y lo **relaciona** con el mercado. La relación va del mercado hacia las noticias: **los medios siguen al mercado; no lo anticipan.**
